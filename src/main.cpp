@@ -1,14 +1,14 @@
 #include <engine.hpp>
 
-int main(int argc, char* argv[])
+int main(int argc, char *argv[])
 {
-	Engine engine;
+    Engine engine;
 
-	engine.init();
+    engine.init(std::filesystem::path { "../../assets" });
 
-	engine.run();
+    engine.run();
 
-	engine.cleanup();
+    engine.cleanup();
 
-	return 0;
+    return 0;
 }
