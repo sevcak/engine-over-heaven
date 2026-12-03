@@ -20,7 +20,7 @@
 static AutoCVar_Float cvar_main_fov(
     "r.main_fov", "FOV for the main camera", 70.0f, CVarFlags::EditFloatDrag);
 
-void Engine::init()
+void Engine::init(std::filesystem::path assets_path)
 {
     SDL_Init(SDL_INIT_VIDEO);
 
@@ -43,13 +43,13 @@ void Engine::init()
 
     scene_definitions.push_back({
         .name = "Structure",
-        .gltf_paths = { "./../assets/structure.glb" },
+        .gltf_paths = { assets_path / "structure.glb" },
     });
     scene_definitions.push_back({
         .name = "Sponza",
         .gltf_paths = {
-            "./../custom_assets/sponza/main_sponza/NewSponza_Main_glTF_003.gltf",
-            "./../custom_assets/sponza/pkg_a_curtains/NewSponza_Curtains_glTF.gltf",
+            assets_path / "sponza" / "main_sponza" / "NewSponza_Main_glTF_003.gltf",
+            assets_path / "sponza" / "pkg_a_curtains" / "NewSponza_Curtains_glTF.gltf",
         },
     });
 

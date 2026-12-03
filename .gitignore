@@ -2,5 +2,6 @@
 /bin
 /assets/brickadia
 /custom_assets
+/assets/sponza
 /shaders/*.spv
 third_party/**/.gradle/

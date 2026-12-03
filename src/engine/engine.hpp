@@ -1,5 +1,7 @@
 #pragma once
 
+#include <filesystem>
+
 #include "vk_renderer.hpp"
 #include <camera/camera.hpp>
 #include <camera/fly_camera_controller.hpp>
@@ -40,7 +42,7 @@ public:
     Camera main_camera;
     FlyCameraController camera_controller;
 
-    void init();
+    void init(std::filesystem::path assets_path);
     void cleanup();
     void run();
     void update_scene();
