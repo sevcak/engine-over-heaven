@@ -1,6 +1,8 @@
 #pragma once
 
 #include <fmt/format.h>
+// Lets log calls format std::filesystem::path directly, converting to UTF-8 on Windows.
+#include <fmt/std.h>
 #include <source_location>
 #include <string_view>
 #include <utility>

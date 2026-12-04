@@ -10,27 +10,27 @@ VkShaderModule vkutil::load_shader_module(const std::filesystem::path &file_path
     std::ifstream file(file_path, std::ios::ate | std::ios::binary);
 
     if (!file.is_open()) {
-        OH_LOG_FATAL("Failed to open shader file {}.", file_path.string());
+        OH_LOG_FATAL("Failed to open shader file {}.", file_path);
         abort();
     }
 
-    usize file_size = (usize) file.tellg();
+    usize file_size = (usize)file.tellg();
 
     // SPIR-V is a stream of 32-bit words, so any other size means the file is not valid SPIR-V.
     if (file_size == 0 || file_size % sizeof(u32) != 0) {
         OH_LOG_FATAL("Shader file {} is not valid SPIR-V: its size ({} bytes) is not a non-zero "
                      "multiple of 4.",
-            file_path.string(), file_size);
+            file_path, file_size);
         abort();
     }
 
     std::vector<u32> buffer(file_size / sizeof(u32));
 
     file.seekg(0);
-    file.read((char *) buffer.data(), file_size);
+    file.read((char *)buffer.data(), file_size);
 
     if (!file) {
-        OH_LOG_FATAL("Failed to read shader file {}.", file_path.string());
+        OH_LOG_FATAL("Failed to read shader file {}.", file_path);
         abort();
     }
 
@@ -44,8 +44,8 @@ VkShaderModule vkutil::load_shader_module(const std::filesystem::path &file_path
     VkShaderModule shader_module;
     VkResult result = vkCreateShaderModule(device, &create_info, nullptr, &shader_module);
     if (result != VK_SUCCESS) {
-        OH_LOG_FATAL("Failed to create a shader module from {}: {}", file_path.string(),
-            string_VkResult(result));
+        OH_LOG_FATAL(
+            "Failed to create a shader module from {}: {}", file_path, string_VkResult(result));
         abort();
     }
 
