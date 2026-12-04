@@ -1,4 +1,4 @@
-add_library(vulkan_renderer STATIC
+add_library(oh_vulkan_renderer STATIC
     vk_renderer.cpp
     vk_renderer.hpp
     vk_descriptors.cpp
@@ -33,12 +33,12 @@ add_library(vulkan_renderer STATIC
     vk_imgui.cpp
 )
 
-set_property(TARGET vulkan_renderer PROPERTY CXX_STANDARD 20)
-target_compile_definitions(vulkan_renderer PUBLIC GLM_FORCE_DEPTH_ZERO_TO_ONE)
-target_include_directories(vulkan_renderer PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
-target_link_libraries(vulkan_renderer PUBLIC
-    core
-    camera
+set_property(TARGET oh_vulkan_renderer PROPERTY CXX_STANDARD 20)
+target_compile_definitions(oh_vulkan_renderer PUBLIC GLM_FORCE_DEPTH_ZERO_TO_ONE)
+target_include_directories(oh_vulkan_renderer PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(oh_vulkan_renderer PUBLIC
+    oh_core
+    oh_camera
     vma
     glm
     Vulkan::Vulkan

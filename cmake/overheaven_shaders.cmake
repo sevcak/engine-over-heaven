@@ -22,17 +22,17 @@ foreach(GLSL ${GLSL_SOURCE_FILES})
 endforeach(GLSL)
 
 add_custom_target(
-    overheaven_shaders
+    oh_shaders
     DEPENDS ${SPIRV_BINARY_FILES}
 )
 
-set_target_properties(overheaven_shaders PROPERTIES SHADERS_OUTPUT_DIR ${SHADERS_OUTPUT_DIR})
+set_target_properties(oh_shaders PROPERTIES SHADERS_OUTPUT_DIR ${SHADERS_OUTPUT_DIR})
 
 function(oh_copy_shaders target)
-  get_target_property(SHADERS_OUTPUT_DIR overheaven_shaders SHADERS_OUTPUT_DIR)
+  get_target_property(SHADERS_OUTPUT_DIR oh_shaders SHADERS_OUTPUT_DIR)
   add_custom_command(
     TARGET ${target} POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory ${SHADERS_OUTPUT_DIR} $<TARGET_FILE_DIR:${target}>/shaders
   )
-  add_dependencies(${target} overheaven_shaders)
+  add_dependencies(${target} oh_shaders)
 endfunction()

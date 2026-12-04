@@ -14,4 +14,4 @@ endif()
 
 add_subdirectory(src)
 
-add_dependencies(vulkan_renderer overheaven_shaders)
+add_dependencies(oh_vulkan_renderer oh_shaders)
