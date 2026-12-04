@@ -8,6 +8,7 @@ add_subdirectory(engine)
 
 
 add_executable(overheaven_demo main.cpp)
+oh_copy_shaders(overheaven_demo)
 
 set_property(TARGET overheaven_demo PROPERTY CXX_STANDARD 20)
 target_include_directories(overheaven_demo PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
