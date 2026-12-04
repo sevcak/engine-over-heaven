@@ -159,7 +159,6 @@ VkDescriptorSet DescriptorAllocatorGrowable::allocate(
     VkDescriptorSet ds = try_allocate(device, layout, p_next);
     if (ds == VK_NULL_HANDLE) {
         OH_LOG_FATAL("DescriptorAllocatorGrowable::allocate failed.");
-        abort();
     }
 
     return ds;
