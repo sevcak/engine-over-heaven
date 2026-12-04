@@ -37,16 +37,10 @@ void BackgroundPass::init(
 
     VK_CHECK(vkCreatePipelineLayout(gpu.device, &compute_layout, nullptr, &pipeline_layout));
 
-    VkShaderModule gradient_shader;
-    if (!vkutil::load_shader_module(
-            gpu.shader_dir / "gradient_color.comp.spv", gpu.device, &gradient_shader)) {
-        OH_LOG_ERROR("Error building the gradient compute shader.");
-    }
-    VkShaderModule sky_shader;
-    if (!vkutil::load_shader_module(
-            gpu.shader_dir / "sky.comp.spv", gpu.device, &sky_shader)) {
-        OH_LOG_ERROR("Error building the sky compute shader.");
-    }
+    VkShaderModule gradient_shader =
+        vkutil::load_shader_module(gpu.shader_dir / "gradient_color.comp.spv", gpu.device);
+    VkShaderModule sky_shader =
+        vkutil::load_shader_module(gpu.shader_dir / "sky.comp.spv", gpu.device);
 
     VkPipelineShaderStageCreateInfo stage_info = {};
     stage_info.sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;

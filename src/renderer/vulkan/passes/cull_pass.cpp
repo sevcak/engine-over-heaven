@@ -27,11 +27,8 @@ void CullPass::init(
         frame.compute_descriptor = allocator.allocate(gpu.device, set_layout);
     }
 
-    VkShaderModule cull_shader;
-    if (!vkutil::load_shader_module(gpu.shader_dir / "cull.comp.spv", gpu.device, &cull_shader)) {
-        OH_LOG_ERROR("Error building the cull shader.");
-        abort();
-    }
+    VkShaderModule cull_shader =
+        vkutil::load_shader_module(gpu.shader_dir / "cull.comp.spv", gpu.device);
 
     VkPipelineLayoutCreateInfo layout_info = vkinit::pipeline_layout_create_info();
     layout_info.setLayoutCount = 1;

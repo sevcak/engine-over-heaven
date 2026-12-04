@@ -1,30 +1,38 @@
 #include <vk_pipelines.hpp>
+#include <cstdlib>
 #include <fstream>
 #include <vk_initializers.hpp>
 #include <logger/logger.hpp>
 
-bool vkutil::load_shader_module(
-    const std::filesystem::path &file_path, VkDevice device, VkShaderModule *out_shader_module)
+VkShaderModule vkutil::load_shader_module(const std::filesystem::path &file_path, VkDevice device)
 {
     // Open the file with cursor at the end.
     std::ifstream file(file_path, std::ios::ate | std::ios::binary);
 
     if (!file.is_open()) {
-        OH_LOG_ERROR("Failed to open shader file {}.", file_path.string());
-        return false;
+        OH_LOG_FATAL("Failed to open shader file {}.", file_path.string());
+        abort();
     }
 
     usize file_size = (usize) file.tellg();
 
-    // Spir-V expects the buffer to be uint32.
-    // Reserve a vector big enough for the entire file.
+    // SPIR-V is a stream of 32-bit words, so any other size means the file is not valid SPIR-V.
+    if (file_size == 0 || file_size % sizeof(u32) != 0) {
+        OH_LOG_FATAL("Shader file {} is not valid SPIR-V: its size ({} bytes) is not a non-zero "
+                     "multiple of 4.",
+            file_path.string(), file_size);
+        abort();
+    }
+
     std::vector<u32> buffer(file_size / sizeof(u32));
 
     file.seekg(0);
-    // Read the entire file into the buffer.
     file.read((char *) buffer.data(), file_size);
 
-    file.close();
+    if (!file) {
+        OH_LOG_FATAL("Failed to read shader file {}.", file_path.string());
+        abort();
+    }
 
     VkShaderModuleCreateInfo create_info = {};
     create_info.sType = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO;
@@ -33,15 +41,15 @@ bool vkutil::load_shader_module(
     create_info.codeSize = buffer.size() * sizeof(u32);
     create_info.pCode = buffer.data();
 
-    // Check if creation went well.
     VkShaderModule shader_module;
-    if (vkCreateShaderModule(device, &create_info, nullptr, &shader_module) != VK_SUCCESS) {
-        return false;
+    VkResult result = vkCreateShaderModule(device, &create_info, nullptr, &shader_module);
+    if (result != VK_SUCCESS) {
+        OH_LOG_FATAL("Failed to create a shader module from {}: {}", file_path.string(),
+            string_VkResult(result));
+        abort();
     }
 
-    *out_shader_module = shader_module;
-
-    return true;
+    return shader_module;
 }
 
 void PipelineBuilder::clear()

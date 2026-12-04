@@ -6,13 +6,14 @@ namespace vkutil {
     /**
      * @brief Load a SPIR-V file and create a shader module from it.
      *
+     * The engine cannot run without its shaders, so any failure (missing or unreadable file,
+     * malformed SPIR-V, module creation error) logs a fatal message naming the file and aborts.
+     *
      * @param file_path Path to the `.spv` file.
      * @param device Device to create the module on.
-     * @param out_shader_module Receives the created module on success.
-     * @return True if the file was read and the module was created.
+     * @return The created shader module. Never `VK_NULL_HANDLE`.
      */
-    bool load_shader_module(
-        const std::filesystem::path &file_path, VkDevice device, VkShaderModule *out_shader_module);
+    VkShaderModule load_shader_module(const std::filesystem::path &file_path, VkDevice device);
 };
 
 class PipelineBuilder {
