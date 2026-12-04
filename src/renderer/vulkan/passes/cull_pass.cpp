@@ -28,7 +28,7 @@ void CullPass::init(
     }
 
     VkShaderModule cull_shader;
-    if (!vkutil::load_shader_module("../shaders/cull.comp.spv", gpu.device, &cull_shader)) {
+    if (!vkutil::load_shader_module(gpu.shader_dir / "cull.comp.spv", gpu.device, &cull_shader)) {
         OH_LOG_ERROR("Error building the cull shader.");
         abort();
     }

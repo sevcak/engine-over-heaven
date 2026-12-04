@@ -39,11 +39,12 @@ void BackgroundPass::init(
 
     VkShaderModule gradient_shader;
     if (!vkutil::load_shader_module(
-            "../shaders/gradient_color.comp.spv", gpu.device, &gradient_shader)) {
+            gpu.shader_dir / "gradient_color.comp.spv", gpu.device, &gradient_shader)) {
         OH_LOG_ERROR("Error building the gradient compute shader.");
     }
     VkShaderModule sky_shader;
-    if (!vkutil::load_shader_module("../shaders/sky.comp.spv", gpu.device, &sky_shader)) {
+    if (!vkutil::load_shader_module(
+            gpu.shader_dir / "sky.comp.spv", gpu.device, &sky_shader)) {
         OH_LOG_ERROR("Error building the sky compute shader.");
     }
 
