@@ -6,6 +6,11 @@
 #include <unordered_map>
 #include <vector>
 
+/** Always false, but only evaluated once `T` is known. Used to reject unsupported types in `if
+ * constexpr` chains. */
+template <typename T>
+constexpr bool always_false = false;
+
 inline bool has_flag(CVarFlags flags, CVarFlags flag)
 {
     return (static_cast<u32>(flags) & static_cast<u32>(flag)) != 0;
@@ -87,28 +92,21 @@ public:
     CVarArray<std::string> string_cvars { MAX_STRING_CVARS };
 
     template <typename T>
-    CVarArray<T> *get_cvar_array();
-
-    template <>
-    CVarArray<i32> *get_cvar_array()
+    CVarArray<T> *get_cvar_array()
     {
-        return &int_cvars;
+        if constexpr (std::is_same_v<T, i32>) {
+            return &int_cvars;
+        } else if constexpr (std::is_same_v<T, f64>) {
+            return &float_cvars;
+        } else if constexpr (std::is_same_v<T, std::string>) {
+            return &string_cvars;
+        } else {
+            static_assert(always_false<T>, "Unsupported cvar type.");
+        }
     }
 
-    template <>
-    CVarArray<f64> *get_cvar_array()
-    {
-        return &float_cvars;
-    }
-
-    template <>
-    CVarArray<std::string> *get_cvar_array()
-    {
-        return &string_cvars;
-    }
-
-    CVarParameter *create_float_cvar(const char *name, const char *description,
-        f64 default_value, f64 current_value) override final
+    CVarParameter *create_float_cvar(const char *name, const char *description, f64 default_value,
+        f64 current_value) override final
     {
         CVarParameter *param = init_cvar(name, description);
         if (!param) {

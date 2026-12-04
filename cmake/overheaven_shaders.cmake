@@ -26,7 +26,7 @@ add_custom_target(
     DEPENDS ${SPIRV_BINARY_FILES}
 )
 
-set_target_properties(overheaven_shaders PROPERTIES sSHADERS_OUTPUT_DIR ${SHADERS_OUTPUT_DIR})
+set_target_properties(overheaven_shaders PROPERTIES SHADERS_OUTPUT_DIR ${SHADERS_OUTPUT_DIR})
 
 function(oh_copy_shaders target)
   get_target_property(SHADERS_OUTPUT_DIR overheaven_shaders SHADERS_OUTPUT_DIR)
