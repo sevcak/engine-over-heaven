@@ -7,7 +7,7 @@ find_package(Vulkan REQUIRED)
 
 add_subdirectory(third_party)
 
-if (IS_PROJECT_TOP_LEVEL)
+if (PROJECT_IS_TOP_LEVEL)
   set (CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 endif()
 

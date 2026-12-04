@@ -1,8 +1,18 @@
 #pragma once
+#include <filesystem>
 #include <vk_types.hpp>
 
 namespace vkutil {
-    bool load_shader_module(const char *file_path, VkDevice device, VkShaderModule *out_shader_module);
+    /**
+     * @brief Load a SPIR-V file and create a shader module from it.
+     *
+     * @param file_path Path to the `.spv` file.
+     * @param device Device to create the module on.
+     * @param out_shader_module Receives the created module on success.
+     * @return True if the file was read and the module was created.
+     */
+    bool load_shader_module(
+        const std::filesystem::path &file_path, VkDevice device, VkShaderModule *out_shader_module);
 };
 
 class PipelineBuilder {

@@ -2,8 +2,8 @@
 #include "vk_context.hpp"
 #include "vk_initializers.hpp"
 #include "vk_pipelines.hpp"
-#include <vulkan/vulkan.h>
 #include <ranges>
+#include <vulkan/vulkan.h>
 
 void MaterialSystem::clear_resources(VkDevice device)
 {
@@ -24,15 +24,13 @@ void GLTFMetallic_Roughness::build_pipelines(
     const GpuContext &gpu, const MaterialPipelineInputs &inputs)
 {
     VkShaderModule mesh_frag_shader;
-    if (!vkutil::load_shader_module(
-            "../shaders/mesh.frag.spv", gpu.device, &mesh_frag_shader)) {
-        OH_LOG_ERROR("Error building the triangle fragment shader module.");
+    if (!vkutil::load_shader_module(gpu.shader_dir / "mesh.frag.spv", gpu.device, &mesh_frag_shader)) {
+        OH_LOG_ERROR("Error building the mesh fragment shader module.");
     }
 
     VkShaderModule mesh_vertex_shader;
-    if (!vkutil::load_shader_module(
-            "../shaders/mesh.vert.spv", gpu.device, &mesh_vertex_shader)) {
-        OH_LOG_ERROR("Error building the triangle vertex shader module.");
+    if (!vkutil::load_shader_module(gpu.shader_dir / "mesh.vert.spv", gpu.device, &mesh_vertex_shader)) {
+        OH_LOG_ERROR("Error building the mesh vertex shader module.");
     }
 
     DescriptorLayoutBuilder layout_builder;
@@ -40,11 +38,10 @@ void GLTFMetallic_Roughness::build_pipelines(
     layout_builder.add_binding(1, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER);
     layout_builder.add_binding(2, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER);
 
-    material_layout = layout_builder.build(
-        gpu.device, VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT);
+    material_layout =
+        layout_builder.build(gpu.device, VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT);
 
-    VkDescriptorSetLayout layouts[] = { inputs.scene_data_layout,
-        material_layout };
+    VkDescriptorSetLayout layouts[] = { inputs.scene_data_layout, material_layout };
 
     VkPipelineLayoutCreateInfo mesh_layout_info = vkinit::pipeline_layout_create_info();
     mesh_layout_info.setLayoutCount = 2;
@@ -79,7 +76,7 @@ void GLTFMetallic_Roughness::build_pipelines(
     transparent_pipeline.pipeline = pipeline_builder.build_pipeline(gpu.device);
 
     vkDestroyShaderModule(gpu.device, mesh_frag_shader, nullptr);
-    vkDestroyShaderModule(gpu.device, mesh_vertex_shader, nullptr); 
+    vkDestroyShaderModule(gpu.device, mesh_vertex_shader, nullptr);
 }
 
 MaterialInstance GLTFMetallic_Roughness::write_material(VkDevice device, MaterialPass pass,

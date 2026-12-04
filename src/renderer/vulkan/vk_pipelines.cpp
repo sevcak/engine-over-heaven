@@ -3,12 +3,14 @@
 #include <vk_initializers.hpp>
 #include <logger/logger.hpp>
 
-bool vkutil::load_shader_module(const char *file_path, VkDevice device, VkShaderModule *out_shader_module)
+bool vkutil::load_shader_module(
+    const std::filesystem::path &file_path, VkDevice device, VkShaderModule *out_shader_module)
 {
     // Open the file with cursor at the end.
     std::ifstream file(file_path, std::ios::ate | std::ios::binary);
 
     if (!file.is_open()) {
+        OH_LOG_ERROR("Failed to open shader file {}.", file_path.string());
         return false;
     }
 

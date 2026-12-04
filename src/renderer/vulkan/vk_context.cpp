@@ -18,6 +18,18 @@ constexpr bool use_validation_layers = true;
 
 void GpuContext::init(SDL_Window *window)
 {
+    // The executable sits one directory below the build root and the shaders are compiled into
+    // `<build>/shaders`.
+    // SDL2 hands over an owned string that may be null, so copy it and free it right away.
+    char *base_path = SDL_GetBasePath();
+    if (base_path) {
+        shader_dir = (std::filesystem::path(base_path) / ".." / "shaders").lexically_normal();
+        SDL_free(base_path);
+    } else {
+        OH_LOG_WARN("SDL_GetBasePath failed ({}), looking for shaders relative to the working directory.", SDL_GetError());
+        shader_dir = "../shaders";
+    }
+
     vkb::InstanceBuilder builder;
 
     auto inst_ret = builder.set_app_name("Vulkan Application")

@@ -2,6 +2,7 @@
 
 #include "core/types.hpp"
 #include "vk_types.hpp"
+#include <filesystem>
 #include <functional>
 #include <span>
 #include <vk_mem_alloc.h>
@@ -28,6 +29,9 @@ struct GpuContext
     VkCommandPool imm_cmd_pool;
     VkCommandBuffer imm_cmd_buffer;
     VkFence imm_fence;
+
+    /** Directory holding the compiled `.spv` shaders, resolved from the executable's location. */
+    std::filesystem::path shader_dir;
 
     /**
      * @brief Create the instance, surface, device, queue, allocator and immediate-submit objects.
