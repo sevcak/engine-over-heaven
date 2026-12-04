@@ -28,7 +28,7 @@ function(oh_copy_runtime_files target)
   # Copy DLLs.
   add_custom_command(
     TARGET ${target} POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy -t $<TARGET_RUNTIME_DLLS:${target}> $<TARGET_FILE_DIR:${target}>
+    COMMAND ${CMAKE_COMMAND} -E copy -t $<TARGET_FILE_DIR:${target}> $<TARGET_RUNTIME_DLLS:${target}> 
     COMMAND_EXPAND_LISTS
   )
 endfunction()
