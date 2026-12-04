@@ -1,13 +1,13 @@
 #pragma once
 
+#include <concepts>
+#include <core/types.hpp>
+#include <cstdlib>
+#include <logger/logger.hpp>
+#include <memory>
+#include <typeindex>
 #include <unordered_map>
 #include <vk_descriptors.hpp>
-#include <typeindex>
-#include <memory>
-#include <concepts>
-#include <cstdlib>
-#include <core/types.hpp>
-#include <logger/logger.hpp>
 
 #include <vulkan/vulkan.h>
 
@@ -71,7 +71,6 @@ public:
         auto [_, inserted] = registered_types.try_emplace(type_id, std::make_unique<T>());
         if (!inserted) {
             OH_LOG_FATAL("Material type already registered: {}.", type_id.name());
-            abort();
         }
     }
 
@@ -81,18 +80,16 @@ public:
      * @tparam T The type of the material to retrieve. Must be derived from \c IMaterialType.
      */
     template <std::derived_from<IMaterialType> T>
-    T &get_type() 
+    T &get_type()
     {
         std::type_index type_id = typeid(T);
         auto it = registered_types.find(type_id);
         if (it == registered_types.end()) {
             OH_LOG_FATAL("Material type not registered: {}.", type_id.name());
-            abort();
         }
 
         return *static_cast<T *>(it->second.get());
     }
-
 
     /**
      * Clear all resources associated with the material system.

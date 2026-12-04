@@ -93,7 +93,6 @@ void VulkanRenderer::draw(
         return;
     } else if (e != VK_SUCCESS && e != VK_SUBOPTIMAL_KHR) {
         OH_LOG_FATAL("Failed to acquire swapchain image: {}", string_VkResult(e));
-        abort();
     }
 
     // Reset only once this frame is sure to submit, which signals the fence again. Resetting before
@@ -209,7 +208,6 @@ void VulkanRenderer::draw(
         return;
     } else if (present_result != VK_SUCCESS && present_result != VK_SUBOPTIMAL_KHR) {
         OH_LOG_FATAL("Failed to present swapchain image: {}", string_VkResult(present_result));
-        abort();
     }
 
     _frame_number++;

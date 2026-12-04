@@ -5,8 +5,8 @@
 #include <fmt/std.h>
 #include <source_location>
 #include <string_view>
-#include <utility>
 #include <type_traits>
+#include <utility>
 
 enum class LogLevel
 {
@@ -73,18 +73,23 @@ struct LogLocationWrapper
 };
 
 /**
- * @brief Log a fatal error message.
+ * @brief Log a fatal error message and terminate the program.
  *
  * Format the message with LogLevel::Fatal and output it with source location details.
+ * Afterwards, flush the output and terminate the program using `abort()`.
  *
  * @tparam Args Types of the format arguments.
  * @param fmt Wrapper holding the format string and source location.
  * @param args Arguments to be formatted into the string.
  */
 template <typename... Args>
+[[noreturn]]
 void fatal(std::type_identity_t<LogLocationWrapper<Args...>> fmt, Args &&...args)
 {
-    log_message(LogLevel::Fatal, fmt::format(fmt.fmt_str, std::forward<Args>(args)...), fmt.location);
+    log_message(
+        LogLevel::Fatal, fmt::format(fmt.fmt_str, std::forward<Args>(args)...), fmt.location);
+    std::fflush(stdout);
+    abort();
 }
 
 /**
@@ -99,7 +104,8 @@ void fatal(std::type_identity_t<LogLocationWrapper<Args...>> fmt, Args &&...args
 template <typename... Args>
 void error(std::type_identity_t<LogLocationWrapper<Args...>> fmt, Args &&...args)
 {
-    log_message(LogLevel::Error, fmt::format(fmt.fmt_str, std::forward<Args>(args)...), fmt.location);
+    log_message(
+        LogLevel::Error, fmt::format(fmt.fmt_str, std::forward<Args>(args)...), fmt.location);
 }
 
 /**
@@ -114,7 +120,8 @@ void error(std::type_identity_t<LogLocationWrapper<Args...>> fmt, Args &&...args
 template <typename... Args>
 void warn(std::type_identity_t<LogLocationWrapper<Args...>> fmt, Args &&...args)
 {
-    log_message(LogLevel::Warn, fmt::format(fmt.fmt_str, std::forward<Args>(args)...), fmt.location);
+    log_message(
+        LogLevel::Warn, fmt::format(fmt.fmt_str, std::forward<Args>(args)...), fmt.location);
 }
 
 /**
@@ -129,7 +136,8 @@ void warn(std::type_identity_t<LogLocationWrapper<Args...>> fmt, Args &&...args)
 template <typename... Args>
 void info(std::type_identity_t<LogLocationWrapper<Args...>> fmt, Args &&...args)
 {
-    log_message(LogLevel::Info, fmt::format(fmt.fmt_str, std::forward<Args>(args)...), fmt.location);
+    log_message(
+        LogLevel::Info, fmt::format(fmt.fmt_str, std::forward<Args>(args)...), fmt.location);
 }
 
 /**
@@ -144,7 +152,8 @@ void info(std::type_identity_t<LogLocationWrapper<Args...>> fmt, Args &&...args)
 template <typename... Args>
 void debug(std::type_identity_t<LogLocationWrapper<Args...>> fmt, Args &&...args)
 {
-    log_message(LogLevel::Debug, fmt::format(fmt.fmt_str, std::forward<Args>(args)...), fmt.location);
+    log_message(
+        LogLevel::Debug, fmt::format(fmt.fmt_str, std::forward<Args>(args)...), fmt.location);
 }
 
 /**
@@ -159,12 +168,15 @@ void debug(std::type_identity_t<LogLocationWrapper<Args...>> fmt, Args &&...args
 template <typename... Args>
 void trace(std::type_identity_t<LogLocationWrapper<Args...>> fmt, Args &&...args)
 {
-    log_message(LogLevel::Trace, fmt::format(fmt.fmt_str, std::forward<Args>(args)...), fmt.location);
+    log_message(
+        LogLevel::Trace, fmt::format(fmt.fmt_str, std::forward<Args>(args)...), fmt.location);
 }
 } // namespace logger
 
-// * We use macros here as a necessary evil to ensure zero overhead for the debug and trace logs in release builds.
-// * To have a consistent API, we also provide macros for all log levels, even those that are always enabled.
+// * We use macros here as a necessary evil to ensure zero overhead for the debug and trace logs in
+// release builds.
+// * To have a consistent API, we also provide macros for all log levels, even those that are always
+// enabled.
 
 /**
  * @brief Log a fatal error message.

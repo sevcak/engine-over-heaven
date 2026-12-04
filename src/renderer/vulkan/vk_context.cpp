@@ -24,7 +24,6 @@ void GpuContext::init(SDL_Window *window)
         SDL_free(base_path);
     } else {
         OH_LOG_FATAL("SDL_GetBasePath failed: {}", SDL_GetError());
-        abort();
     }
 
     vkb::InstanceBuilder builder;

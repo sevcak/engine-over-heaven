@@ -20,7 +20,6 @@
         VkResult err = x;                                                                          \
         if (err) {                                                                                 \
             OH_LOG_FATAL("Detected Vulkan error: {}", string_VkResult(err));                       \
-            abort();                                                                               \
         }                                                                                          \
     } while (0)
 

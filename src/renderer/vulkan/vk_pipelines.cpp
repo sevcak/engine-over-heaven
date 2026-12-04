@@ -1,8 +1,8 @@
-#include <vk_pipelines.hpp>
 #include <cstdlib>
 #include <fstream>
-#include <vk_initializers.hpp>
 #include <logger/logger.hpp>
+#include <vk_initializers.hpp>
+#include <vk_pipelines.hpp>
 
 VkShaderModule vkutil::load_shader_module(const std::filesystem::path &file_path, VkDevice device)
 {
@@ -11,7 +11,6 @@ VkShaderModule vkutil::load_shader_module(const std::filesystem::path &file_path
 
     if (!file.is_open()) {
         OH_LOG_FATAL("Failed to open shader file {}.", file_path);
-        abort();
     }
 
     usize file_size = (usize)file.tellg();
@@ -21,7 +20,6 @@ VkShaderModule vkutil::load_shader_module(const std::filesystem::path &file_path
         OH_LOG_FATAL("Shader file {} is not valid SPIR-V: its size ({} bytes) is not a non-zero "
                      "multiple of 4.",
             file_path, file_size);
-        abort();
     }
 
     std::vector<u32> buffer(file_size / sizeof(u32));
@@ -31,7 +29,6 @@ VkShaderModule vkutil::load_shader_module(const std::filesystem::path &file_path
 
     if (!file) {
         OH_LOG_FATAL("Failed to read shader file {}.", file_path);
-        abort();
     }
 
     VkShaderModuleCreateInfo create_info = {};
@@ -46,7 +43,6 @@ VkShaderModule vkutil::load_shader_module(const std::filesystem::path &file_path
     if (result != VK_SUCCESS) {
         OH_LOG_FATAL(
             "Failed to create a shader module from {}: {}", file_path, string_VkResult(result));
-        abort();
     }
 
     return shader_module;
@@ -82,13 +78,15 @@ VkPipeline PipelineBuilder::build_pipeline(VkDevice device)
     color_blending.attachmentCount = 1;
     color_blending.pAttachments = &_color_blend_attachment;
 
-    VkPipelineVertexInputStateCreateInfo _vertex_input_info =
-        { .sType = VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO };
+    VkPipelineVertexInputStateCreateInfo _vertex_input_info = {
+        .sType = VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO
+    };
 
-    VkGraphicsPipelineCreateInfo pipeline_info =
-        { .sType = VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO };
+    VkGraphicsPipelineCreateInfo pipeline_info = {
+        .sType = VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO
+    };
     pipeline_info.pNext = &_render_info;
-    pipeline_info.stageCount = (u32) _shader_stages.size();
+    pipeline_info.stageCount = (u32)_shader_stages.size();
     pipeline_info.pStages = _shader_stages.data();
     pipeline_info.pVertexInputState = &_vertex_input_info;
     pipeline_info.pInputAssemblyState = &_input_assembly;
@@ -101,16 +99,17 @@ VkPipeline PipelineBuilder::build_pipeline(VkDevice device)
 
     VkDynamicState state[] = { VK_DYNAMIC_STATE_VIEWPORT, VK_DYNAMIC_STATE_SCISSOR };
 
-    VkPipelineDynamicStateCreateInfo dynamic_info =
-        { .sType = VK_STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO };
+    VkPipelineDynamicStateCreateInfo dynamic_info = {
+        .sType = VK_STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO
+    };
     dynamic_info.pDynamicStates = &state[0];
     dynamic_info.dynamicStateCount = 2;
 
     pipeline_info.pDynamicState = &dynamic_info;
 
     VkPipeline new_pipeline;
-    if (vkCreateGraphicsPipelines(device, VK_NULL_HANDLE, 1, &pipeline_info, nullptr, &new_pipeline)
-            != VK_SUCCESS) {
+    if (vkCreateGraphicsPipelines(
+            device, VK_NULL_HANDLE, 1, &pipeline_info, nullptr, &new_pipeline) != VK_SUCCESS) {
         OH_LOG_ERROR("Failed to create the graphics pipeline.");
 
         return VK_NULL_HANDLE;
@@ -147,7 +146,6 @@ void PipelineBuilder::set_cull_mode(VkCullModeFlags cull_mode, VkFrontFace front
     _rasterizer.frontFace = front_face;
 }
 
-
 void PipelineBuilder::set_multisampling_none()
 {
     _multisampling.sampleShadingEnable = VK_FALSE;
@@ -162,9 +160,8 @@ void PipelineBuilder::set_multisampling_none()
 
 void PipelineBuilder::disable_blending()
 {
-    _color_blend_attachment.colorWriteMask =
-        VK_COLOR_COMPONENT_R_BIT | VK_COLOR_COMPONENT_G_BIT | VK_COLOR_COMPONENT_B_BIT
-        | VK_COLOR_COMPONENT_A_BIT;
+    _color_blend_attachment.colorWriteMask = VK_COLOR_COMPONENT_R_BIT | VK_COLOR_COMPONENT_G_BIT |
+                                             VK_COLOR_COMPONENT_B_BIT | VK_COLOR_COMPONENT_A_BIT;
     _color_blend_attachment.blendEnable = VK_FALSE;
 }
 
@@ -174,7 +171,6 @@ void PipelineBuilder::set_color_attachment_format(VkFormat format)
     _render_info.colorAttachmentCount = 1;
     _render_info.pColorAttachmentFormats = &_color_attachment_format;
 }
-
 
 void PipelineBuilder::set_depth_format(VkFormat format)
 {
@@ -209,8 +205,8 @@ void PipelineBuilder::enable_depth_test(bool depth_write_enable, VkCompareOp op)
 
 void PipelineBuilder::enable_blending_additive()
 {
-    _color_blend_attachment.colorWriteMask = VK_COLOR_COMPONENT_R_BIT | VK_COLOR_COMPONENT_G_BIT
-        | VK_COLOR_COMPONENT_B_BIT | VK_COLOR_COMPONENT_A_BIT;
+    _color_blend_attachment.colorWriteMask = VK_COLOR_COMPONENT_R_BIT | VK_COLOR_COMPONENT_G_BIT |
+                                             VK_COLOR_COMPONENT_B_BIT | VK_COLOR_COMPONENT_A_BIT;
     _color_blend_attachment.blendEnable = VK_TRUE;
     _color_blend_attachment.srcColorBlendFactor = VK_BLEND_FACTOR_SRC_ALPHA;
     _color_blend_attachment.dstColorBlendFactor = VK_BLEND_FACTOR_ONE;
@@ -222,8 +218,8 @@ void PipelineBuilder::enable_blending_additive()
 
 void PipelineBuilder::enable_blending_alphablend()
 {
-    _color_blend_attachment.colorWriteMask = VK_COLOR_COMPONENT_R_BIT | VK_COLOR_COMPONENT_G_BIT
-        | VK_COLOR_COMPONENT_B_BIT | VK_COLOR_COMPONENT_A_BIT;
+    _color_blend_attachment.colorWriteMask = VK_COLOR_COMPONENT_R_BIT | VK_COLOR_COMPONENT_G_BIT |
+                                             VK_COLOR_COMPONENT_B_BIT | VK_COLOR_COMPONENT_A_BIT;
     _color_blend_attachment.blendEnable = VK_TRUE;
     _color_blend_attachment.srcColorBlendFactor = VK_BLEND_FACTOR_SRC_ALPHA;
     _color_blend_attachment.dstColorBlendFactor = VK_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA;
