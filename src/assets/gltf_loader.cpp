@@ -64,8 +64,7 @@ std::optional<fastgltf::Asset> parse_gltf_file(const std::filesystem::path &path
 
     auto data = fastgltf::GltfDataBuffer::FromPath(path);
     if (!data) {
-        std::cerr << "Failed to load glTF data: " << fastgltf::to_underlying(data.error())
-                  << std::endl;
+        OH_LOG_ERROR("Failed to load glTF data: {}", fastgltf::to_underlying(data.error()));
         return {};
     }
 
@@ -77,8 +76,7 @@ std::optional<fastgltf::Asset> parse_gltf_file(const std::filesystem::path &path
         if (load) {
             gltf = std::move(load.get());
         } else {
-            std::cerr << "Failed to load glTF: " << fastgltf::to_underlying(load.error())
-                      << std::endl;
+            OH_LOG_ERROR("Failed to load glTF: {}", fastgltf::to_underlying(load.error()));
             return {};
         }
     } else if (type == fastgltf::GltfType::GLB) {
@@ -86,12 +84,11 @@ std::optional<fastgltf::Asset> parse_gltf_file(const std::filesystem::path &path
         if (load) {
             gltf = std::move(load.get());
         } else {
-            std::cerr << "Failed to load glTF: " << fastgltf::to_underlying(load.error())
-                      << std::endl;
+            OH_LOG_ERROR("Failed to load glTF: {}", fastgltf::to_underlying(load.error()));
             return {};
         }
     } else {
-        std::cerr << "Failed to determine glTF container." << std::endl;
+        OH_LOG_ERROR("Failed to determine glTF container.");
         return {};
     }
 
