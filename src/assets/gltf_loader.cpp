@@ -64,7 +64,8 @@ std::optional<fastgltf::Asset> parse_gltf_file(const std::filesystem::path &path
 
     auto data = fastgltf::GltfDataBuffer::FromPath(path);
     if (!data) {
-        OH_LOG_ERROR("Failed to load glTF data: {}", fastgltf::to_underlying(data.error()));
+        OH_LOG_ERROR("Failed to load glTF data from {}: {}", path.c_str(),
+            fastgltf::to_underlying(data.error()));
         return {};
     }
 
@@ -76,7 +77,8 @@ std::optional<fastgltf::Asset> parse_gltf_file(const std::filesystem::path &path
         if (load) {
             gltf = std::move(load.get());
         } else {
-            OH_LOG_ERROR("Failed to load glTF: {}", fastgltf::to_underlying(load.error()));
+            OH_LOG_ERROR(
+                "Failed to load glTF {}: {}", path.c_str(), fastgltf::to_underlying(load.error()));
             return {};
         }
     } else if (type == fastgltf::GltfType::GLB) {
@@ -84,11 +86,12 @@ std::optional<fastgltf::Asset> parse_gltf_file(const std::filesystem::path &path
         if (load) {
             gltf = std::move(load.get());
         } else {
-            OH_LOG_ERROR("Failed to load glTF: {}", fastgltf::to_underlying(load.error()));
+            OH_LOG_ERROR(
+                "Failed to load glTF {}: {}", path.c_str(), fastgltf::to_underlying(load.error()));
             return {};
         }
     } else {
-        OH_LOG_ERROR("Failed to determine glTF container.");
+        OH_LOG_ERROR("Failed to determine glTF container of {}.", path.c_str());
         return {};
     }
 
@@ -140,7 +143,8 @@ std::vector<AllocatedImage> load_images(const GpuContext &gpu, fastgltf::Asset &
         if (img.has_value()) {
             images.push_back(*img);
         } else {
-            OH_LOG_ERROR("Failed to load texture {}.", describe_image(image, i));
+            OH_LOG_ERROR(
+                "Failed to load texture {} of {}.", describe_image(image, i), gltf_path.c_str());
             // Push an empty image, so the image indices stay in glTF order.
             // This is safe, because whenever we see a null handle, we will use a default image and
             // destroying null handles is a no-op.
