@@ -64,8 +64,8 @@ std::optional<fastgltf::Asset> parse_gltf_file(const std::filesystem::path &path
 
     auto data = fastgltf::GltfDataBuffer::FromPath(path);
     if (!data) {
-        OH_LOG_ERROR("Failed to load glTF data from {}: {}", path.c_str(),
-            fastgltf::to_underlying(data.error()));
+        OH_LOG_ERROR(
+            "Failed to load glTF data from {}: {}", path, fastgltf::to_underlying(data.error()));
         return {};
     }
 
@@ -77,8 +77,7 @@ std::optional<fastgltf::Asset> parse_gltf_file(const std::filesystem::path &path
         if (load) {
             gltf = std::move(load.get());
         } else {
-            OH_LOG_ERROR(
-                "Failed to load glTF {}: {}", path.c_str(), fastgltf::to_underlying(load.error()));
+            OH_LOG_ERROR("Failed to load glTF {}: {}", path, fastgltf::to_underlying(load.error()));
             return {};
         }
     } else if (type == fastgltf::GltfType::GLB) {
@@ -86,12 +85,11 @@ std::optional<fastgltf::Asset> parse_gltf_file(const std::filesystem::path &path
         if (load) {
             gltf = std::move(load.get());
         } else {
-            OH_LOG_ERROR(
-                "Failed to load glTF {}: {}", path.c_str(), fastgltf::to_underlying(load.error()));
+            OH_LOG_ERROR("Failed to load glTF {}: {}", path, fastgltf::to_underlying(load.error()));
             return {};
         }
     } else {
-        OH_LOG_ERROR("Failed to determine glTF container of {}.", path.c_str());
+        OH_LOG_ERROR("Failed to determine glTF container of {}.", path);
         return {};
     }
 
@@ -143,8 +141,7 @@ std::vector<AllocatedImage> load_images(const GpuContext &gpu, fastgltf::Asset &
         if (img.has_value()) {
             images.push_back(*img);
         } else {
-            OH_LOG_ERROR(
-                "Failed to load texture {} of {}.", describe_image(image, i), gltf_path.c_str());
+            OH_LOG_ERROR("Failed to load texture {} of {}.", describe_image(image, i), gltf_path);
             // Push an empty image, so the image indices stay in glTF order.
             // This is safe, because whenever we see a null handle, we will use a default image and
             // destroying null handles is a no-op.
@@ -472,7 +469,7 @@ std::vector<std::shared_ptr<Node>> build_node_hierarchy(
 std::unique_ptr<LoadedGLTF> load_gltf(const GpuContext &gpu, const DefaultResources &defaults,
     MaterialSystem &material_system, std::filesystem::path path)
 {
-    OH_LOG_INFO("Loading GLTF: {}", path.c_str());
+    OH_LOG_INFO("Loading GLTF: {}", path);
 
     using clock = std::chrono::steady_clock;
     const clock::time_point load_start = clock::now();
@@ -514,8 +511,8 @@ std::unique_ptr<LoadedGLTF> load_gltf(const GpuContext &gpu, const DefaultResour
     OH_LOG_INFO("Loaded {} in {:.1f} ms: {}/{} images (parse {:.1f}, images {:.1f}, materials "
                 "{:.1f}, meshes "
                 "{:.1f}, nodes {:.1f}).",
-        path.filename().c_str(), total_ms, loaded_image_count, scene->images.size(), parse_ms,
-        images_ms, materials_ms, meshes_ms, nodes_ms);
+        path.filename(), total_ms, loaded_image_count, scene->images.size(), parse_ms, images_ms,
+        materials_ms, meshes_ms, nodes_ms);
 
     return scene;
 }
