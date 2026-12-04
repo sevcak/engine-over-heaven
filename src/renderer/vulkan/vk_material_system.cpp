@@ -23,15 +23,10 @@ void MaterialSystem::build_pipelines(const GpuContext &gpu, const MaterialPipeli
 void GLTFMetallic_Roughness::build_pipelines(
     const GpuContext &gpu, const MaterialPipelineInputs &inputs)
 {
-    VkShaderModule mesh_frag_shader;
-    if (!vkutil::load_shader_module(gpu.shader_dir / "mesh.frag.spv", gpu.device, &mesh_frag_shader)) {
-        OH_LOG_ERROR("Error building the mesh fragment shader module.");
-    }
-
-    VkShaderModule mesh_vertex_shader;
-    if (!vkutil::load_shader_module(gpu.shader_dir / "mesh.vert.spv", gpu.device, &mesh_vertex_shader)) {
-        OH_LOG_ERROR("Error building the mesh vertex shader module.");
-    }
+    VkShaderModule mesh_frag_shader =
+        vkutil::load_shader_module(gpu.shader_dir / "mesh.frag.spv", gpu.device);
+    VkShaderModule mesh_vertex_shader =
+        vkutil::load_shader_module(gpu.shader_dir / "mesh.vert.spv", gpu.device);
 
     DescriptorLayoutBuilder layout_builder;
     layout_builder.add_binding(0, VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER);
