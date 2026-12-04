@@ -5,6 +5,7 @@ project ("engine_over_heaven")
 find_package(Vulkan REQUIRED)
 
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/overheaven_shaders.cmake)
+include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/overheaven_runtime_files.cmake)
 
 add_subdirectory(third_party)
 
