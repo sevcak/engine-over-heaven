@@ -4,26 +4,34 @@
 
 # oh_copy_runtime_files(<target>)
 #
-# Adds post-build steps to <target> that copy:
-#   - the compiled SPIR-V shaders from the oh_shaders target into
-#     $<TARGET_FILE_DIR:target>/shaders, where the engine loads them from;
-#   - every DLL that <target> links against (from $<TARGET_RUNTIME_DLLS>) into
-#     $<TARGET_FILE_DIR:target>. On platforms without DLLs this list is empty.
+# Makes <target> get the files it needs at run time:
+#   - Shaders: creates an oh_copy_shaders_<target> target that copies the
+#     compiled SPIR-V from the oh_shaders target into
+#     $<TARGET_FILE_DIR:target>/shaders, where the engine loads them from. It
+#     has no outputs, so it runs on every build and copies only files that
+#     changed. That keeps the copies current after a shader-only edit, which a
+#     post-build step would miss because <target> isn't relinked. It depends
+#     on oh_shaders, so it copies only after compilation, and <target> depends
+#     on it.
+#   - DLLs: adds a post-build step that copies every DLL <target> links
+#     against (from $<TARGET_RUNTIME_DLLS>) into $<TARGET_FILE_DIR:target>.
+#     DLLs only change when <target> relinks, so post-build is enough. On
+#     platforms without DLLs the list is empty.
 #
-# It also makes <target> depend on oh_shaders, so the shaders are compiled
-# before they are copied. The oh_shaders target (cmake/overheaven_shaders.cmake)
-# must be defined before this function is called.
+# The oh_shaders target (cmake/overheaven_shaders.cmake) must be defined
+# before this function is called.
 #
 #   target  An executable target, e.g. overheaven_demo.
 function(oh_copy_runtime_files target)
   # Copy shaders.
   get_target_property(SHADERS_OUTPUT_DIR oh_shaders SHADERS_OUTPUT_DIR)
-  add_custom_command(
-    TARGET ${target} POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_directory ${SHADERS_OUTPUT_DIR} $<TARGET_FILE_DIR:${target}>/shaders
-    COMMAND_EXPAND_LISTS
+
+  add_custom_target(
+    oh_copy_shaders_${target}
+    COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different ${SHADERS_OUTPUT_DIR} $<TARGET_FILE_DIR:${target}>/shaders
   )
-  add_dependencies(${target} oh_shaders)
+  add_dependencies(oh_copy_shaders_${target} oh_shaders)
+  add_dependencies(${target} oh_copy_shaders_${target})
 
   # Copy DLLs.
   add_custom_command(
