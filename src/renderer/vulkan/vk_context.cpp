@@ -18,10 +18,13 @@ constexpr bool use_validation_layers = true;
 
 void GpuContext::init(SDL_Window *window)
 {
-    char *base_path = SDL_GetBasePath();
-    if (base_path) {
-        shader_dir = (std::filesystem::path(base_path) / "shaders").lexically_normal();
-        SDL_free(base_path);
+    char *base_path_ptr = SDL_GetBasePath();
+    if (base_path_ptr) {
+        // SDL2 returns UTF-8, so use `u8string` to build the std::filesystem::path properly.
+        // This is necessary because Windows allows UTF-8 non-ascii paths.
+        std::u8string base_path_utf8(base_path_ptr, base_path_ptr + std::strlen(base_path_ptr));
+        shader_dir = (std::filesystem::path(base_path_utf8) / "shaders").lexically_normal();
+        SDL_free(base_path_ptr);
     } else {
         OH_LOG_FATAL("SDL_GetBasePath failed: {}", SDL_GetError());
     }
