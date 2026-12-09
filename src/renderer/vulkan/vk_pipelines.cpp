@@ -16,10 +16,18 @@ VkShaderModule vkutil::load_shader_module(const std::filesystem::path &file_path
     usize file_size = static_cast<usize>(file.tellg());
 
     // SPIR-V is a stream of 32-bit words, so any other size means the file is not valid SPIR-V.
-    if (file_size == 0 || file_size % sizeof(u32) != 0) {
-        OH_LOG_FATAL("Shader file {} is not valid SPIR-V: its size ({} bytes) is not a non-zero "
-                     "multiple of 4.",
+    if (file_size % sizeof(u32) != 0) {
+        OH_LOG_FATAL(
+            "Shader file {} is not valid SPIR-V: its size ({} bytes) is not a multiple of 4.",
             file_path, file_size);
+    }
+
+    // Every SPIR-V module starts with a 5-word header, so a smaller file is truncated.
+    constexpr usize SPIRV_HEADER_SIZE = 5 * sizeof(u32);
+    if (file_size < SPIRV_HEADER_SIZE) {
+        OH_LOG_FATAL("Shader file {} is not valid SPIR-V: its size ({} bytes) is smaller than the "
+                     "{}-byte header.",
+            file_path, file_size, SPIRV_HEADER_SIZE);
     }
 
     std::vector<u32> buffer(file_size / sizeof(u32));
@@ -29,6 +37,14 @@ VkShaderModule vkutil::load_shader_module(const std::filesystem::path &file_path
 
     if (!file) {
         OH_LOG_FATAL("Failed to read shader file {}.", file_path);
+    }
+
+    // Every valid SPIR-V file starts with the same 4 bytes: the magic number 0x07230203.
+    constexpr u32 SPIRV_MAGIC_NUMBER = 0x07230203;
+    if (buffer[0] != SPIRV_MAGIC_NUMBER) {
+        OH_LOG_FATAL("Shader file {} is not valid SPIR-V: its first 4 bytes are not the magic "
+                     "number {:#010x}.",
+            file_path, SPIRV_MAGIC_NUMBER);
     }
 
     VkShaderModuleCreateInfo create_info = {};
