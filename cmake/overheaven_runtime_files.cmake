@@ -9,8 +9,10 @@
 #     compiled SPIR-V from the oh_shaders target into
 #     $<TARGET_FILE_DIR:target>/shaders, where the engine loads them from. It
 #     has no outputs, so it runs on every build and copies only files that
-#     changed. That keeps the copies current after a shader-only edit, which a
-#     post-build step would miss because <target> isn't relinked. It depends
+#     changed, then deletes copies whose SPIR-V no longer exists in the
+#     oh_shaders output (cmake/oh_prune_shaders.cmake). That keeps the copies
+#     current after a shader-only edit, which a post-build step would miss
+#     because <target> isn't relinked. It depends
 #     on oh_shaders, so it copies only after compilation, and <target> depends
 #     on it.
 #   - DLLs: adds a post-build step that copies every DLL <target> links
@@ -29,6 +31,8 @@ function(oh_copy_runtime_files target)
   add_custom_target(
     oh_copy_shaders_${target}
     COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different ${SHADERS_OUTPUT_DIR} $<TARGET_FILE_DIR:${target}>/shaders
+    COMMAND ${CMAKE_COMMAND} -DSRC_DIR=${SHADERS_OUTPUT_DIR} -DDST_DIR=$<TARGET_FILE_DIR:${target}>/shaders
+            -P ${PROJECT_SOURCE_DIR}/cmake/oh_prune_shaders.cmake
   )
   add_dependencies(oh_copy_shaders_${target} oh_shaders)
   add_dependencies(${target} oh_copy_shaders_${target})
