@@ -14,5 +14,3 @@ if (PROJECT_IS_TOP_LEVEL)
 endif()
 
 add_subdirectory(src)
-
-add_dependencies(oh_vulkan_renderer oh_shaders)
