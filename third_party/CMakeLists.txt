@@ -12,11 +12,11 @@ add_library(oh_stb_image INTERFACE)
 # embedding project already added one of them (before adding the engine), reuse its copy instead:
 # linking two copies of the same library into one binary would break anyway.
 if(NOT TARGET fastgltf::fastgltf)
-  add_subdirectory(fastgltf)
+  add_subdirectory(fastgltf SYSTEM)
 endif()
 
 if(NOT TARGET fmt::fmt)
-  add_subdirectory(fmt EXCLUDE_FROM_ALL)
+  add_subdirectory(fmt EXCLUDE_FROM_ALL SYSTEM)
 endif()
 
 if(NOT TARGET SDL2::SDL2)
