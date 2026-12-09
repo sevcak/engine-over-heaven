@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <cassert>
 #include <chrono>
+#include <cstring>
 #include <thread>
 
 #include <glm/gtc/matrix_transform.hpp>
@@ -25,6 +26,17 @@ void Engine::init(std::filesystem::path assets_path)
 {
     SDL_Init(SDL_INIT_VIDEO);
 
+    char *base_path_ptr = SDL_GetBasePath();
+    if (base_path_ptr) {
+        // SDL2 returns UTF-8, so use `u8string` to build the std::filesystem::path properly.
+        // This is necessary because Windows allows UTF-8 non-ascii paths.
+        std::u8string base_path_utf8(base_path_ptr, base_path_ptr + std::strlen(base_path_ptr));
+        _base_dir = std::filesystem::path(base_path_utf8).lexically_normal();
+        SDL_free(base_path_ptr);
+    } else {
+        OH_LOG_FATAL("SDL_GetBasePath failed: {}", SDL_GetError());
+    }
+
     Uint32 window_flags = SDL_WINDOW_VULKAN | SDL_WINDOW_RESIZABLE;
 
     constexpr int STARTUP_WIDTH = 1920;
@@ -34,7 +46,7 @@ void Engine::init(std::filesystem::path assets_path)
 
     int w, h;
     SDL_Vulkan_GetDrawableSize(_window, &w, &h);
-    renderer.init(_window, w, h);
+    renderer.init(_window, w, h, _base_dir / "shaders", _base_dir / "imgui.ini");
 
     main_camera.velocity = glm::vec3(0.0f);
     main_camera.position = glm::vec3(0.0f, 3.0f, 0.0f);

@@ -28,6 +28,10 @@ public:
 
     SDL_Window *_window { nullptr };
 
+    /** Directory containing the executable, from `SDL_GetBasePath`. Runtime files such as the
+     * shaders and imgui.ini are resolved relative to it. */
+    std::filesystem::path _base_dir;
+
     VulkanRenderer renderer;
 
     std::vector<SceneDefinition> scene_definitions;

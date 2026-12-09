@@ -9,8 +9,8 @@
 #include <iterator>
 #include <string>
 
-VkDescriptorPool init_imgui(
-    const GpuContext &gpu, SDL_Window *window, const VkFormat &swapchain_format)
+VkDescriptorPool init_imgui(const GpuContext &gpu, SDL_Window *window,
+    const VkFormat &swapchain_format, const std::filesystem::path &ini_path)
 {
     VkDescriptorPoolSize pool_sizes[] = { { VK_DESCRIPTOR_TYPE_SAMPLER, 1000 },
         { VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1000 },
@@ -33,11 +33,12 @@ VkDescriptorPool init_imgui(
 
     ImGui::CreateContext();
 
-    // Keep imgui.ini next to the executable instead of in whatever directory the
-    // engine was started from. ImGui keeps only the pointer, so the string must
-    // outlive the context.
-    static const std::string ini_path = (gpu.shader_dir.parent_path() / "imgui.ini").string();
-    ImGui::GetIO().IniFilename = ini_path.c_str();
+    // ImGui keeps only the pointer, so the string must outlive the context. ImGui expects
+    // UTF-8 on every platform, so use `u8string` instead of `string`, which converts to the
+    // ANSI code page on Windows.
+    static std::u8string ini_path_utf8;
+    ini_path_utf8 = ini_path.u8string();
+    ImGui::GetIO().IniFilename = reinterpret_cast<const char *>(ini_path_utf8.c_str());
 
     ImGui_ImplSDL2_InitForVulkan(window);
     ImGui_ImplVulkan_InitInfo init_info = {};
