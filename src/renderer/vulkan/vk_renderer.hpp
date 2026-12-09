@@ -69,7 +69,17 @@ public:
     MaterialSystem _material_system;
     DefaultResources _default_resources;
 
-    void init(SDL_Window *window, u32 width, u32 height);
+    /**
+     * @brief Create the GPU context, swapchain, render targets, passes and debug UI backend.
+     *
+     * @param window Window to render into.
+     * @param width Drawable width of the window in pixels.
+     * @param height Drawable height of the window in pixels.
+     * @param shader_dir Directory holding the compiled `.spv` shaders.
+     * @param imgui_ini_path File the debug UI saves its window layout to.
+     */
+    void init(SDL_Window *window, u32 width, u32 height, std::filesystem::path shader_dir,
+        const std::filesystem::path &imgui_ini_path);
 
     void cleanup();
 

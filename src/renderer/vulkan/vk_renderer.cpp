@@ -8,6 +8,7 @@
 #include <cstdlib>
 #include <logger/logger.hpp>
 #include <numeric>
+#include <utility>
 #include <vk_gpu_data.hpp>
 #include <vk_images.hpp>
 #include <vk_initializers.hpp>
@@ -33,11 +34,12 @@ void RenderStats::reset_counters()
     total_triangle_count = 0;
 }
 
-void VulkanRenderer::init(SDL_Window *window, u32 width, u32 height)
+void VulkanRenderer::init(SDL_Window *window, u32 width, u32 height,
+    std::filesystem::path shader_dir, const std::filesystem::path &imgui_ini_path)
 {
     _window = window;
 
-    _gpu.init(_window);
+    _gpu.init(_window, std::move(shader_dir));
     _swapchain.init(_gpu, width, height);
     create_render_targets({ width, height });
     init_commands();
@@ -48,7 +50,7 @@ void VulkanRenderer::init(SDL_Window *window, u32 width, u32 height)
     init_pipelines();
     _default_resources.init(_gpu, _material_system, _global_descriptor_allocator);
     init_object_buffers();
-    _imgui_pool = init_imgui(_gpu, _window, _swapchain.image_format);
+    _imgui_pool = init_imgui(_gpu, _window, _swapchain.image_format, imgui_ini_path);
 
     _is_initialized = true;
 }

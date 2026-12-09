@@ -30,15 +30,17 @@ struct GpuContext
     VkCommandBuffer imm_cmd_buffer;
     VkFence imm_fence;
 
-    /** Directory holding the compiled `.spv` shaders, resolved from the executable's location. */
+    /** Directory holding the compiled `.spv` shaders. */
     std::filesystem::path shader_dir;
 
     /**
      * @brief Create the instance, surface, device, queue, allocator and immediate-submit objects.
      *
      * @param window Window to create the presentation surface for.
+     * @param shader_directory Directory holding the compiled `.spv` shaders, stored in
+     * `shader_dir`.
      */
-    void init(SDL_Window *window);
+    void init(SDL_Window *window, std::filesystem::path shader_directory);
 
     /** Destroy everything `init` created. Every resource created through this context must be
      * destroyed first. */

@@ -17,10 +17,11 @@ struct SDL_Window;
  * @param window The window the SDL backend reads input from.
  * @param swapchain_format The format of the images the UI is drawn into. Taken by reference
  * because the backend keeps a pointer to it, so it must outlive the backend.
+ * @param ini_path File ImGui loads its window layout from and saves it to.
  * @return The descriptor pool the Vulkan backend allocates from. Pass it to `destroy_imgui`.
  */
-VkDescriptorPool init_imgui(
-    const GpuContext &gpu, SDL_Window *window, const VkFormat &swapchain_format);
+VkDescriptorPool init_imgui(const GpuContext &gpu, SDL_Window *window,
+    const VkFormat &swapchain_format, const std::filesystem::path &ini_path);
 
 /**
  * @brief Shut down the Vulkan backend and destroy its descriptor pool. The GPU must be idle.
