@@ -6,7 +6,7 @@
       "type": "cppdbg",
       "request": "launch",
       "program": "${command:cmake.launchTargetPath}",
-      "cwd": "${workspaceFolder}/bin",
+      "cwd": "${command:cmake.launchTargetDirectory}",
       "args": [],
       "stopAtEntry": false,
       "externalConsole": false,

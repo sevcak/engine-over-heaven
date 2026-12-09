@@ -7,6 +7,7 @@
 #include "imgui_impl_vulkan.h"
 
 #include <iterator>
+#include <string>
 
 VkDescriptorPool init_imgui(
     const GpuContext &gpu, SDL_Window *window, const VkFormat &swapchain_format)
@@ -31,6 +32,13 @@ VkDescriptorPool init_imgui(
     VK_CHECK(vkCreateDescriptorPool(gpu.device, &pool_info, nullptr, &imgui_pool));
 
     ImGui::CreateContext();
+
+    // Keep imgui.ini next to the executable instead of in whatever directory the
+    // engine was started from. ImGui keeps only the pointer, so the string must
+    // outlive the context.
+    static const std::string ini_path = (gpu.shader_dir.parent_path() / "imgui.ini").string();
+    ImGui::GetIO().IniFilename = ini_path.c_str();
+
     ImGui_ImplSDL2_InitForVulkan(window);
     ImGui_ImplVulkan_InitInfo init_info = {};
     init_info.Instance = gpu.instance;
