@@ -42,6 +42,14 @@ public:
     Camera main_camera;
     FlyCameraController camera_controller;
 
+    /**
+     * @brief Creates the window and renderer, sets up the camera and loads the first scene.
+     *
+     * Registers the built-in scene definitions and loads `scene_definitions[0]`. Sets
+     * `_is_initialized` on success, which `cleanup()` checks before tearing anything down.
+     *
+     * @param assets_path Directory holding the glTF assets the scene definitions refer to.
+     */
     void init(std::filesystem::path assets_path);
     void cleanup();
     void run();
