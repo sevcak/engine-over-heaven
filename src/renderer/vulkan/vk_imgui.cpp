@@ -25,7 +25,7 @@ VkDescriptorPool init_imgui(
     pool_info.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO;
     pool_info.flags = VK_DESCRIPTOR_POOL_CREATE_FREE_DESCRIPTOR_SET_BIT;
     pool_info.maxSets = 1000;
-    pool_info.poolSizeCount = (u32)std::size(pool_sizes);
+    pool_info.poolSizeCount = static_cast<u32>(std::size(pool_sizes));
     pool_info.pPoolSizes = pool_sizes;
 
     VkDescriptorPool imgui_pool;

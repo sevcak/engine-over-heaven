@@ -30,7 +30,7 @@ VkDescriptorSetLayout DescriptorLayoutBuilder::build(VkDevice device,
     info.pNext = p_next;
 
     info.pBindings = bindings.data();
-    info.bindingCount = (u32)bindings.size();
+    info.bindingCount = static_cast<u32>(bindings.size());
     info.flags = flags;
 
     VkDescriptorSetLayout set;
@@ -63,14 +63,14 @@ VkDescriptorPool DescriptorAllocatorGrowable::create_pool(
     std::vector<VkDescriptorPoolSize> pool_sizes;
     for (PoolSizeRatio ratio : pool_ratios) {
         pool_sizes.push_back(VkDescriptorPoolSize {
-            .type = ratio.type, .descriptorCount = (u32)(ratio.ratio * set_count) });
+            .type = ratio.type, .descriptorCount = static_cast<u32>(ratio.ratio * set_count) });
     }
 
     VkDescriptorPoolCreateInfo pool_info = {};
     pool_info.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO;
     pool_info.flags = 0;
     pool_info.maxSets = set_count;
-    pool_info.poolSizeCount = (u32)(pool_sizes.size());
+    pool_info.poolSizeCount = static_cast<u32>(pool_sizes.size());
     pool_info.pPoolSizes = pool_sizes.data();
 
     VkDescriptorPool new_pool;
@@ -209,5 +209,5 @@ void DescriptorWriter::update_set(VkDevice device, VkDescriptorSet set)
         write.dstSet = set;
     }
 
-    vkUpdateDescriptorSets(device, (u32)writes.size(), writes.data(), 0, nullptr);
+    vkUpdateDescriptorSets(device, static_cast<u32>(writes.size()), writes.data(), 0, nullptr);
 }

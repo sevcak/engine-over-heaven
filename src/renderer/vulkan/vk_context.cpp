@@ -5,6 +5,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
 #include <cstring>
 
 #include "VkBootstrap.h"
@@ -197,7 +198,7 @@ AllocatedImage GpuContext::create_image(
 }
 
 AllocatedImage GpuContext::create_image(
-    void *data, VkExtent3D size, VkFormat format, VkImageUsageFlags usage, bool mipmapped) const
+    const void *data, VkExtent3D size, VkFormat format, VkImageUsageFlags usage, bool mipmapped) const
 {
     usize data_size = size.depth * size.width * size.height * 4;
     AllocatedBuffer upload_buffer =
@@ -274,7 +275,7 @@ GPUMeshBuffers GpuContext::upload_mesh(std::span<u32> indices, std::span<Vertex>
     void *data = staging.info.pMappedData;
 
     memcpy(data, vertices.data(), vertex_buffer_size);
-    memcpy((char *)data + vertex_buffer_size, indices.data(), index_buffer_size);
+    memcpy(static_cast<std::byte *>(data) + vertex_buffer_size, indices.data(), index_buffer_size);
 
     immediate_submit([&](VkCommandBuffer cmd) {
         VkBufferCopy vertex_copy { 0 };

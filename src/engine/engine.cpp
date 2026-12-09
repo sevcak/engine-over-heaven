@@ -9,6 +9,7 @@
 #include <thread>
 
 #include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
 
 #include "imgui.h"
 #include "imgui_impl_sdl2.h"
@@ -24,7 +25,7 @@ void Engine::init(std::filesystem::path assets_path)
 {
     SDL_Init(SDL_INIT_VIDEO);
 
-    SDL_WindowFlags window_flags = (SDL_WindowFlags)(SDL_WINDOW_VULKAN | SDL_WINDOW_RESIZABLE);
+    Uint32 window_flags = SDL_WINDOW_VULKAN | SDL_WINDOW_RESIZABLE;
 
     constexpr int STARTUP_WIDTH = 1920;
     constexpr int STARTUP_HEIGHT = 1080;
@@ -138,10 +139,10 @@ void Engine::run()
             ImGui::SliderInt("Effect Index", &background.current_effect_index, 0,
                 background.effects.size() - 1);
 
-            ImGui::InputFloat4("data1", (f32 *)&selected.data.data1);
-            ImGui::InputFloat4("data2", (f32 *)&selected.data.data2);
-            ImGui::InputFloat4("data3", (f32 *)&selected.data.data3);
-            ImGui::InputFloat4("data4", (f32 *)&selected.data.data4);
+            ImGui::InputFloat4("data1", glm::value_ptr(selected.data.data1));
+            ImGui::InputFloat4("data2", glm::value_ptr(selected.data.data2));
+            ImGui::InputFloat4("data3", glm::value_ptr(selected.data.data3));
+            ImGui::InputFloat4("data4", glm::value_ptr(selected.data.data4));
         }
         ImGui::End();
 
@@ -197,7 +198,8 @@ void Engine::update_scene()
     f32 fov_deg = std::clamp(static_cast<f32>(cvar_main_fov.get()), 10.0f, 170.0f);
     const VkExtent2D extent = renderer._swapchain.extent;
     glm::mat4 projection = glm::perspective(
-        glm::radians(fov_deg), (f32)extent.width / (f32)extent.height, 10000.0f, 0.1f);
+        glm::radians(fov_deg),
+        static_cast<f32>(extent.width) / static_cast<f32>(extent.height), 10000.0f, 0.1f);
     projection[1][1] *= -1;
 
     renderer.scene_data.camera_position = glm::vec4(main_camera.position, 1.0f);

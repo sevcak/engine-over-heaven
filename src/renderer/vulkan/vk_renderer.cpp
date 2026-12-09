@@ -131,7 +131,7 @@ void VulkanRenderer::draw(
     // Read back the visible triangle count the cull pass wrote the last time this frame ran.
     stats.reset_counters();
     stats.total_triangle_count = scene.total_triangle_count;
-    GPURenderStats *gpu_stats = (GPURenderStats *)frame.render_stats_buffer.info.pMappedData;
+    auto *gpu_stats = static_cast<GPURenderStats *>(frame.render_stats_buffer.info.pMappedData);
     stats.visible_triangle_count = gpu_stats->visible_triangles;
     memset(gpu_stats, 0, sizeof(GPURenderStats));
 
@@ -403,7 +403,7 @@ VkDescriptorSet VulkanRenderer::create_scene_data_set(const RenderScene &scene)
 {
     AllocatedBuffer &scene_data_buffer = get_current_frame().scene_data_buffer;
 
-    GPUSceneData *scene_uniform_data = (GPUSceneData *)scene_data_buffer.info.pMappedData;
+    auto *scene_uniform_data = static_cast<GPUSceneData *>(scene_data_buffer.info.pMappedData);
     *scene_uniform_data = scene_data;
 
     VkDescriptorSet scene_data_set = get_current_frame().frame_descriptors.allocate(

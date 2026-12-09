@@ -200,7 +200,8 @@ void load_materials(const GpuContext &gpu, const DefaultResources &defaults,
         sizeof(GLTFMetallic_Roughness::MaterialConstants) * asset.materials.size(),
         VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT, VMA_MEMORY_USAGE_CPU_TO_GPU);
     GLTFMetallic_Roughness::MaterialConstants *scene_material_constants =
-        (GLTFMetallic_Roughness::MaterialConstants *)scene.material_data_buffer.info.pMappedData;
+        static_cast<GLTFMetallic_Roughness::MaterialConstants *>(
+            scene.material_data_buffer.info.pMappedData);
 
     // Load the materials.
     usize data_index = 0;
@@ -309,15 +310,15 @@ std::vector<std::shared_ptr<MeshAsset>> load_meshes(const GpuContext &gpu,
             const fastgltf::Accessor &index_accessor = asset.accessors[*p.indicesAccessor];
 
             GeoSurface new_surface;
-            new_surface.start_index = (u32)indices.size();
-            new_surface.count = (u32)index_accessor.count;
+            new_surface.start_index = static_cast<u32>(indices.size());
+            new_surface.count = static_cast<u32>(index_accessor.count);
 
             const usize initial_vert = vertices.size();
 
             // Offset the indices so they point into this mesh's shared vertex buffer.
             indices.reserve(indices.size() + index_accessor.count);
             fastgltf::iterateAccessor<u32>(asset, index_accessor,
-                [&](u32 idx) { indices.push_back(idx + (u32)initial_vert); });
+                [&](u32 idx) { indices.push_back(idx + static_cast<u32>(initial_vert)); });
 
             // Positions set every vertex, so give the optional attributes their defaults here.
             vertices.resize(vertices.size() + pos_accessor.count);
@@ -569,8 +570,8 @@ std::optional<AllocatedImage> load_image(const GpuContext &gpu, fastgltf::Asset 
                     &width, &height, &n_channels, 4);
                 if (data) {
                     VkExtent3D image_size;
-                    image_size.width = (u32)width;
-                    image_size.height = (u32)height;
+                    image_size.width = static_cast<u32>(width);
+                    image_size.height = static_cast<u32>(height);
                     image_size.depth = 1;
 
                     new_image = gpu.create_image(data, image_size, VK_FORMAT_R8G8B8A8_UNORM,

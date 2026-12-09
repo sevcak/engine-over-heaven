@@ -7,15 +7,15 @@ void DefaultResources::init(const GpuContext &gpu, MaterialSystem &material_syst
     DescriptorAllocatorGrowable &descriptor_allocator)
 {
     u32 white = glm::packUnorm4x8(glm::vec4(1.0f, 1.0f, 1.0f, 1.0f));
-    white_image = gpu.create_image((void *)&white, VkExtent3D { 1, 1, 1 },
+    white_image = gpu.create_image(&white, VkExtent3D { 1, 1, 1 },
         VK_FORMAT_R8G8B8A8_UNORM, VK_IMAGE_USAGE_SAMPLED_BIT);
 
     u32 grey = glm::packUnorm4x8(glm::vec4(0.66f, 0.66f, 0.66f, 1.0f));
-    grey_image = gpu.create_image((void *)&grey, VkExtent3D { 1, 1, 1 }, VK_FORMAT_R8G8B8A8_UNORM,
+    grey_image = gpu.create_image(&grey, VkExtent3D { 1, 1, 1 }, VK_FORMAT_R8G8B8A8_UNORM,
         VK_IMAGE_USAGE_SAMPLED_BIT);
 
     u32 black = glm::packUnorm4x8(glm::vec4(0.0f, 0.0f, 0.0f, 1.0f));
-    black_image = gpu.create_image((void *)&black, VkExtent3D { 1, 1, 1 },
+    black_image = gpu.create_image(&black, VkExtent3D { 1, 1, 1 },
         VK_FORMAT_R8G8B8A8_UNORM, VK_IMAGE_USAGE_SAMPLED_BIT);
 
     u32 magenta = glm::packUnorm4x8(glm::vec4(1.0f, 0.0f, 1.0f, 1.0f));
@@ -50,7 +50,8 @@ void DefaultResources::init(const GpuContext &gpu, MaterialSystem &material_syst
             VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT, VMA_MEMORY_USAGE_CPU_TO_GPU);
 
     GLTFMetallic_Roughness::MaterialConstants *constants =
-        (GLTFMetallic_Roughness::MaterialConstants *)default_material_constants.info.pMappedData;
+        static_cast<GLTFMetallic_Roughness::MaterialConstants *>(
+            default_material_constants.info.pMappedData);
     constants->color_factors = glm::vec4 { 1.0f, 1.0f, 1.0f, 1.0f };
     constants->metal_rough_factors = glm::vec4 { 0.0f, 0.5f, 0.0f, 0.0f };
 

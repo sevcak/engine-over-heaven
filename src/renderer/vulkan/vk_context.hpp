@@ -90,7 +90,7 @@ struct GpuContext
      * @param mipmapped Allocate and generate a full mip chain.
      * @return The new image.
      */
-    AllocatedImage create_image(void *data, VkExtent3D size, VkFormat format,
+    AllocatedImage create_image(const void *data, VkExtent3D size, VkFormat format,
         VkImageUsageFlags usage, bool mipmapped = false) const;
 
     void destroy_image(const AllocatedImage &image) const;

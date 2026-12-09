@@ -13,7 +13,7 @@ VkShaderModule vkutil::load_shader_module(const std::filesystem::path &file_path
         OH_LOG_FATAL("Failed to open shader file {}.", file_path);
     }
 
-    usize file_size = (usize)file.tellg();
+    usize file_size = static_cast<usize>(file.tellg());
 
     // SPIR-V is a stream of 32-bit words, so any other size means the file is not valid SPIR-V.
     if (file_size == 0 || file_size % sizeof(u32) != 0) {
@@ -25,7 +25,7 @@ VkShaderModule vkutil::load_shader_module(const std::filesystem::path &file_path
     std::vector<u32> buffer(file_size / sizeof(u32));
 
     file.seekg(0);
-    file.read((char *)buffer.data(), file_size);
+    file.read(reinterpret_cast<char *>(buffer.data()), static_cast<std::streamsize>(file_size));
 
     if (!file) {
         OH_LOG_FATAL("Failed to read shader file {}.", file_path);
@@ -86,7 +86,7 @@ VkPipeline PipelineBuilder::build_pipeline(VkDevice device)
         .sType = VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO
     };
     pipeline_info.pNext = &_render_info;
-    pipeline_info.stageCount = (u32)_shader_stages.size();
+    pipeline_info.stageCount = static_cast<u32>(_shader_stages.size());
     pipeline_info.pStages = _shader_stages.data();
     pipeline_info.pVertexInputState = &_vertex_input_info;
     pipeline_info.pInputAssemblyState = &_input_assembly;
