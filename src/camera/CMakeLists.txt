@@ -7,4 +7,4 @@ add_library(oh_camera STATIC
 
 set_property(TARGET oh_camera PROPERTY CXX_STANDARD 20)
 target_include_directories(oh_camera PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/..")
-target_link_libraries(oh_camera PUBLIC glm SDL2::SDL2 imgui)
+target_link_libraries(oh_camera PUBLIC oh_glm SDL2::SDL2 oh_imgui)

@@ -39,11 +39,11 @@ target_include_directories(oh_vulkan_renderer PUBLIC "${CMAKE_CURRENT_SOURCE_DIR
 target_link_libraries(oh_vulkan_renderer PUBLIC
     oh_core
     oh_camera
-    vma
-    glm
+    oh_vma
+    oh_glm
     Vulkan::Vulkan
     fmt::fmt
     SDL2::SDL2
-    vkbootstrap
-    imgui
+    oh_vkbootstrap
+    oh_imgui
 )
