@@ -1,6 +1,4 @@
 #include "logger.hpp"
-#include <cassert>
-#include <fmt/format.h>
 
 namespace logger
 {

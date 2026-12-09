@@ -1,7 +1,7 @@
 #pragma once
 
+#include <cstdlib>
 #include <fmt/format.h>
-// Lets log calls format std::filesystem::path directly, converting to UTF-8 on Windows.
 #include <fmt/std.h>
 #include <source_location>
 #include <string_view>
@@ -76,7 +76,7 @@ struct LogLocationWrapper
  * @brief Log a fatal error message and terminate the program.
  *
  * Format the message with LogLevel::Fatal and output it with source location details.
- * Afterwards, flush the output and terminate the program using `abort()`.
+ * Afterwards, flush the output and terminate the program using `std::abort()`.
  *
  * @tparam Args Types of the format arguments.
  * @param fmt Wrapper holding the format string and source location.
@@ -89,7 +89,7 @@ void fatal(std::type_identity_t<LogLocationWrapper<Args...>> fmt, Args &&...args
     log_message(
         LogLevel::Fatal, fmt::format(fmt.fmt_str, std::forward<Args>(args)...), fmt.location);
     std::fflush(stdout);
-    abort();
+    std::abort();
 }
 
 /**
@@ -183,6 +183,7 @@ void trace(std::type_identity_t<LogLocationWrapper<Args...>> fmt, Args &&...args
  *
  * Format the message using fmt syntax and log it with LogLevel::Fatal.
  * Automatically capture and output source location (file, line, column).
+ * Afterwards, flush the output and terminate the program using `std::abort()`.
  *
  * @param ... Format string followed by optional formatting arguments.
  */
