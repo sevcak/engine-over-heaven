@@ -32,7 +32,7 @@ function(oh_copy_runtime_files target)
     oh_copy_shaders_${target}
     COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different ${SHADERS_OUTPUT_DIR} $<TARGET_FILE_DIR:${target}>/shaders
     COMMAND ${CMAKE_COMMAND} -DSRC_DIR=${SHADERS_OUTPUT_DIR} -DDST_DIR=$<TARGET_FILE_DIR:${target}>/shaders
-            -P ${PROJECT_SOURCE_DIR}/cmake/oh_prune_shaders.cmake
+            -P ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/oh_prune_shaders.cmake
   )
   add_dependencies(oh_copy_shaders_${target} oh_shaders)
   add_dependencies(${target} oh_copy_shaders_${target})
