@@ -10,7 +10,9 @@
 #include <fastgltf/types.hpp>
 #include <iostream>
 // The loader is the only user of stb_image, so its implementation is compiled here.
+// STBI_WINDOWS_UTF8 makes stbi_load treat file names as UTF-8 on Windows instead of the ANSI code page.
 #define STB_IMAGE_IMPLEMENTATION
+#define STBI_WINDOWS_UTF8
 #include <stb_image.h>
 
 #include <fastgltf/core.hpp>
@@ -559,8 +561,12 @@ std::optional<AllocatedImage> load_image(const GpuContext &gpu, fastgltf::Asset 
                 assert(filepath.fileByteOffset == 0);
                 assert(filepath.uri.isLocalPath());
 
-                const std::string path = gltf_path.parent_path() / filepath.uri.fspath();
-                unsigned char *data = stbi_load(path.c_str(), &width, &height, &n_channels, 4);
+                // `u8string()` is the portable way to get UTF-8 bytes out of a path. stbi_load
+                // takes `const char *`, and STBI_WINDOWS_UTF8 makes it read them as UTF-8.
+                const std::u8string path =
+                    (gltf_path.parent_path() / filepath.uri.fspath()).u8string();
+                unsigned char *data = stbi_load(reinterpret_cast<const char *>(path.c_str()),
+                    &width, &height, &n_channels, 4);
                 if (data) {
                     VkExtent3D image_size;
                     image_size.width = (u32)width;
