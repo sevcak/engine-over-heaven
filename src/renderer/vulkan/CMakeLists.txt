@@ -47,3 +47,4 @@ target_link_libraries(oh_vulkan_renderer PUBLIC
     oh_vkbootstrap
     oh_imgui
 )
+target_link_libraries(oh_vulkan_renderer PRIVATE oh_warnings)

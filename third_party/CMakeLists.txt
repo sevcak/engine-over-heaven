@@ -23,7 +23,7 @@ if(NOT TARGET SDL2::SDL2)
   # SDL otherwise adds a generic "uninstall" target, which clashes with many other projects.
   set(SDL2_DISABLE_UNINSTALL ON CACHE BOOL "Disable SDL's uninstall target")
   set(SDL_TEST OFF CACHE BOOL "Build the SDL2_test library")
-  add_subdirectory(SDL EXCLUDE_FROM_ALL)
+  add_subdirectory(SDL EXCLUDE_FROM_ALL SYSTEM)
 endif()
 
 target_sources(oh_vkbootstrap PRIVATE 
@@ -31,14 +31,14 @@ target_sources(oh_vkbootstrap PRIVATE
   vkbootstrap/VkBootstrap.cpp
   )
 
-target_include_directories(oh_vkbootstrap PUBLIC vkbootstrap)
+target_include_directories(oh_vkbootstrap SYSTEM PUBLIC vkbootstrap)
 target_link_libraries(oh_vkbootstrap PUBLIC Vulkan::Vulkan $<$<BOOL:UNIX>:${CMAKE_DL_LIBS}>)
 set_property(TARGET oh_vkbootstrap PROPERTY CXX_STANDARD 20)
 
 #both vma and glm and header only libs so we only need the include path
-target_include_directories(oh_vma INTERFACE vma)
+target_include_directories(oh_vma SYSTEM INTERFACE vma)
 
-target_include_directories(oh_glm INTERFACE glm)
+target_include_directories(oh_glm SYSTEM INTERFACE glm)
 
 #add_library(sdl2 INTERFACE)
 
@@ -49,7 +49,7 @@ target_include_directories(oh_glm INTERFACE glm)
 
 add_library(oh_imgui STATIC)
 
-target_include_directories(oh_imgui PUBLIC imgui)
+target_include_directories(oh_imgui SYSTEM PUBLIC imgui)
 
 target_sources(oh_imgui PRIVATE 
   imgui/imgui.h
@@ -65,4 +65,4 @@ target_sources(oh_imgui PRIVATE
 
 target_link_libraries(oh_imgui PUBLIC Vulkan::Vulkan SDL2::SDL2)
 
-target_include_directories(oh_stb_image INTERFACE stb_image)
+target_include_directories(oh_stb_image SYSTEM INTERFACE stb_image)
