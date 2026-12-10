@@ -3,8 +3,8 @@
 /**
  * @file
  * The Vulkan renderer: owns the GPU context, swapchain, passes and per-frame resources, and records
- * one frame per `draw()` call. Also defines the per-frame inputs, result and stats `draw()`
- * exchanges.
+ * one frame per `draw()` call. Also defines the per-frame result and stats `draw()`
+ * returns.
  */
 
 #include "vk_context.hpp"
@@ -23,6 +23,7 @@
 #include "passes/forward_pass.hpp"
 
 #include <core/types.hpp>
+#include <renderer/frame_inputs.hpp>
 #include <vector>
 #include <vulkan/vulkan_core.h>
 
@@ -37,26 +38,6 @@ struct RenderStats
     f32 mesh_draw_time;
 
     void reset_counters();
-};
-
-/**
- * Per-frame camera and lighting state. The engine fills it each frame, and `draw()` turns it into
- * the `GPUSceneData` uniform.
- */
-struct FrameInputs
-{
-    /** World-to-view transform. */
-    glm::mat4 view;
-    /** View-to-clip transform (reverse-Z, Y flipped for Vulkan). */
-    glm::mat4 proj;
-    /** Camera position in world space, `.w` = 1. Also used to sort transparent surfaces. */
-    glm::vec4 camera_position;
-    /** Ambient light color. */
-    glm::vec4 ambient_color;
-    /** Sunlight color. */
-    glm::vec4 sun_color;
-    /** `.xyz`: sunlight direction, `.w`: sun power. */
-    glm::vec4 sun_direction;
 };
 
 enum class FrameResult : u8
