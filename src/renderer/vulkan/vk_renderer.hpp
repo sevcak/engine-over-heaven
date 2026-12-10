@@ -3,7 +3,8 @@
 /**
  * @file
  * The Vulkan renderer: owns the GPU context, swapchain, passes and per-frame resources, and records
- * one frame per `draw()` call. Also defines the per-frame inputs, result and stats `draw()` exchanges.
+ * one frame per `draw()` call. Also defines the per-frame inputs, result and stats `draw()`
+ * exchanges.
  */
 
 #include "vk_context.hpp"
@@ -32,6 +33,7 @@ struct RenderStats
     int visible_triangle_count;
     int total_triangle_count;
     int drawcall_count;
+    /** Time spent drawing the mesh, in milliseconds. */
     f32 mesh_draw_time;
 
     void reset_counters();

@@ -161,7 +161,7 @@ FrameResult VulkanRenderer::draw(
     memset(gpu_stats, 0, sizeof(GPURenderStats));
 
     if (scene.total_triangle_count > 0) {
-        auto start_time = std::chrono::system_clock::now();
+        auto start_time = std::chrono::steady_clock::now();
 
         GPUSceneData gpu_scene_data = gpu_scene_data_from_frame_inputs(frame_inputs);
 
@@ -176,10 +176,9 @@ FrameResult VulkanRenderer::draw(
         stats.drawcall_count = record_forward_pass(cmd, scene, frame.indirect_buffer.buffer,
             scene_data_set, _draw_image.image_view, _depth_image.image_view, _draw_extent);
 
-        auto end_time = std::chrono::system_clock::now();
-        auto time_elapsed =
-            std::chrono::duration_cast<std::chrono::milliseconds>(end_time - start_time);
-        stats.mesh_draw_time = time_elapsed.count() / 1000.0f;
+        auto end_time = std::chrono::steady_clock::now();
+        stats.mesh_draw_time =
+            std::chrono::duration<f32, std::milli>(end_time - start_time).count();
     }
 
     // Transition the draw image and the swapchain image into their correct transfer layouts.
