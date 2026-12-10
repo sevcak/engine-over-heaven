@@ -40,7 +40,7 @@ struct RenderStats
     void reset_counters();
 };
 
-enum class FrameResult : u8
+enum class [[nodiscard]] FrameResult : u8
 {
     /** The frame was presented and the swapchain is still usable as-is. */
     Ok,
