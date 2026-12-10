@@ -187,7 +187,10 @@ void Engine::run()
 
         update_scene();
 
-        renderer.draw(render_scene, main_camera, stats.render, _resize_requested);
+        FrameResult result = renderer.draw(render_scene, frame_inputs, stats.render);
+        if (result == FrameResult::SwapchainOutOfDate) {
+            _resize_requested = true;
+        }
 
         auto frame_end = std::chrono::system_clock::now();
         auto frame_elapsed =
@@ -209,20 +212,18 @@ void Engine::update_scene()
     glm::mat4 view = main_camera.get_view_matrix();
     f32 fov_deg = std::clamp(static_cast<f32>(cvar_main_fov.get()), 10.0f, 170.0f);
     const VkExtent2D extent = renderer._swapchain.extent;
-    glm::mat4 projection = glm::perspective(
-        glm::radians(fov_deg),
+    glm::mat4 projection = glm::perspective(glm::radians(fov_deg),
         static_cast<f32>(extent.width) / static_cast<f32>(extent.height), 10000.0f, 0.1f);
     projection[1][1] *= -1;
 
-    renderer.scene_data.camera_position = glm::vec4(main_camera.position, 1.0f);
+    frame_inputs.camera_position = glm::vec4(main_camera.position, 1.0f);
 
-    renderer.scene_data.view = view;
-    renderer.scene_data.proj = projection;
-    renderer.scene_data.viewproj = projection * view;
+    frame_inputs.view = view;
+    frame_inputs.proj = projection;
 
-    renderer.scene_data.ambient_color = glm::vec4(0.1f);
-    renderer.scene_data.sunlight_color = glm::vec4(1.0f);
-    renderer.scene_data.sunlight_direction = glm::vec4(0.0f, 1.0f, 0.5f, 1.0f);
+    frame_inputs.ambient_color = glm::vec4(0.1f);
+    frame_inputs.sun_color = glm::vec4(1.0f);
+    frame_inputs.sun_direction = glm::vec4(0.0f, 1.0f, 0.5f, 1.0f);
 
     auto end_time = std::chrono::system_clock::now();
     auto time_elapsed =
