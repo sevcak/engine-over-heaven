@@ -2,7 +2,7 @@
 # don't inherit them; third-party headers are excluded by being SYSTEM includes.
 add_library(oh_warnings INTERFACE)
 target_compile_options(oh_warnings INTERFACE
-    $<$<CXX_COMPILER_ID:Clang,GNU>:-Wold-style-cast -Werror=old-style-cast>)
+    $<$<CXX_COMPILER_ID:Clang,GNU>:-Wall -Wextra -Wold-style-cast -Werror -Wno-missing-field-initializers>)
 
 add_subdirectory(logger)
 add_subdirectory(core)

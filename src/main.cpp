@@ -4,7 +4,7 @@
 #error "The path to the assets must be set."
 #endif
 
-int main(int argc, char *argv[])
+int main()
 {
     Engine engine;
 

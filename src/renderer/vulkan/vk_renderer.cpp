@@ -302,7 +302,7 @@ void VulkanRenderer::init_commands()
     VkCommandPoolCreateInfo command_pool_info = vkinit::command_pool_create_info(
         _gpu.graphics_queue_family, VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT);
 
-    for (int i = 0; i < FRAME_OVERLAP; i++) {
+    for (uint32_t i = 0; i < FRAME_OVERLAP; i++) {
         VK_CHECK(vkCreateCommandPool(
             _gpu.device, &command_pool_info, nullptr, &_frames[i].command_pool));
 
@@ -327,7 +327,7 @@ void VulkanRenderer::init_sync_structures()
     VkFenceCreateInfo fence_create_info = vkinit::fence_create_info(VK_FENCE_CREATE_SIGNALED_BIT);
     VkSemaphoreCreateInfo semaphore_create_info = vkinit::semaphore_create_info();
 
-    for (int i = 0; i < FRAME_OVERLAP; i++) {
+    for (uint32_t i = 0; i < FRAME_OVERLAP; i++) {
         VK_CHECK(vkCreateFence(_gpu.device, &fence_create_info, nullptr, &_frames[i].render_fence));
         VK_CHECK(vkCreateSemaphore(
             _gpu.device, &semaphore_create_info, nullptr, &_frames[i].swapchain_semaphore));
@@ -352,7 +352,7 @@ void VulkanRenderer::init_descriptors()
 
     _global_descriptor_allocator.init(_gpu.device, 10, sizes);
 
-    for (int i = 0; i < FRAME_OVERLAP; i++) {
+    for (uint32_t i = 0; i < FRAME_OVERLAP; i++) {
         std::vector<DescriptorAllocatorGrowable::PoolSizeRatio> frame_sizes = {
             { VK_DESCRIPTOR_TYPE_STORAGE_IMAGE, 3 }, { VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 3 },
             { VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, 3 },
