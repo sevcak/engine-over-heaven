@@ -7,7 +7,7 @@ target_compile_options(oh_warnings INTERFACE
 add_subdirectory(logger)
 add_subdirectory(core)
 add_subdirectory(camera)
-add_subdirectory(renderer/vulkan)
+add_subdirectory(renderer)
 add_subdirectory(assets)
 add_subdirectory(scene)
 add_subdirectory(engine)
