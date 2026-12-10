@@ -93,7 +93,7 @@ void Engine::run()
     bool quit = false;
 
     while (!quit) {
-        auto frame_start = std::chrono::system_clock::now();
+        auto frame_start = std::chrono::steady_clock::now();
 
         while (SDL_PollEvent(&e) != 0) {
             if (e.type == SDL_QUIT)
@@ -192,16 +192,14 @@ void Engine::run()
             _resize_requested = true;
         }
 
-        auto frame_end = std::chrono::system_clock::now();
-        auto frame_elapsed =
-            std::chrono::duration_cast<std::chrono::microseconds>(frame_end - frame_start).count();
-        stats.frametime = frame_elapsed / 1000.0f;
+        auto frame_end = std::chrono::steady_clock::now();
+        stats.frametime = std::chrono::duration<f32, std::milli>(frame_end - frame_start).count();
     }
 }
 
 void Engine::update_scene()
 {
-    auto start_time = std::chrono::system_clock::now();
+    auto start_time = std::chrono::steady_clock::now();
 
     f32 dt = stats.frametime / 1000.0f;
     if (dt <= 0.0f) {
@@ -225,11 +223,8 @@ void Engine::update_scene()
     frame_inputs.sun_color = glm::vec4(1.0f);
     frame_inputs.sun_direction = glm::vec4(0.0f, 1.0f, 0.5f, 1.0f);
 
-    auto end_time = std::chrono::system_clock::now();
-    auto time_elapsed =
-        std::chrono::duration_cast<std::chrono::microseconds>(end_time - start_time);
-
-    stats.scene_update_time = time_elapsed.count() / 1000.0f;
+    auto end_time = std::chrono::steady_clock::now();
+    stats.scene_update_time = std::chrono::duration<f32, std::milli>(end_time - start_time).count();
 }
 
 void Engine::load_scene(int index)
