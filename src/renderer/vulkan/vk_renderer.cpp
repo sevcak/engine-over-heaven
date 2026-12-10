@@ -108,14 +108,14 @@ FrameResult VulkanRenderer::draw(
 
     get_current_frame().frame_descriptors.clear_pools(_gpu.device);
 
-    bool resize_requested = false;
+    bool resize_required = false;
     u32 swapchain_image_index;
     VkResult e = vkAcquireNextImageKHR(_gpu.device, _swapchain.handle, 1000000000,
         get_current_frame().swapchain_semaphore, nullptr, &swapchain_image_index);
     if (e == VK_ERROR_OUT_OF_DATE_KHR) {
-        return FrameResult::SwapchainOutOfDate;
+        return FrameResult::SwapchainNeedsRebuild;
     } else if (e == VK_SUBOPTIMAL_KHR) {
-        resize_requested = true;
+        resize_required = true;
     } else if (e != VK_SUCCESS) {
         OH_LOG_FATAL("Failed to acquire swapchain image: {}", string_VkResult(e));
     }
@@ -230,14 +230,16 @@ FrameResult VulkanRenderer::draw(
 
     VkResult present_result = vkQueuePresentKHR(_gpu.graphics_queue, &present_info);
     if (present_result == VK_ERROR_OUT_OF_DATE_KHR) {
-        return FrameResult::SwapchainOutOfDate;
-    } else if (present_result != VK_SUCCESS && present_result != VK_SUBOPTIMAL_KHR) {
+        resize_required = true;
+    } else if (present_result == VK_SUBOPTIMAL_KHR) {
+        resize_required = true;
+    } else if (present_result != VK_SUCCESS) {
         OH_LOG_FATAL("Failed to present swapchain image: {}", string_VkResult(present_result));
     }
 
     _frame_number++;
 
-    return resize_requested ? FrameResult::SwapchainOutOfDate : FrameResult::Ok;
+    return resize_required ? FrameResult::SwapchainNeedsRebuild : FrameResult::Ok;
 }
 
 void VulkanRenderer::create_render_targets(VkExtent2D extent)

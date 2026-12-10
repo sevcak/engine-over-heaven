@@ -188,7 +188,7 @@ void Engine::run()
         update_scene();
 
         FrameResult result = renderer.draw(render_scene, frame_inputs, stats.render);
-        if (result == FrameResult::SwapchainOutOfDate) {
+        if (result == FrameResult::SwapchainNeedsRebuild) {
             _resize_requested = true;
         }
 
