@@ -14,7 +14,7 @@ u32 record_forward_pass(VkCommandBuffer cmd, const RenderScene &scene, VkBuffer 
     VkRenderingAttachmentInfo depth_attachment =
         vkinit::depth_attachment_info(depth_view, VK_IMAGE_LAYOUT_DEPTH_ATTACHMENT_OPTIMAL);
 
-    VkRenderingInfo render_info =
+    const VkRenderingInfo render_info =
         vkinit::rendering_info(extent, &color_attachment, &depth_attachment);
     vkCmdBeginRendering(cmd, &render_info);
 
@@ -44,7 +44,7 @@ u32 record_forward_pass(VkCommandBuffer cmd, const RenderScene &scene, VkBuffer 
     u32 batch_start = 0;
     u32 batch_count = 0;
 
-    auto flush_batch = [&]() {
+    const auto flush_batch = [&]() {
         if (batch_count == 0)
             return;
 
@@ -57,8 +57,8 @@ u32 record_forward_pass(VkCommandBuffer cmd, const RenderScene &scene, VkBuffer 
 
         vkCmdBindIndexBuffer(cmd, last_index_buffer, 0, VK_INDEX_TYPE_UINT32);
 
-        u32 offset = batch_start * sizeof(VkDrawIndexedIndirectCommand);
-        u32 stride = sizeof(VkDrawIndexedIndirectCommand);
+        const u32 offset = batch_start * sizeof(VkDrawIndexedIndirectCommand);
+        const u32 stride = sizeof(VkDrawIndexedIndirectCommand);
         vkCmdDrawIndexedIndirect(cmd, indirect_buffer, offset, batch_count, stride);
         drawcall_count++;
 

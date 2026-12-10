@@ -17,7 +17,7 @@
 
 #define VK_CHECK(x)                                                                                \
     do {                                                                                           \
-        VkResult err = x;                                                                          \
+        const VkResult err = x;                                                                    \
         if (err) {                                                                                 \
             OH_LOG_FATAL("Detected Vulkan error: {}", string_VkResult(err));                       \
         }                                                                                          \

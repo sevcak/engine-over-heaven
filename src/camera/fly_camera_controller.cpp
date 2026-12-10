@@ -20,7 +20,7 @@ void FlyCameraController::toggle_captured()
 
 void FlyCameraController::process_sdl_event(const SDL_Event &e)
 {
-    ImGuiIO &io = ImGui::GetIO();
+    const ImGuiIO &io = ImGui::GetIO();
 
     if (e.type == SDL_MOUSEBUTTONDOWN && e.button.button == SDL_BUTTON_RIGHT) {
         if (!io.WantCaptureMouse) {
@@ -62,9 +62,9 @@ void FlyCameraController::update(f32 dt)
     const Uint8 *state = SDL_GetKeyboardState(nullptr);
 
     glm::vec3 move_dir(0.0f);
-    glm::vec3 forward = camera->get_forward_vector();
-    glm::vec3 right = camera->get_right_vector();
-    glm::vec3 up(0.0f, 1.0f, 0.0f);
+    const glm::vec3 forward = camera->get_forward_vector();
+    const glm::vec3 right = camera->get_right_vector();
+    const glm::vec3 up(0.0f, 1.0f, 0.0f);
 
     if (state[SDL_SCANCODE_W]) {
         move_dir += forward;

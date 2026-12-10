@@ -40,14 +40,14 @@ struct Node : public IRenderable
     void refresh_transform(const glm::mat4 &parent_matrix)
     {
         world_transform = parent_matrix * local_transform;
-        for (auto c : children) {
+        for (const auto &c : children) {
             c->refresh_transform(world_transform);
         }
     }
 
     virtual void draw(const glm::mat4 &top_matrix, DrawContext &ctx)
     {
-        for (auto &c : children) {
+        for (const auto &c : children) {
             c->draw(top_matrix, ctx);
         }
     }
