@@ -148,8 +148,8 @@ void Engine::run()
 
             ImGui::Text("Selected effect: %s", selected.name);
 
-            ImGui::SliderInt(
-                "Effect Index", &background.current_effect_index, 0, background.effects.size() - 1);
+            ImGui::SliderInt("Effect Index", &background.current_effect_index, 0,
+                static_cast<int>(background.effects.size()) - 1);
 
             ImGui::InputFloat4("data1", glm::value_ptr(selected.data.data1));
             ImGui::InputFloat4("data2", glm::value_ptr(selected.data.data2));
