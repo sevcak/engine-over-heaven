@@ -557,7 +557,7 @@ std::optional<AllocatedImage> load_image(const GpuContext &gpu, fastgltf::Asset 
     int width, height, n_channels;
 
     std::visit(
-        fastgltf::visitor { [](auto &arg) {},
+        fastgltf::visitor { [](auto &) {},
             [&](fastgltf::sources::URI &filepath) {
                 assert(filepath.fileByteOffset == 0);
                 assert(filepath.uri.isLocalPath());
@@ -611,7 +611,7 @@ std::optional<AllocatedImage> load_image(const GpuContext &gpu, fastgltf::Asset 
                                    buffer_start =
                                        reinterpret_cast<const unsigned char *>(arr.bytes.data());
                                },
-                               [](auto &arg) {} // Fallback for other potential types.
+                               [](auto &) {} // Fallback for other potential types.
                            },
                     buffer.data);
 

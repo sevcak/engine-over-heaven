@@ -70,4 +70,7 @@ struct DrawContext;
 class IRenderable
 {
     virtual void draw(const glm::mat4 &top_matrix, DrawContext &ctx) = 0;
+
+public:
+    virtual ~IRenderable() = default;
 };
