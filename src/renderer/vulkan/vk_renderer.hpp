@@ -59,13 +59,12 @@ struct FrameInputs
     glm::vec4 sun_direction;
 };
 
-/** What happened to the swapchain during `draw()`. */
 enum class FrameResult : u8
 {
     /** The frame was presented and the swapchain is still usable as-is. */
     Ok,
     /** Acquire or present reported the swapchain as out of date or suboptimal. Resize it. */
-    SwapchainOutOfDate,
+    SwapchainNeedsRebuild,
 };
 
 class VulkanRenderer
