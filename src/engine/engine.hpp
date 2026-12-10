@@ -13,8 +13,8 @@ struct SDL_Window;
 
 struct FrameStats
 {
-    f32 frametime;
-    f32 scene_update_time;
+    f32 frametime { 0.0f };
+    f32 scene_update_time { 0.0f };
     RenderStats render;
 };
 

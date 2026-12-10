@@ -31,11 +31,11 @@ struct SDL_Window;
 
 struct RenderStats
 {
-    int visible_triangle_count;
-    int total_triangle_count;
-    int drawcall_count;
+    int visible_triangle_count { 0 };
+    int total_triangle_count { 0 };
+    int drawcall_count { 0 };
     /** Time spent drawing the mesh, in milliseconds. */
-    f32 mesh_draw_time;
+    f32 mesh_draw_time { 0.0f };
 
     void reset_counters();
 };

@@ -11,15 +11,15 @@
 struct FrameInputs
 {
     /** World-to-view transform. */
-    glm::mat4 view;
+    glm::mat4 view { 1.0f };
     /** View-to-clip transform (reverse-Z, Y flipped for Vulkan). */
-    glm::mat4 proj;
+    glm::mat4 proj { 1.0f };
     /** Camera position in world space, `.w` = 1. Also used to sort transparent surfaces. */
-    glm::vec4 camera_position;
+    glm::vec4 camera_position { 0.0f };
     /** Ambient light color. */
-    glm::vec4 ambient_color;
+    glm::vec4 ambient_color { 0.1f, 0.1f, 0.1f, 1.0f };
     /** Sunlight color. */
-    glm::vec4 sun_color;
+    glm::vec4 sun_color { 1.0f, 1.0f, 1.0f, 1.0f };
     /** `.xyz`: sunlight direction, `.w`: sun power. */
-    glm::vec4 sun_direction;
+    glm::vec4 sun_direction { 0.0f, 1.0f, 0.5f, 1.0f };
 };
