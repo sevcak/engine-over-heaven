@@ -36,10 +36,14 @@ struct GPUSceneData
     glm::vec4 ambient_color;
     /**
      * `sunlight_direction`:
-     *	- `.xyz`: Direction
-     *  - `.w`: Sun power
+     *  - `.xyz`: Direction
      */
     glm::vec4 sunlight_direction;
+    /**
+     * `sunlight_color`:
+     *  - `.xyz`: Color
+     *  - `.w`:   Sun intensity
+     */
     glm::vec4 sunlight_color;
     glm::vec4 camera_position;
 };
