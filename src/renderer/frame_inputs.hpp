@@ -20,7 +20,7 @@ struct FrameInputs
     glm::vec3 ambient_color { 0.1f, 0.1f, 0.1f };
     /** Sunlight color. */
     glm::vec3 sun_color { 1.0f, 1.0f, 1.0f };
-    /** `.xyz`: sunlight direction, `.w`: sun power. */
+    /** Sunlight direction. */
     glm::vec3 sun_direction { 0.0f, 1.0f, 0.5f };
     f32 sun_intensity { 1.0f };
 };

@@ -87,18 +87,15 @@ void VulkanRenderer::cleanup()
  */
 static GPUSceneData gpu_scene_data_from_frame_inputs(const FrameInputs &frame_inputs)
 {
-    GPUSceneData gpu_scene_data;
-
-    gpu_scene_data.view = frame_inputs.view;
-    gpu_scene_data.proj = frame_inputs.proj;
-    gpu_scene_data.viewproj = frame_inputs.proj * frame_inputs.view;
-    gpu_scene_data.ambient_color = glm::vec4(frame_inputs.ambient_color, 1.0f);
-    gpu_scene_data.sunlight_color = glm::vec4(frame_inputs.sun_color, 1.0f);
-    gpu_scene_data.sunlight_direction =
-        glm::vec4(frame_inputs.sun_direction, frame_inputs.sun_intensity);
-    gpu_scene_data.camera_position = glm::vec4(frame_inputs.camera_position, 1.0f);
-
-    return gpu_scene_data;
+    return {
+        .view = frame_inputs.view,
+        .proj = frame_inputs.proj,
+        .viewproj = frame_inputs.proj * frame_inputs.view,
+        .ambient_color = glm::vec4(frame_inputs.ambient_color, 1.0f),
+        .sunlight_direction = glm::vec4(frame_inputs.sun_direction, 0.0f),
+        .sunlight_color = glm::vec4(frame_inputs.sun_color, frame_inputs.sun_intensity),
+        .camera_position = glm::vec4(frame_inputs.camera_position, 1.0f),
+    };
 }
 
 FrameResult VulkanRenderer::draw(
