@@ -111,7 +111,7 @@ FrameResult VulkanRenderer::draw(
 
     bool resize_required = false;
     u32 swapchain_image_index;
-    VkResult e = vkAcquireNextImageKHR(_gpu.device, _swapchain.handle, 1000000000,
+    const VkResult e = vkAcquireNextImageKHR(_gpu.device, _swapchain.handle, 1000000000,
         get_current_frame().swapchain_semaphore, nullptr, &swapchain_image_index);
     if (e == VK_ERROR_OUT_OF_DATE_KHR) {
         return FrameResult::SwapchainNeedsRebuild;
@@ -125,18 +125,18 @@ FrameResult VulkanRenderer::draw(
     // a failed acquire would leave the fence unsignaled, and the next wait on it would time out.
     VK_CHECK(vkResetFences(_gpu.device, 1, &get_current_frame().render_fence));
 
-    VkCommandBuffer cmd = get_current_frame().main_command_buffer;
+    const VkCommandBuffer cmd = get_current_frame().main_command_buffer;
 
     VK_CHECK(vkResetCommandBuffer(cmd, 0));
 
-    VkCommandBufferBeginInfo cmd_begin_info =
+    const VkCommandBufferBeginInfo cmd_begin_info =
         vkinit::command_buffer_begin_info(VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT);
 
     VK_CHECK(vkBeginCommandBuffer(cmd, &cmd_begin_info));
 
-    f32 render_scale = cvar_render_scale.get();
-    u32 base_width = std::min(_swapchain.extent.width, _draw_image.image_extent.width);
-    u32 base_height = std::min(_swapchain.extent.height, _draw_image.image_extent.height);
+    const f32 render_scale = cvar_render_scale.get();
+    const u32 base_width = std::min(_swapchain.extent.width, _draw_image.image_extent.width);
+    const u32 base_height = std::min(_swapchain.extent.height, _draw_image.image_extent.height);
     _draw_extent.width = std::max(1u, static_cast<u32>(base_width * render_scale));
     _draw_extent.height = std::max(1u, static_cast<u32>(base_height * render_scale));
 
@@ -162,9 +162,9 @@ FrameResult VulkanRenderer::draw(
     memset(gpu_stats, 0, sizeof(GPURenderStats));
 
     if (scene.total_triangle_count > 0) {
-        auto start_time = std::chrono::steady_clock::now();
+        const auto start_time = std::chrono::steady_clock::now();
 
-        GPUSceneData gpu_scene_data = gpu_scene_data_from_frame_inputs(frame_inputs);
+        const GPUSceneData gpu_scene_data = gpu_scene_data_from_frame_inputs(frame_inputs);
 
         // The cull pass reads the transparent order, so it must be uploaded first.
         sort_transparent_back_to_front(scene, frame_inputs.camera_position);
@@ -177,7 +177,7 @@ FrameResult VulkanRenderer::draw(
         stats.drawcall_count = record_forward_pass(cmd, scene, frame.indirect_buffer.buffer,
             scene_data_set, _draw_image.image_view, _depth_image.image_view, _draw_extent);
 
-        auto end_time = std::chrono::steady_clock::now();
+        const auto end_time = std::chrono::steady_clock::now();
         stats.mesh_draw_time =
             std::chrono::duration<f32, std::milli>(end_time - start_time).count();
     }
@@ -214,7 +214,7 @@ FrameResult VulkanRenderer::draw(
     VkSemaphoreSubmitInfo signal_info =
         vkinit::semaphore_submit_info(VK_PIPELINE_STAGE_2_ALL_GRAPHICS_BIT, signal_semaphore);
 
-    VkSubmitInfo2 submit_info = vkinit::submit_info(&cmd_info, &signal_info, &wait_info);
+    const VkSubmitInfo2 submit_info = vkinit::submit_info(&cmd_info, &signal_info, &wait_info);
 
     VK_CHECK(
         vkQueueSubmit2(_gpu.graphics_queue, 1, &submit_info, get_current_frame().render_fence));
@@ -229,7 +229,7 @@ FrameResult VulkanRenderer::draw(
     present_info.waitSemaphoreCount = 1;
     present_info.pImageIndices = &swapchain_image_index;
 
-    VkResult present_result = vkQueuePresentKHR(_gpu.graphics_queue, &present_info);
+    const VkResult present_result = vkQueuePresentKHR(_gpu.graphics_queue, &present_info);
     if (present_result == VK_ERROR_OUT_OF_DATE_KHR) {
         resize_required = true;
     } else if (present_result == VK_SUBOPTIMAL_KHR) {
@@ -432,7 +432,7 @@ void VulkanRenderer::destroy_object_buffers()
 VkDescriptorSet VulkanRenderer::create_scene_data_set(
     const RenderScene &scene, const GPUSceneData &gpu_scene_data)
 {
-    AllocatedBuffer &scene_data_buffer = get_current_frame().scene_data_buffer;
+    const AllocatedBuffer &scene_data_buffer = get_current_frame().scene_data_buffer;
 
     auto *scene_uniform_data = static_cast<GPUSceneData *>(scene_data_buffer.info.pMappedData);
     *scene_uniform_data = gpu_scene_data;

@@ -93,7 +93,7 @@ void Engine::run()
     bool quit = false;
 
     while (!quit) {
-        auto frame_start = std::chrono::steady_clock::now();
+        const auto frame_start = std::chrono::steady_clock::now();
 
         while (SDL_PollEvent(&e) != 0) {
             if (e.type == SDL_QUIT)
@@ -148,8 +148,8 @@ void Engine::run()
 
             ImGui::Text("Selected effect: %s", selected.name);
 
-            ImGui::SliderInt("Effect Index", &background.current_effect_index, 0,
-                background.effects.size() - 1);
+            ImGui::SliderInt(
+                "Effect Index", &background.current_effect_index, 0, background.effects.size() - 1);
 
             ImGui::InputFloat4("data1", glm::value_ptr(selected.data.data1));
             ImGui::InputFloat4("data2", glm::value_ptr(selected.data.data2));
@@ -187,19 +187,19 @@ void Engine::run()
 
         update_scene();
 
-        FrameResult result = renderer.draw(render_scene, frame_inputs, stats.render);
+        const FrameResult result = renderer.draw(render_scene, frame_inputs, stats.render);
         if (result == FrameResult::SwapchainNeedsRebuild) {
             _resize_requested = true;
         }
 
-        auto frame_end = std::chrono::steady_clock::now();
+        const auto frame_end = std::chrono::steady_clock::now();
         stats.frametime = std::chrono::duration<f32, std::milli>(frame_end - frame_start).count();
     }
 }
 
 void Engine::update_scene()
 {
-    auto start_time = std::chrono::steady_clock::now();
+    const auto start_time = std::chrono::steady_clock::now();
 
     f32 dt = stats.frametime / 1000.0f;
     if (dt <= 0.0f) {
@@ -207,8 +207,8 @@ void Engine::update_scene()
     }
     camera_controller.update(dt);
 
-    glm::mat4 view = main_camera.get_view_matrix();
-    f32 fov_deg = std::clamp(static_cast<f32>(cvar_main_fov.get()), 10.0f, 170.0f);
+    const glm::mat4 view = main_camera.get_view_matrix();
+    const f32 fov_deg = std::clamp(static_cast<f32>(cvar_main_fov.get()), 10.0f, 170.0f);
     const VkExtent2D extent = renderer._swapchain.extent;
     glm::mat4 projection = glm::perspective(glm::radians(fov_deg),
         static_cast<f32>(extent.width) / static_cast<f32>(extent.height), 10000.0f, 0.1f);
@@ -223,7 +223,7 @@ void Engine::update_scene()
     frame_inputs.sun_color = glm::vec4(1.0f);
     frame_inputs.sun_direction = glm::vec4(0.0f, 1.0f, 0.5f, 1.0f);
 
-    auto end_time = std::chrono::steady_clock::now();
+    const auto end_time = std::chrono::steady_clock::now();
     stats.scene_update_time = std::chrono::duration<f32, std::milli>(end_time - start_time).count();
 }
 
