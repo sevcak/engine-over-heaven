@@ -79,21 +79,44 @@ void VulkanRenderer::cleanup()
     _is_initialized = false;
 }
 
-void VulkanRenderer::draw(
-    RenderScene &scene, Camera &main_camera, RenderStats &stats, bool &resize_requested)
+/**
+ * @brief Build the scene uniform the shaders read from this frame's inputs.
+ *
+ * @param frame_inputs The engine's camera and lighting for this frame.
+ * @return The uniform data, with `viewproj` precomputed.
+ */
+static GPUSceneData gpu_scene_data_from_frame_inputs(const FrameInputs &frame_inputs)
+{
+    GPUSceneData gpu_scene_data;
+
+    gpu_scene_data.view = frame_inputs.view;
+    gpu_scene_data.proj = frame_inputs.proj;
+    gpu_scene_data.viewproj = frame_inputs.proj * frame_inputs.view;
+    gpu_scene_data.ambient_color = frame_inputs.ambient_color;
+    gpu_scene_data.sunlight_color = frame_inputs.sun_color;
+    gpu_scene_data.sunlight_direction = frame_inputs.sun_direction;
+    gpu_scene_data.camera_position = frame_inputs.camera_position;
+
+    return gpu_scene_data;
+}
+
+FrameResult VulkanRenderer::draw(
+    RenderScene &scene, const FrameInputs &frame_inputs, RenderStats &stats)
 {
     // Wait until the GPU has finished rendering the last frame.
     VK_CHECK(vkWaitForFences(_gpu.device, 1, &get_current_frame().render_fence, true, 1000000000));
 
     get_current_frame().frame_descriptors.clear_pools(_gpu.device);
 
+    bool resize_requested = false;
     u32 swapchain_image_index;
     VkResult e = vkAcquireNextImageKHR(_gpu.device, _swapchain.handle, 1000000000,
         get_current_frame().swapchain_semaphore, nullptr, &swapchain_image_index);
     if (e == VK_ERROR_OUT_OF_DATE_KHR) {
+        return FrameResult::SwapchainOutOfDate;
+    } else if (e == VK_SUBOPTIMAL_KHR) {
         resize_requested = true;
-        return;
-    } else if (e != VK_SUCCESS && e != VK_SUBOPTIMAL_KHR) {
+    } else if (e != VK_SUCCESS) {
         OH_LOG_FATAL("Failed to acquire swapchain image: {}", string_VkResult(e));
     }
 
@@ -140,14 +163,16 @@ void VulkanRenderer::draw(
     if (scene.total_triangle_count > 0) {
         auto start_time = std::chrono::system_clock::now();
 
+        GPUSceneData gpu_scene_data = gpu_scene_data_from_frame_inputs(frame_inputs);
+
         // The cull pass reads the transparent order, so it must be uploaded first.
-        sort_transparent_back_to_front(scene, main_camera.position);
+        sort_transparent_back_to_front(scene, frame_inputs.camera_position);
         memcpy(frame.transparent_order_buffer.info.pMappedData,
             scene.transparent_render_order.data(),
             scene.transparent_render_order.size() * sizeof(u32));
-        VkDescriptorSet scene_data_set = create_scene_data_set(scene);
+        VkDescriptorSet scene_data_set = create_scene_data_set(scene, gpu_scene_data);
 
-        _cull.record(_gpu, cmd, frame, scene, scene_data.viewproj);
+        _cull.record(_gpu, cmd, frame, scene, gpu_scene_data.viewproj);
         stats.drawcall_count = record_forward_pass(cmd, scene, frame.indirect_buffer.buffer,
             scene_data_set, _draw_image.image_view, _depth_image.image_view, _draw_extent);
 
@@ -206,13 +231,14 @@ void VulkanRenderer::draw(
 
     VkResult present_result = vkQueuePresentKHR(_gpu.graphics_queue, &present_info);
     if (present_result == VK_ERROR_OUT_OF_DATE_KHR) {
-        resize_requested = true;
-        return;
+        return FrameResult::SwapchainOutOfDate;
     } else if (present_result != VK_SUCCESS && present_result != VK_SUBOPTIMAL_KHR) {
         OH_LOG_FATAL("Failed to present swapchain image: {}", string_VkResult(present_result));
     }
 
     _frame_number++;
+
+    return resize_requested ? FrameResult::SwapchainOutOfDate : FrameResult::Ok;
 }
 
 void VulkanRenderer::create_render_targets(VkExtent2D extent)
@@ -401,12 +427,13 @@ void VulkanRenderer::destroy_object_buffers()
     }
 }
 
-VkDescriptorSet VulkanRenderer::create_scene_data_set(const RenderScene &scene)
+VkDescriptorSet VulkanRenderer::create_scene_data_set(
+    const RenderScene &scene, const GPUSceneData &gpu_scene_data)
 {
     AllocatedBuffer &scene_data_buffer = get_current_frame().scene_data_buffer;
 
     auto *scene_uniform_data = static_cast<GPUSceneData *>(scene_data_buffer.info.pMappedData);
-    *scene_uniform_data = scene_data;
+    *scene_uniform_data = gpu_scene_data;
 
     VkDescriptorSet scene_data_set = get_current_frame().frame_descriptors.allocate(
         _gpu.device, _gpu_scene_data_descriptor_layout);

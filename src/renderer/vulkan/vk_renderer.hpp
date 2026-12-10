@@ -1,5 +1,11 @@
 #pragma once
 
+/**
+ * @file
+ * The Vulkan renderer: owns the GPU context, swapchain, passes and per-frame resources, and records
+ * one frame per `draw()` call. Also defines the per-frame inputs, result and stats `draw()` exchanges.
+ */
+
 #include "vk_context.hpp"
 #include "vk_default_resources.hpp"
 #include "vk_descriptors.hpp"
@@ -15,7 +21,6 @@
 #include "passes/cull_pass.hpp"
 #include "passes/forward_pass.hpp"
 
-#include <camera/camera.hpp>
 #include <core/types.hpp>
 #include <vector>
 #include <vulkan/vulkan_core.h>
@@ -30,6 +35,35 @@ struct RenderStats
     f32 mesh_draw_time;
 
     void reset_counters();
+};
+
+/**
+ * Per-frame camera and lighting state. The engine fills it each frame, and `draw()` turns it into
+ * the `GPUSceneData` uniform.
+ */
+struct FrameInputs
+{
+    /** World-to-view transform. */
+    glm::mat4 view;
+    /** View-to-clip transform (reverse-Z, Y flipped for Vulkan). */
+    glm::mat4 proj;
+    /** Camera position in world space, `.w` = 1. Also used to sort transparent surfaces. */
+    glm::vec4 camera_position;
+    /** Ambient light color. */
+    glm::vec4 ambient_color;
+    /** Sunlight color. */
+    glm::vec4 sun_color;
+    /** `.xyz`: sunlight direction, `.w`: sun power. */
+    glm::vec4 sun_direction;
+};
+
+/** What happened to the swapchain during `draw()`. */
+enum class FrameResult : u8
+{
+    /** The frame was presented and the swapchain is still usable as-is. */
+    Ok,
+    /** Acquire or present reported the swapchain as out of date or suboptimal. Resize it. */
+    SwapchainOutOfDate,
 };
 
 class VulkanRenderer
@@ -56,8 +90,6 @@ public:
 
     DescriptorAllocatorGrowable _global_descriptor_allocator;
 
-    GPUSceneData scene_data;
-
     VkDescriptorSetLayout _gpu_scene_data_descriptor_layout;
 
     BackgroundPass _background;
@@ -83,7 +115,16 @@ public:
 
     void cleanup();
 
-    void draw(RenderScene &scene, Camera &main_camera, RenderStats &stats, bool &resize_requested);
+    /**
+     * @brief Render the scene into the offscreen draw image, then blit it to the swapchain.
+     *
+     * @param scene The scene to render.
+     * @param frame_inputs Per-frame inputs such as camera matrices and lighting.
+     * @param stats Output parameter for per-frame statistics.
+     * @return `FrameResult::SwapchainOutOfDate` if the swapchain needs to be rebuilt, otherwise
+     *         `FrameResult::Ok`.
+     */
+    FrameResult draw(RenderScene &scene, const FrameInputs &frame_inputs, RenderStats &stats);
 
     void resize_swapchain(u32 width, u32 height);
 
@@ -130,12 +171,13 @@ private:
     void destroy_object_buffers();
 
     /**
-     * @brief Upload this frame's `scene_data` and build the set that every material pipeline binds
-     * as set 0.
-     *
+     * @brief Upload `gpu_scene_data` into the current frame's uniform buffer and build the set that
+     * every material pipeline binds as set 0.
      *
      * @param scene The scene whose object buffer goes into binding 1.
+     * @param gpu_scene_data The scene data to upload into the uniform buffer.
      * @return The set, allocated from the current frame's descriptor allocator.
      */
-    VkDescriptorSet create_scene_data_set(const RenderScene &scene);
+    VkDescriptorSet create_scene_data_set(
+        const RenderScene &scene, const GPUSceneData &gpu_scene_data);
 };

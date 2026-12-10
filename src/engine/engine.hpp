@@ -26,6 +26,9 @@ public:
 
     FrameStats stats;
 
+    /** Camera and lighting for the current frame. Filled by `update_scene()`, read by `draw()`. */
+    FrameInputs frame_inputs;
+
     SDL_Window *_window { nullptr };
 
     /** Directory containing the executable, from `SDL_GetBasePath`. Runtime files such as the
