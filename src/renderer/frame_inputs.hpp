@@ -1,12 +1,13 @@
 #pragma once
 
+#include "core/types.hpp"
 #include <glm/mat4x4.hpp>
-#include <glm/vec4.hpp>
+#include <glm/vec3.hpp>
 
 /**
  * Per-frame camera and lighting state. Game code fills it each frame and passes it to the
- * renderer, which turns it into its scene uniform. Depends only on GLM, so it can be included
- * without pulling in any graphics API headers.
+ * renderer, which turns it into its scene uniform. Depends only on GLM and core types, so it can be
+ * included without pulling in any graphics API headers.
  */
 struct FrameInputs
 {
