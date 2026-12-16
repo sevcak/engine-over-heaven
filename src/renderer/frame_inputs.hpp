@@ -15,7 +15,7 @@ struct FrameInputs
     glm::mat4 view { 1.0f };
     /** View-to-clip transform (reverse-Z, Y flipped for Vulkan). */
     glm::mat4 proj { 1.0f };
-    /** Camera position in world space, `.w` = 1. Also used to sort transparent surfaces. */
+    /** Camera position in world space. Also used to sort transparent surfaces. */
     glm::vec3 camera_position { 0.0f };
     /** Ambient light color. */
     glm::vec3 ambient_color { 0.1f, 0.1f, 0.1f };
@@ -23,5 +23,6 @@ struct FrameInputs
     glm::vec3 sun_color { 1.0f, 1.0f, 1.0f };
     /** Sunlight direction. */
     glm::vec3 sun_direction { 0.0f, 1.0f, 0.5f };
+    /** Sunlight intensity, multiplied with `sun_color` in the shader. */
     f32 sun_intensity { 1.0f };
 };

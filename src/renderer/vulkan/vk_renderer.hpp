@@ -103,8 +103,8 @@ public:
      * @param scene The scene to render.
      * @param frame_inputs Per-frame inputs such as camera matrices and lighting.
      * @param stats Output parameter for per-frame statistics.
-     * @return `FrameResult::SwapchainOutOfDate` if the swapchain needs to be rebuilt, otherwise
-     *         `FrameResult::Ok`.
+     * @return `FrameResult::SwapchainNeedsRebuild` if acquire or present reported the swapchain
+     *         as out of date or suboptimal, otherwise `FrameResult::Ok`.
      */
     FrameResult draw(RenderScene &scene, const FrameInputs &frame_inputs, RenderStats &stats);
 
