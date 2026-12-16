@@ -1,0 +1,18 @@
+# Engine lint rules. Custom checks are experimental, so clang-tidy needs
+# --experimental-custom-checks or it silently ignores them.
+# After editing, check the rules still load (a broken query is dropped silently):
+#   clang-tidy --experimental-custom-checks --list-checks
+# (--verify-config always warns that custom-oh-* matches nothing; that's a false positive.)
+Checks: '-*,custom-oh-*'
+HeaderFilterRegex: '.*'
+ExcludeHeaderFilterRegex: 'third_party/'
+CustomChecks:
+  # Spell fixed-width integers with the aliases from core/types.hpp. Matches both `uint32_t` and
+  # `std::uint32_t`; system headers and types.hpp itself are excluded.
+  - Name: oh-int-aliases
+    Query: |
+      match typeLoc(anyOf(loc(qualType(typedefType(hasDeclaration(typedefNameDecl(hasAnyName("::uint8_t", "::uint16_t", "::uint32_t", "::uint64_t", "::int8_t", "::int16_t", "::int32_t", "::int64_t", "::size_t")))))), loc(qualType(usingType(hasUnderlyingType(typedefType(hasDeclaration(typedefNameDecl(hasAnyName("::uint8_t", "::uint16_t", "::uint32_t", "::uint64_t", "::int8_t", "::int16_t", "::int32_t", "::int64_t", "::size_t"))))))))), unless(isExpansionInSystemHeader()), unless(isExpansionInFileMatching("core/types[.]hpp$"))).bind("t")
+    Diagnostic:
+      - BindName: t
+        Message: "Use the engine alias from core/types.hpp (u8..u64, i8..i64, usize) instead."
+        Level: Warning
