@@ -6,5 +6,9 @@
     "[cpp]": {
         "editor.defaultFormatter": "xaver.clang-format"
     },
-    "clang-format.executable": "/usr/bin/clang-format"
+    "clang-format.executable": "/usr/bin/clang-format",
+    "C_Cpp.codeAnalysis.clangTidy.enabled": true,
+    "C_Cpp.codeAnalysis.clangTidy.path": "/usr/bin/clang-tidy",
+    "C_Cpp.codeAnalysis.clangTidy.args": ["--experimental-custom-checks"],
+    "C_Cpp.codeAnalysis.clangTidy.useBuildPath": true
 }
