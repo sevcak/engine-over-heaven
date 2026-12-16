@@ -227,9 +227,7 @@ FrameResult VulkanRenderer::draw(
     present_info.pImageIndices = &swapchain_image_index;
 
     const VkResult present_result = vkQueuePresentKHR(_gpu.graphics_queue, &present_info);
-    if (present_result == VK_ERROR_OUT_OF_DATE_KHR) {
-        resize_required = true;
-    } else if (present_result == VK_SUBOPTIMAL_KHR) {
+    if (present_result == VK_ERROR_OUT_OF_DATE_KHR || present_result == VK_ERROR_SURFACE_LOST_KHR) {
         resize_required = true;
     } else if (present_result != VK_SUCCESS) {
         OH_LOG_FATAL("Failed to present swapchain image: {}", string_VkResult(present_result));
