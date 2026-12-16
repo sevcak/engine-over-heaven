@@ -214,14 +214,14 @@ void Engine::update_scene()
         static_cast<f32>(extent.width) / static_cast<f32>(extent.height), 10000.0f, 0.1f);
     projection[1][1] *= -1;
 
-    frame_inputs.camera_position = glm::vec4(main_camera.position, 1.0f);
+    frame_inputs.camera_position = main_camera.position;
 
     frame_inputs.view = view;
     frame_inputs.proj = projection;
 
-    frame_inputs.ambient_color = glm::vec4(0.1f);
-    frame_inputs.sun_color = glm::vec4(1.0f);
-    frame_inputs.sun_direction = glm::vec4(0.0f, 1.0f, 0.5f, 1.0f);
+    frame_inputs.ambient_color = glm::vec3(0.1f);
+    frame_inputs.sun_color = glm::vec3(1.0f);
+    frame_inputs.sun_direction = glm::vec3(0.0f, 1.0f, 0.5f);
 
     const auto end_time = std::chrono::steady_clock::now();
     stats.scene_update_time = std::chrono::duration<f32, std::milli>(end_time - start_time).count();
