@@ -53,6 +53,6 @@ struct Scene
     void load_data(const GpuContext &gpu, const DefaultResources &defaults,
         MaterialSystem &material_system, const SceneDefinition &definition);
 
-    /** Flattens every glTF's node hierarchy into `surfaces`, applying the root transforms. */
+    /** Appends the surfaces of every glTF to `surfaces`, applying the root transforms. */
     void collect_surfaces(SurfaceList &surfaces);
 };
