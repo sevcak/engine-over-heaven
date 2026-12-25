@@ -77,14 +77,14 @@ struct RenderScene
 
 struct RenderObject
 {
-    u32 index_count;
-    u32 first_index;
-    VkBuffer index_buffer;
+    u32 index_count = 0;
+    u32 first_index = 0;
+    VkBuffer index_buffer = VK_NULL_HANDLE;
 
-    const MaterialInstance *material;
+    const MaterialInstance *material = nullptr;
     Bounds bounds;
     glm::mat4 transform;
-    VkDeviceAddress vertex_buffer_address;
+    VkDeviceAddress vertex_buffer_address = 0;
 };
 
 struct DrawContext

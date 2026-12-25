@@ -18,8 +18,8 @@ struct DefaultResources
     /** Magenta and black checkerboard, used in place of textures that failed to load. */
     AllocatedImage error_checkerboard_image;
 
-    VkSampler sampler_linear;
-    VkSampler sampler_nearest;
+    VkSampler sampler_linear = VK_NULL_HANDLE;
+    VkSampler sampler_nearest = VK_NULL_HANDLE;
 
     /** Opaque glTF metallic-roughness material: white, non-metallic, half rough. */
     MaterialInstance default_material;

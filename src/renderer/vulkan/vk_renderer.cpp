@@ -172,7 +172,7 @@ FrameResult VulkanRenderer::draw(
     stats.total_triangle_count = scene.total_triangle_count;
     auto *gpu_stats = static_cast<GPURenderStats *>(frame.render_stats_buffer.info.pMappedData);
     stats.visible_triangle_count = gpu_stats->visible_triangles;
-    memset(gpu_stats, 0, sizeof(GPURenderStats));
+    *gpu_stats = {};
 
     if (scene.total_triangle_count > 0) {
         const auto start_time = std::chrono::steady_clock::now();

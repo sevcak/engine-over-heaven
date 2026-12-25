@@ -17,11 +17,11 @@
 
 struct GeoSurface
 {
-    u32 start_index;
-    u32 count;
+    u32 start_index = 0;
+    u32 count = 0;
     Bounds bounds;
     /** Material to draw with. Owned by the `LoadedGLTF` or by `DefaultResources`. */
-    const MaterialInstance *material;
+    const MaterialInstance *material = nullptr;
 };
 
 struct MeshAsset
@@ -95,7 +95,7 @@ struct LoadedGLTF : public IRenderable
     AllocatedBuffer material_data_buffer;
 
     /** Context the GPU resources were created with, used to destroy them. Must outlive this. */
-    const GpuContext *gpu;
+    const GpuContext *gpu = nullptr;
 
     LoadedGLTF() = default;
     LoadedGLTF(const LoadedGLTF &) = delete;

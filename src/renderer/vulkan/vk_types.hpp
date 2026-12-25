@@ -21,11 +21,11 @@
 
 struct AllocatedImage
 {
-    VkImage image;
-    VkImageView image_view;
-    VmaAllocation allocation;
+    VkImage image = VK_NULL_HANDLE;
+    VkImageView image_view = VK_NULL_HANDLE;
+    VmaAllocation allocation = VK_NULL_HANDLE;
     VkExtent3D image_extent;
-    VkFormat image_format;
+    VkFormat image_format = VK_FORMAT_UNDEFINED;
 };
 
 struct AllocatedBuffer
@@ -38,16 +38,16 @@ struct AllocatedBuffer
 struct Bounds
 {
     glm::vec3 origin;
-    f32 sphere_radius;
+    f32 sphere_radius = 0.0f;
     glm::vec3 extents;
 };
 
 struct Vertex
 {
     glm::vec3 position;
-    f32 uv_x;
+    f32 uv_x = 0.0f;
     glm::vec3 normal;
-    f32 uv_y;
+    f32 uv_y = 0.0f;
     glm::vec4 color;
 };
 
@@ -58,7 +58,7 @@ struct GPUMeshBuffers
 {
     AllocatedBuffer index_buffer;
     AllocatedBuffer vertex_buffer;
-    VkDeviceAddress vertex_buffer_address;
+    VkDeviceAddress vertex_buffer_address = 0;
 };
 
 struct DrawContext;

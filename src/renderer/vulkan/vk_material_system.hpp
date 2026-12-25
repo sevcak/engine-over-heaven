@@ -29,18 +29,18 @@ struct MaterialPipeline
 
 struct MaterialInstance
 {
-    MaterialPipeline *pipeline;
-    VkDescriptorSet material_set;
-    MaterialPass pass_type;
+    MaterialPipeline *pipeline = nullptr;
+    VkDescriptorSet material_set = VK_NULL_HANDLE;
+    MaterialPass pass_type{};
 };
 
 /** Renderer state that material pipelines are built against. */
 struct MaterialPipelineInputs
 {
-    VkFormat color_format;
-    VkFormat depth_format;
+    VkFormat color_format = VK_FORMAT_UNDEFINED;
+    VkFormat depth_format = VK_FORMAT_UNDEFINED;
     /** Layout of descriptor set 0, which holds the per-frame scene data. */
-    VkDescriptorSetLayout scene_data_layout;
+    VkDescriptorSetLayout scene_data_layout = VK_NULL_HANDLE;
 };
 
 class IMaterialType
@@ -126,11 +126,11 @@ public:
     struct MaterialResources
     {
         AllocatedImage color_image;
-        VkSampler color_sampler;
+        VkSampler color_sampler = VK_NULL_HANDLE;
         AllocatedImage metal_rough_image;
-        VkSampler metal_rough_sampler;
-        VkBuffer data_buffer;
-        u32 data_buffer_offset;
+        VkSampler metal_rough_sampler = VK_NULL_HANDLE;
+        VkBuffer data_buffer = VK_NULL_HANDLE;
+        u32 data_buffer_offset = 0;
     };
 
     MaterialInstance write_material(VkDevice device, MaterialPass pass,

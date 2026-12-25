@@ -16,19 +16,19 @@ struct SDL_Window;
  */
 struct GpuContext
 {
-    VkInstance instance;
-    VkDebugUtilsMessengerEXT debug_messenger;
-    VkPhysicalDevice physical_device;
-    VkDevice device;
-    VkSurfaceKHR surface;
-    VkQueue graphics_queue;
-    u32 graphics_queue_family;
-    VmaAllocator allocator;
+    VkInstance instance = VK_NULL_HANDLE;
+    VkDebugUtilsMessengerEXT debug_messenger = VK_NULL_HANDLE;
+    VkPhysicalDevice physical_device = VK_NULL_HANDLE;
+    VkDevice device = VK_NULL_HANDLE;
+    VkSurfaceKHR surface = VK_NULL_HANDLE;
+    VkQueue graphics_queue = VK_NULL_HANDLE;
+    u32 graphics_queue_family = 0;
+    VmaAllocator allocator = VK_NULL_HANDLE;
 
     /** Command pool, buffer and fence used by `immediate_submit`. */
-    VkCommandPool imm_cmd_pool;
-    VkCommandBuffer imm_cmd_buffer;
-    VkFence imm_fence;
+    VkCommandPool imm_cmd_pool = VK_NULL_HANDLE;
+    VkCommandBuffer imm_cmd_buffer = VK_NULL_HANDLE;
+    VkFence imm_fence = VK_NULL_HANDLE;
 
     /** Directory holding the compiled `.spv` shaders. */
     std::filesystem::path shader_dir;

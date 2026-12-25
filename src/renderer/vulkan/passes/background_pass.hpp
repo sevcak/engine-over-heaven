@@ -26,8 +26,8 @@ struct ComputePushConstants
 /** One selectable background shader with its current parameters. */
 struct ComputeEffect
 {
-    const char *name;
-    VkPipeline pipeline;
+    const char *name = nullptr;
+    VkPipeline pipeline = VK_NULL_HANDLE;
     ComputePushConstants data;
 };
 

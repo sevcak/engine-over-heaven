@@ -32,10 +32,10 @@ class CVarParameter
 public:
     friend class CVarSystemImpl;
 
-    i32 array_index;
+    i32 array_index = 0;
 
-    CVarType type;
-    CVarFlags flags;
+    CVarType type{};
+    CVarFlags flags = CVarFlags::None;
     std::string name;
     std::string description;
 };
@@ -43,9 +43,9 @@ public:
 template <typename T>
 struct CVarStorage
 {
-    T initial;
-    T current;
-    CVarParameter *parameter;
+    T initial{};
+    T current{};
+    CVarParameter *parameter = nullptr;
 };
 
 template <typename T>

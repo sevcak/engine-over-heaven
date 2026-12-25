@@ -39,7 +39,7 @@ constexpr usize const_strlen(const char *s)
 
 struct StringHash
 {
-    u32 computed_hash;
+    u32 computed_hash = 0;
 
     constexpr StringHash(u32 hash) noexcept : computed_hash { hash } {}
 

@@ -12,8 +12,8 @@
  */
 struct Swapchain
 {
-    VkSwapchainKHR handle;
-    VkFormat image_format;
+    VkSwapchainKHR handle = VK_NULL_HANDLE;
+    VkFormat image_format = VK_FORMAT_UNDEFINED;
     std::vector<VkImage> images;
     std::vector<VkImageView> image_views;
     VkExtent2D extent;

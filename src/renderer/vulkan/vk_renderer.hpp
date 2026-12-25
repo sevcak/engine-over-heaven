@@ -73,7 +73,7 @@ public:
 
     DescriptorAllocatorGrowable _global_descriptor_allocator;
 
-    VkDescriptorSetLayout _gpu_scene_data_descriptor_layout;
+    VkDescriptorSetLayout _gpu_scene_data_descriptor_layout = VK_NULL_HANDLE;
 
     BackgroundPass _background;
     CullPass _cull;

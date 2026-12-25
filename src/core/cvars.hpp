@@ -62,7 +62,7 @@ template <typename T>
 struct AutoCVar
 {
 protected:
-    int index;
+    int index = 0;
     using CVarType = T;
 };
 

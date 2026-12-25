@@ -25,10 +25,10 @@ public:
     VkPipelineRasterizationStateCreateInfo _rasterizer;
     VkPipelineColorBlendAttachmentState _color_blend_attachment;
     VkPipelineMultisampleStateCreateInfo _multisampling;
-    VkPipelineLayout _pipeline_layout;
+    VkPipelineLayout _pipeline_layout = VK_NULL_HANDLE;
     VkPipelineDepthStencilStateCreateInfo _depth_stencil;
     VkPipelineRenderingCreateInfo _render_info;
-    VkFormat _color_attachment_format;
+    VkFormat _color_attachment_format = VK_FORMAT_UNDEFINED;
 
     PipelineBuilder() { clear(); }
 

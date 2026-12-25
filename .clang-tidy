@@ -27,3 +27,14 @@ CustomChecks:
       - BindName: t
         Message: "Use the engine alias from core/types.hpp (u8..u64, i8..i64, usize) instead."
         Level: Warning
+  # An uninitialized field is undefined behavior as soon as something reads it. The built-in
+  # cppcoreguidelines-pro-type-member-init misses some aggregates. Only scalars, pointers and enums
+  # are checked, so uninitialized glm types and fields of a template parameter's type are not
+  # reported.
+  - Name: oh-field-init
+    Query: |
+      match fieldDecl(unless(isExpansionInSystemHeader()), unless(hasInClassInitializer(anything())), hasType(qualType(hasCanonicalType(anyOf(qualType(builtinType()), qualType(isAnyPointer()), qualType(hasDeclaration(enumDecl())))))), unless(hasParent(cxxRecordDecl(anyOf(isLambda(), isTemplateInstantiation()))))).bind("f")
+    Diagnostic:
+      - BindName: f
+        Message: "Give this field a default member initializer."
+        Level: Warning

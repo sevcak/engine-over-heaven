@@ -36,11 +36,11 @@ struct DeletionQueue
 
 struct FrameData
 {
-    VkCommandPool command_pool;
-    VkCommandBuffer main_command_buffer;
+    VkCommandPool command_pool = VK_NULL_HANDLE;
+    VkCommandBuffer main_command_buffer = VK_NULL_HANDLE;
 
-    VkSemaphore swapchain_semaphore;
-    VkFence render_fence;
+    VkSemaphore swapchain_semaphore = VK_NULL_HANDLE;
+    VkFence render_fence = VK_NULL_HANDLE;
 
     DescriptorAllocatorGrowable frame_descriptors;
 
@@ -54,5 +54,5 @@ struct FrameData
      */
     AllocatedBuffer transparent_order_buffer;
 
-    VkDescriptorSet compute_descriptor;
+    VkDescriptorSet compute_descriptor = VK_NULL_HANDLE;
 };

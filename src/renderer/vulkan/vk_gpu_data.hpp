@@ -20,13 +20,13 @@ struct GPUObjectData
      *     - `.w`   - Radius of the sphere.
      */
     glm::vec4 sphere_bounds;
-    VkDeviceAddress vertex_buffer;
+    VkDeviceAddress vertex_buffer = 0;
     u32 padding[2];
 };
 
 struct GPURenderStats
 {
-    u32 visible_triangles;
+    u32 visible_triangles = 0;
 };
 
 struct GPUSceneData
@@ -52,9 +52,9 @@ struct GPUSceneData
 struct CullPushConstants
 {
     std::array<glm::vec4, 5> frustum_planes;
-    u32 object_count;
-    u32 cull_enabled;
-    u32 first_transparent_index;
+    u32 object_count = 0;
+    u32 cull_enabled = 0;
+    u32 first_transparent_index = 0;
 
     /**
      * @brief Extract frustum planes from the view-projection matrix and store them into

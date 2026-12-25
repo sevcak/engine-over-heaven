@@ -33,8 +33,8 @@ struct DescriptorAllocatorGrowable
 public:
     struct PoolSizeRatio
     {
-        VkDescriptorType type;
-        f32 ratio;
+        VkDescriptorType type{};
+        f32 ratio = 0.0f;
     };
 
     void init(VkDevice device, u32 initial_sets, std::span<PoolSizeRatio> pool_ratios);
@@ -61,7 +61,7 @@ private:
     std::vector<PoolSizeRatio> ratios;
     std::vector<VkDescriptorPool> full_pools;
     std::vector<VkDescriptorPool> ready_pools;
-    u32 sets_per_pool;
+    u32 sets_per_pool = 0;
 
     VkDescriptorPool get_pool(VkDevice device);
 
