@@ -39,3 +39,9 @@ For every confirmed finding, ask whether a tool could have caught it, so reviewe
 - Pick the cheapest check that works: compiler flag, then built-in clang-tidy check, then custom `clang-query` rule in `.clang-tidy`, then `static_assert` or test. If none fits (wrong logic, design, naming), say so and leave it to the reviewers.
 - Prove it before proposing it: the check must flag the original bad code. Then run it on the whole codebase and report how many hits it has and how many are false positives.
 - Propose the check to the user together with the review. Do not add it without their agreement.
+
+### 5. Re-reviews
+Match the effort to the fix.
+- Run `scripts/verify.sh` and read the diff yourself. For small or mechanical fixes, that is the whole re-review.
+- Bring back a reviewer only if the fix changed the design or behavior in their area. Give them their earlier findings to verify.
+- Run all four again only if the change was largely rewritten.
