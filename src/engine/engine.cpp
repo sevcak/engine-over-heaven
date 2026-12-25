@@ -7,12 +7,19 @@
 #include <cassert>
 #include <chrono>
 #include <cstring>
+#include <optional>
+#include <ratio>
+#include <string>
 #include <thread>
 
 #include "imgui.h"
 #include "imgui_impl_sdl2.h"
 #include "imgui_impl_vulkan.h"
 #include "logger/logger.hpp"
+#include <core/types.hpp>
+#include <renderer/frame_context.hpp>
+#include <renderer/frame_inputs.hpp>
+#include <scene/scene.hpp>
 
 void Engine::start_clock()
 {

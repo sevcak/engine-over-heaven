@@ -1,6 +1,7 @@
 #pragma once
 
 #include <core/types.hpp>
+#include <functional>
 #include <string_view>
 
 namespace StringUtils

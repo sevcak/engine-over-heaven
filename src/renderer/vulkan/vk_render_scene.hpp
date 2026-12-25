@@ -8,6 +8,7 @@
 
 #include "vk_material_system.hpp"
 #include "vk_types.hpp"
+#include <core/types.hpp>
 
 #include <vector>
 

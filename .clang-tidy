@@ -3,9 +3,14 @@
 # After editing, check the rules still load (a broken query is dropped silently):
 #   clang-tidy --experimental-custom-checks --list-checks
 # (--verify-config always warns that custom-oh-* matches nothing; that's a false positive.)
-Checks: '-*,custom-oh-*'
+Checks: '-*,custom-oh-*,misc-include-cleaner'
 HeaderFilterRegex: '.*'
 ExcludeHeaderFilterRegex: 'third_party/'
+CheckOptions:
+  # misc-include-cleaner wants every used symbol's header included directly, and flags unused
+  # includes. These are umbrella headers or only provide template specializations, so the check
+  # would report them wrongly. The cost is that a missing or unused one is never reported.
+  misc-include-cleaner.IgnoreHeaders: 'vulkan/.*;vk_mem_alloc\.h;vk_types\.hpp;SDL.*\.h;glm/.*;fastgltf/.*;fmt/.*'
 CustomChecks:
   # Spell fixed-width integers with the aliases from core/types.hpp. Matches both `uint32_t` and
   # `std::uint32_t`; system headers and types.hpp itself are excluded.

@@ -1,9 +1,18 @@
 #include "demo_app.hpp"
 
+#include <algorithm>
+#include <chrono>
+#include <filesystem>
+#include <ratio>
+
 #include "imgui.h"
 #include <glm/gtc/type_ptr.hpp>
 
 #include <core/cvars.hpp>
+#include <core/types.hpp>
+#include <engine/engine.hpp>
+#include <renderer/frame_context.hpp>
+#include <renderer/frame_inputs.hpp>
 #include <renderer/projection.hpp>
 
 static AutoCVar_Float cvar_main_fov(

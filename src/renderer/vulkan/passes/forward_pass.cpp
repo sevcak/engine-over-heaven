@@ -1,5 +1,6 @@
 #include "forward_pass.hpp"
 
+#include <core/types.hpp>
 #include <vk_initializers.hpp>
 
 u32 record_forward_pass(VkCommandBuffer cmd, const RenderScene &scene, VkBuffer indirect_buffer,

@@ -3,6 +3,8 @@
 #include "string_utils.hpp"
 #include <core/types.hpp>
 
+#include <string>
+
 class CVarParameter;
 
 class CVarSystem

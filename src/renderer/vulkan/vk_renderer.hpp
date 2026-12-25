@@ -18,6 +18,8 @@
 #include "vk_swapchain.hpp"
 #include "vk_types.hpp"
 
+#include <filesystem>
+
 #include "passes/background_pass.hpp"
 #include "passes/cull_pass.hpp"
 

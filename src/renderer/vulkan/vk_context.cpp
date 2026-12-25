@@ -7,11 +7,15 @@
 #include <cmath>
 #include <cstddef>
 #include <cstring>
+#include <filesystem>
+#include <functional>
+#include <span>
 #include <utility>
 
 #include "VkBootstrap.h"
 #include "vk_images.hpp"
 #include "vk_initializers.hpp"
+#include <core/types.hpp>
 
 #define VMA_IMPLEMENTATION
 #include "vk_mem_alloc.h"

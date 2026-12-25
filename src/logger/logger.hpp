@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstdio>
 #include <cstdlib>
 #include <fmt/format.h>
 #include <fmt/std.h>

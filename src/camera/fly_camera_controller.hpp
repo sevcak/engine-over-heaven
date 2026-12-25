@@ -1,7 +1,8 @@
 #pragma once
 
-#include <camera/camera.hpp>
 #include <SDL_events.h>
+#include <camera/camera.hpp>
+#include <core/types.hpp>
 
 class FlyCameraController {
 public:

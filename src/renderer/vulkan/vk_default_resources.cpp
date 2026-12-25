@@ -1,6 +1,7 @@
 #include "vk_default_resources.hpp"
 
 #include <array>
+#include <core/types.hpp>
 #include <glm/packing.hpp>
 
 void DefaultResources::init(const GpuContext &gpu, MaterialSystem &material_system,

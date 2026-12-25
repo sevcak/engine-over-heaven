@@ -5,6 +5,8 @@
  */
 
 #include <engine/engine.hpp>
+#include <renderer/frame_context.hpp>
+#include <renderer/frame_inputs.hpp>
 
 #include <optional>
 

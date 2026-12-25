@@ -1,7 +1,11 @@
 #include "cvars.hpp"
 #include "imgui.h"
 
+#include <core/string_utils.hpp>
+#include <core/types.hpp>
+
 #include <cassert>
+#include <cstring>
 #include <string>
 #include <unordered_map>
 #include <vector>

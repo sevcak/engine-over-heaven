@@ -1,6 +1,10 @@
+#include <core/types.hpp>
 #include <logger/logger.hpp>
 #include <vk_descriptors.hpp>
 #include <vulkan/vulkan_core.h>
+
+#include <span>
+#include <vector>
 
 void DescriptorLayoutBuilder::add_binding(u32 binding, VkDescriptorType type)
 {

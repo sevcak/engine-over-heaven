@@ -2,6 +2,8 @@
 
 #include <SDL.h>
 #include <algorithm>
+#include <camera/camera.hpp>
+#include <core/types.hpp>
 #include <glm/trigonometric.hpp>
 #include <imgui.h>
 

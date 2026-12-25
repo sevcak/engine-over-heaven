@@ -1,5 +1,7 @@
 #include "vk_gpu_data.hpp"
 
+#include <core/types.hpp>
+
 void CullPushConstants::extract_frustum_planes(const glm::mat4 &vp)
 {
     const glm::vec4 row0 = glm::vec4(vp[0][0], vp[1][0], vp[2][0], vp[3][0]);

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "vk_context.hpp"
+#include <core/types.hpp>
 
 #include <vector>
 

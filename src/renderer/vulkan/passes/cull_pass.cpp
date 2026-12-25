@@ -1,5 +1,8 @@
 #include "cull_pass.hpp"
 
+#include <span>
+
+#include <core/types.hpp>
 #include <cvars.hpp>
 #include <vk_gpu_data.hpp>
 #include <vk_initializers.hpp>

@@ -2,8 +2,15 @@
 
 #include <algorithm>
 #include <chrono>
+#include <core/types.hpp>
+#include <cstring>
+#include <filesystem>
 #include <logger/logger.hpp>
+#include <ratio>
+#include <renderer/frame_inputs.hpp>
+#include <renderer/present_mode.hpp>
 #include <utility>
+#include <vector>
 #include <vk_gpu_data.hpp>
 #include <vk_images.hpp>
 #include <vk_initializers.hpp>

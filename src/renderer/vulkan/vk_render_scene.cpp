@@ -7,6 +7,7 @@
 #include <tuple>
 #include <vector>
 
+#include <core/types.hpp>
 #include <logger/logger.hpp>
 
 #include "vk_context.hpp"

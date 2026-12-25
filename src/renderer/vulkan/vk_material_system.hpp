@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <concepts>
 #include <core/types.hpp>
 #include <logger/logger.hpp>
