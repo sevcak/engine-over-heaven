@@ -21,6 +21,10 @@ It builds with GCC and Clang with warnings as errors, then runs clang-tidy on ev
 
 It doesn't run the demo. After changing rendering, input or the frame loop, also build and run `overheaven_demo`: switch between both scenes, resize the window, and check that the validation layers print nothing. If you couldn't check something, say so.
 
+## Changing Defaults
+
+When you change a default, a limit or a constant, first find what relies on the old value, and say what you found. Example: lowering the default window size from 1080p to 720p exposed that the render targets never grew with the window.
+
 ## Comments
 
 A comment must say something the code can't. Comments go stale, and a false one is worse than none, because people and agents trust it. If a rename or refactor could make a comment false, put the information in a name, a type or a `static_assert` instead.
