@@ -1,5 +1,11 @@
 #pragma once
 
+/**
+ * @file
+ * The engine's entry point for applications: `Engine` and its configuration and stats, the
+ * `Application` concept an application must satisfy, and `run_app()`, which runs the main loop.
+ */
+
 #include <filesystem>
 
 #include "vk_renderer.hpp"
@@ -18,23 +24,47 @@
 
 struct SDL_Window;
 
+/** Performance measurements of the last frame, for display in the UI. Updated by `end_frame()`. */
 struct FrameStats
 {
+    /**
+     * CPU wall-clock time from `begin_frame()` to the end of `end_frame()`, in milliseconds.
+     * Includes waiting for the GPU and the swapchain, but not event polling. Not clamped to
+     * `max_dt`.
+     */
     f32 frametime { 0.0f };
+    /** Triangle and draw call counts, and draw timing, filled by the renderer. */
     RenderStats render;
 };
 
+/** Startup settings for the engine. Read once by `Engine::init()`, so later changes do nothing. */
 struct EngineConfig
 {
+    /** Window title, in UTF-8. */
     std::string title = "Engine Over Heaven";
+    /** Initial width of the windowed-mode window, in SDL screen coordinates. */
     u32 width = 1280;
+    /** Initial height of the windowed-mode window, in SDL screen coordinates. */
     u32 height = 720;
+    /** Whether the user can resize the window. */
     bool resizable = true;
+    /** Start in borderless fullscreen at the desktop resolution, ignoring `width` and `height`. */
     bool start_fullscreen = false;
+    /** How frames are presented. Falls back to `Vsync` if the device doesn't support the mode. */
     PresentMode present_mode = PresentMode::Vsync;
+    /**
+     * Upper limit for `FrameContext::dt`, in any `std::chrono` duration that converts to
+     * nanoseconds. Keeps a hitch from turning into one huge simulation step.
+     */
     std::chrono::nanoseconds max_dt = std::chrono::milliseconds(100);
 };
 
+/**
+ * Owns the window, the renderer and the loaded scene, and drives the frame: events, clock, UI and
+ * rendering. Most applications don't create one, but get it from `run_app()`.
+ *
+ * Members with a leading underscore are internal to the engine.
+ */
 class Engine
 {
 public:
@@ -49,29 +79,42 @@ public:
     Engine(const Engine &) = delete;
     Engine &operator=(const Engine &) = delete;
 
+    /** Set at the end of `init()`. */
     bool _is_initialized { false };
+    /** True while the window is minimized. `begin_frame()` then returns no frame. */
     bool _stop_rendering { false };
+    /** Makes the next `begin_frame()` resize the renderer to the window's drawable size. */
     bool _resize_requested { false };
+    /** Set by `request_quit()` or when the user closes the window. Ends the `run_app()` loop. */
     bool quit_requested { false };
 
+    /** Measurements of the last finished frame. */
     FrameStats stats;
 
+    /** When the most recent frame began, or when `start_clock()` ran if there was none yet. */
     std::chrono::steady_clock::time_point previous_frame_start;
+    /** Application time in nanoseconds: the sum of every frame's clamped `dt`. */
     std::chrono::nanoseconds elapsed { 0 };
+    /** Number of frames begun so far, which is also the index the next frame will get. */
     u64 frame_index { 0 };
 
+    /** Upper limit for a frame's `dt`, in nanoseconds. Set from `EngineConfig::max_dt`. */
     std::chrono::nanoseconds max_dt { std::chrono::milliseconds(100) };
 
+    /** The main window. Created by `init()` and destroyed by `cleanup()`. */
     SDL_Window *_window { nullptr };
 
     /** Directory containing the executable, from `SDL_GetBasePath`. Runtime files such as the
      * shaders and imgui.ini are resolved relative to it. */
     std::filesystem::path _base_dir;
 
+    /** Owns the GPU context and draws `render_scene`. */
     VulkanRenderer renderer;
 
+    /** The loaded glTF files. Replaced by `load_scene()`. */
     Scene current_scene;
 
+    /** The GPU-side layout of `current_scene`, rebuilt by `load_scene()`. */
     RenderScene render_scene;
 
     /**
