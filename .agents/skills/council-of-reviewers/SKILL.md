@@ -15,6 +15,7 @@ None. Requires only the ability to run shell commands and spawn subagents.
 ## Workflow
 
 ### 1. Gathering Code
+- Run `scripts/verify.sh` first. If it fails, stop and report that instead of starting the reviewers. If it passes, tell every reviewer, so they don't look for anything the compilers or clang-tidy already check.
 - If not provided, run `git diff` to capture the user's changes.
 - Determine which changed code is on a hot path (per frame, per entity, per draw, per element) and tell every reviewer.
 
