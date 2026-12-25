@@ -2,6 +2,8 @@
 
 #include "VkBootstrap.h"
 #include "vk_initializers.hpp"
+#include <core/types.hpp>
+#include <logger/logger.hpp>
 
 void Swapchain::init(
     const GpuContext &gpu, u32 width, u32 height, VkPresentModeKHR desired_present_mode)

@@ -1,5 +1,7 @@
 #include <vk_initializers.hpp>
 
+#include <core/types.hpp>
+
 VkCommandPoolCreateInfo vkinit::command_pool_create_info(u32 queueFamilyIndex,
     VkCommandPoolCreateFlags flags /*= 0*/)
 {

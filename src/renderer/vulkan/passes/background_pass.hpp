@@ -9,6 +9,7 @@
 #include "vk_context.hpp"
 #include "vk_descriptors.hpp"
 #include "vk_types.hpp"
+#include <core/types.hpp>
 
 #include <glm/glm.hpp>
 #include <vector>

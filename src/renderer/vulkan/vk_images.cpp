@@ -2,6 +2,9 @@
 #include <vk_images.hpp>
 #include <vk_initializers.hpp>
 
+#include <algorithm>
+#include <cmath>
+
 void vkutil::transition_image(
     VkCommandBuffer cmd, VkImage image, VkImageLayout current_layout, VkImageLayout new_layout)
 {

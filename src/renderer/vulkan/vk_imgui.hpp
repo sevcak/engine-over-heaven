@@ -8,6 +8,8 @@
 
 #include "vk_context.hpp"
 
+#include <filesystem>
+
 struct SDL_Window;
 
 /**

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <core/types.hpp>
 #include <vk_types.hpp>
 
 namespace vkinit {

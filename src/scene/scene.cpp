@@ -1,5 +1,10 @@
 #include "scene.hpp"
 
+#include <assets/gltf_loader.hpp>
+#include <core/types.hpp>
+
+#include <utility>
+
 void Scene::load_data(const GpuContext &gpu, const DefaultResources &defaults,
     MaterialSystem &material_system, const SceneDefinition &definition)
 {

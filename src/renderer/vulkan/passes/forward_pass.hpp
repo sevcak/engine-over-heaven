@@ -2,6 +2,7 @@
 
 #include "vk_render_scene.hpp"
 #include "vk_types.hpp"
+#include <core/types.hpp>
 
 /**
  * @brief Record the forward pass: draw every visible object of the scene, fully lit, into the color

@@ -9,9 +9,13 @@
 #include <SDL_events.h>
 #include <camera/camera.hpp>
 #include <camera/fly_camera_controller.hpp>
+#include <core/types.hpp>
 #include <engine/engine.hpp>
 #include <renderer/frame_context.hpp>
 #include <renderer/frame_inputs.hpp>
+#include <scene/scene.hpp>
+
+#include <vector>
 
 struct DemoAppStats
 {

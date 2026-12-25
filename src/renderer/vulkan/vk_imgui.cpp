@@ -1,11 +1,13 @@
 #include "vk_imgui.hpp"
 
+#include <core/types.hpp>
 #include <vk_initializers.hpp>
 
 #include "imgui.h"
 #include "imgui_impl_sdl2.h"
 #include "imgui_impl_vulkan.h"
 
+#include <filesystem>
 #include <iterator>
 #include <string>
 

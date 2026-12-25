@@ -1,5 +1,10 @@
 #include "gltf_image_usage.hpp"
 
+#include <string>
+#include <variant>
+#include <vector>
+
+#include <core/types.hpp>
 #include <fastgltf/types.hpp>
 #include <logger/logger.hpp>
 
