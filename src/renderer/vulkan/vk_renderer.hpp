@@ -38,7 +38,7 @@ struct RenderStats
     /** Time spent drawing the mesh, in milliseconds. */
     f32 mesh_draw_time { 0.0f };
 
-    void reset_counters();
+    void reset();
 };
 
 enum class [[nodiscard]] FrameResult : u8

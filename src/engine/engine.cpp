@@ -4,7 +4,6 @@
 #include <SDL_vulkan.h>
 
 #include <algorithm>
-#include <cassert>
 #include <chrono>
 #include <cstring>
 #include <optional>

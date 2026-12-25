@@ -99,7 +99,7 @@ public:
     u64 frame_index { 0 };
 
     /** Upper limit for a frame's `dt`, in nanoseconds. Set from `EngineConfig::max_dt`. */
-    std::chrono::nanoseconds max_dt { std::chrono::milliseconds(100) };
+    std::chrono::nanoseconds max_dt { 0 };
 
     /** The main window. Created by `init()` and destroyed by `cleanup()`. */
     SDL_Window *_window { nullptr };
@@ -165,7 +165,7 @@ public:
     [[nodiscard]] std::optional<FrameContext> begin_frame();
 
     /**
-     * @brief Initializes the ImGui context for the current frame.
+     * @brief Starts a new ImGui frame. Call once per frame, before any ImGui code.
      */
     void begin_ui();
 
