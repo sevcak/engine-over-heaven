@@ -24,6 +24,15 @@ public:
 
     virtual void set_string_cvar(StringUtils::StringHash hash, const char *value) = 0;
 
+    /**
+     * @brief Registers a float cvar.
+     *
+     * @param name Unique name used to look the cvar up, e.g. `r.render_scale`.
+     * @param description Tooltip text shown in the cvar editor.
+     * @param default_value The initial value the cvar is registered with.
+     * @param current_value The value the cvar starts with.
+     * @return The new cvar's parameter, or `nullptr` if the name is already registered.
+     */
     virtual CVarParameter *create_float_cvar(
         const char *name, const char *description, f64 default_value, f64 current_value) = 0;
 
