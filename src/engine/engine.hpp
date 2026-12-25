@@ -3,8 +3,6 @@
 #include <filesystem>
 
 #include "vk_renderer.hpp"
-#include <camera/camera.hpp>
-#include <camera/fly_camera_controller.hpp>
 #include <renderer/frame_context.hpp>
 #include <renderer/frame_inputs.hpp>
 #include <renderer/present_mode.hpp>
