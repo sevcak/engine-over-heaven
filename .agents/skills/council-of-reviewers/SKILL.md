@@ -27,6 +27,8 @@ Spawn one subagent per reviewer, in parallel. Give each one the diff, the hot/co
 - **Subagent 3: Data-Oriented Performance Engineer.** Must read `references/data_oriented_design.md`. Scrutinize memory layout, access patterns, pointer chasing, per-item virtual dispatch, per-frame allocations, and string-keyed lookups. Mandatory strictness on hot paths; on cold code and singletons, only flag issues that genuinely matter. Every finding must state the access pattern and why the cache or branch predictor suffers.
 - **Subagent 4: Architecture Reviewer.** Review at the level of systems and modules, not classes. Focus on dependency direction, coupling between subsystems (e.g. passing a monolithic renderer pointer where a narrow context would do), clear data ownership, and API surface. Look for future scaling threats and propose decomposition strategies. Reject speculative abstraction: interfaces with one implementation, deep inheritance, getters/setters wrapping plain data, design patterns applied for their own sake. Simple, direct code is the goal.
 
+Every reviewer checks the comments in and around the changed code against the rules in `AGENTS.md`. A comment that is false is a bug. A missing comment is a finding only on the public API, or where a hidden constraint would surprise the next reader.
+
 Commit messages are out of scope for every reviewer, unless one describes something clearly different from what the commit does.
 
 ### 3. Synthesis Phase
