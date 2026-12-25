@@ -60,7 +60,7 @@ private:
 
 public:
     /**
-     * Register a material type within the system.
+     * @brief Register a material type within the system. Aborts if it is already registered.
      *
      * @tparam T The type of the material to register. Must be derived from \c IMaterialType.
      */
@@ -75,9 +75,10 @@ public:
     }
 
     /**
-     * Get a material type.
+     * @brief Get a registered material type. Aborts if it isn't registered.
      *
      * @tparam T The type of the material to retrieve. Must be derived from \c IMaterialType.
+     * @return The system's instance of the type, valid until `clear_resources`.
      */
     template <std::derived_from<IMaterialType> T>
     T &get_type()
@@ -135,6 +136,15 @@ public:
     MaterialInstance write_material(VkDevice device, MaterialPass pass,
         const MaterialResources &resources, DescriptorAllocatorGrowable &descriptor_allocator);
 
+    /**
+     * @brief Create `material_layout` and the opaque and transparent pipelines.
+     *
+     * Both pipelines share one layout. The transparent one blends additively and doesn't write
+     * depth. The `Shadow` slot of `pipelines` stays empty.
+     *
+     * @param gpu The GPU context used to create the pipelines and to find the shaders.
+     * @param inputs Attachment formats and the scene descriptor set layout to build against.
+     */
     void build_pipelines(const GpuContext &gpu, const MaterialPipelineInputs &inputs) override;
 
     void clear_resources(VkDevice device) override;

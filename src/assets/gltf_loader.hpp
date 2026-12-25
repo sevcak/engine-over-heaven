@@ -37,6 +37,11 @@ struct Node : public IRenderable
     glm::mat4 local_transform;
     glm::mat4 world_transform;
 
+    /**
+     * @brief Recomputes `world_transform` for this node and all its descendants.
+     *
+     * @param parent_matrix World transform of the parent, or identity for a root node.
+     */
     void refresh_transform(const glm::mat4 &parent_matrix)
     {
         world_transform = parent_matrix * local_transform;
@@ -45,6 +50,12 @@ struct Node : public IRenderable
         }
     }
 
+    /**
+     * @brief Appends the surfaces of all descendants to `ctx`. A plain node has none of its own.
+     *
+     * @param top_matrix Transform applied on top of each node's `world_transform`.
+     * @param ctx The surface lists to append to.
+     */
     virtual void draw(const glm::mat4 &top_matrix, DrawContext &ctx)
     {
         for (const auto &c : children) {

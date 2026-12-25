@@ -33,6 +33,17 @@ public:
 
     void clear();
 
+    /**
+     * @brief Create a graphics pipeline from the current state.
+     *
+     * Set `_pipeline_layout` first. The pipeline uses dynamic rendering, dynamic viewport and
+     * scissor, one color attachment and no vertex input. The builder is left unchanged, so it can
+     * be tweaked and used again.
+     *
+     * @param device Device to create the pipeline on.
+     * @return The new pipeline, or `VK_NULL_HANDLE` if creation failed, which is logged as an
+     * error.
+     */
     VkPipeline build_pipeline(VkDevice device);
 
     void set_shaders(VkShaderModule vertex_shader, VkShaderModule fragment_shader);
@@ -45,6 +56,7 @@ public:
 
     void set_multisampling_none();
 
+    /** Write the fragment color as is, replacing what is in the attachment. */
     void disable_blending();
 
     void set_color_attachment_format(VkFormat format);
@@ -55,7 +67,9 @@ public:
 
     void enable_depth_test(bool depth_write_enable, VkCompareOp op);
 
+    /** Add the fragment color, scaled by its alpha, to what is in the attachment. */
     void enable_blending_additive();
 
+    /** Mix the fragment color with what is in the attachment, weighted by the fragment's alpha. */
     void enable_blending_alphablend();
 };
