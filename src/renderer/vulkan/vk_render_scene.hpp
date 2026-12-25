@@ -31,7 +31,7 @@ constexpr usize MAX_OBJECTS = 100000;
  * [first_transparent_index, end) is transparent, re-sorted by camera distance every frame.
  *
  * Does not own the meshes, textures or materials the pointers refer to. Those live in the
- * `LoadedGLTF`s in `Scene`, which must outlive this.
+ * `LoadedGLTF`s in `Scene` or in `DefaultResources`, and both must outlive this.
  */
 struct RenderScene
 {
@@ -99,7 +99,8 @@ struct SurfaceList
  * done.
  *
  * @param surfaces Surfaces to build from. The opaque list is sorted in place.
- * @return The built scene, or an empty one if there are no surfaces or more than `MAX_OBJECTS`.
+ * @return The built scene, or an empty one if there are no surfaces. Aborts if there are more than
+ * `MAX_OBJECTS`.
  */
 RenderScene build_render_scene(const GpuContext &gpu, SurfaceList &surfaces);
 
