@@ -20,7 +20,8 @@ struct DemoApp
     DemoAppStats stats;
 
     Camera main_camera = Camera();
-    FlyCameraController camera_controller = FlyCameraController(&main_camera);
+    /** Attached to `main_camera` in `init()`. */
+    FlyCameraController camera_controller;
 
     /**
      * @brief Sets up the list of scenes, places the camera and loads the first scene.
