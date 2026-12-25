@@ -1,6 +1,7 @@
 #pragma once
 
 #include <SDL_events.h>
+#include <camera/camera.hpp>
 #include <engine/engine.hpp>
 #include <renderer/frame_context.hpp>
 #include <renderer/frame_inputs.hpp>
