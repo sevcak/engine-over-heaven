@@ -51,9 +51,6 @@ struct Vertex
     glm::vec4 color;
 };
 
-/**
- * Structure holding the resources needed for a mesh.
- */
 struct GPUMeshBuffers
 {
     AllocatedBuffer index_buffer;

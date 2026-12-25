@@ -105,6 +105,6 @@ void sort_transparent_back_to_front(RenderScene &scene, const glm::vec3 &camera_
         [&scene, &distances_sq = scene.center_distances_sq](const u32 a, const u32 b) {
             const f32 dist_a = distances_sq[a - scene.first_transparent_index];
             const f32 dist_b = distances_sq[b - scene.first_transparent_index];
-            return dist_a > dist_b; // Sort from farthest to nearest
+            return dist_a > dist_b;
         });
 }

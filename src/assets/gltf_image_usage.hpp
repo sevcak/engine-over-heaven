@@ -34,7 +34,6 @@ enum class ImageUsage : u8
  * to textures or images that don't exist are skipped. An image used both as color and as linear
  * data keeps its first usage, and a warning is logged.
  *
- * @param asset Parsed glTF asset.
  * @return One usage per image, in `asset.images` order.
  */
 std::vector<ImageUsage> collect_image_usage(const fastgltf::Asset &asset);
@@ -45,8 +44,6 @@ std::vector<ImageUsage> collect_image_usage(const fastgltf::Asset &asset);
  * Most exporters leave out the optional `name`, so this falls back to the URI, and to the index
  * for images embedded in a buffer.
  *
- * @param image The image to describe.
- * @param index The image's index in `asset.images`.
  * @return The name if the image has one, otherwise its URI, otherwise `#<index>`.
  */
 std::string describe_image(const fastgltf::Image &image, usize index);

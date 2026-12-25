@@ -96,12 +96,7 @@ void VulkanRenderer::cleanup()
     _is_initialized = false;
 }
 
-/**
- * @brief Build the scene uniform the shaders read from this frame's inputs.
- *
- * @param frame_inputs The engine's camera and lighting for this frame.
- * @return The uniform data, with `viewproj` precomputed.
- */
+/** Build the scene uniform the shaders read from this frame's inputs. */
 static GPUSceneData gpu_scene_data_from_frame_inputs(const FrameInputs &frame_inputs)
 {
     return {
@@ -118,7 +113,8 @@ static GPUSceneData gpu_scene_data_from_frame_inputs(const FrameInputs &frame_in
 FrameResult VulkanRenderer::draw(
     RenderScene &scene, const FrameInputs &frame_inputs, RenderStats &stats)
 {
-    // Wait until the GPU has finished rendering the last frame.
+    // Wait until the GPU has finished the last submission that used this `FrameData`, so its
+    // command buffer, descriptors and buffers can be reused.
     VK_CHECK(vkWaitForFences(_gpu.device, 1, &get_current_frame().render_fence, true, 1000000000));
 
     get_current_frame().frame_descriptors.clear_pools(_gpu.device);
@@ -153,13 +149,11 @@ FrameResult VulkanRenderer::draw(
     _draw_extent.width = std::max(1u, static_cast<u32>(_swapchain.extent.width * render_scale));
     _draw_extent.height = std::max(1u, static_cast<u32>(_swapchain.extent.height * render_scale));
 
-    // Transition the main draw image into general layout so we can compute-write into it.
     vkutil::transition_image(
         cmd, _draw_image.image, VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_GENERAL);
 
     _background.record(cmd, _draw_extent);
 
-    // Transition the draw and depth images into correct layouts for the graphics pipeline.
     vkutil::transition_image(
         cmd, _draw_image.image, VK_IMAGE_LAYOUT_GENERAL, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL);
     vkutil::transition_image(cmd, _depth_image.image, VK_IMAGE_LAYOUT_UNDEFINED,
@@ -195,24 +189,19 @@ FrameResult VulkanRenderer::draw(
             std::chrono::duration<f32, std::milli>(end_time - start_time).count();
     }
 
-    // Transition the draw image and the swapchain image into their correct transfer layouts.
     vkutil::transition_image(cmd, _draw_image.image, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL,
         VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL);
     vkutil::transition_image(cmd, _swapchain.images[swapchain_image_index],
         VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL);
 
-    // Copy from the draw image into the swapchain.
     vkutil::copy_image_to_image(cmd, _draw_image.image, _swapchain.images[swapchain_image_index],
         _draw_extent, _swapchain.extent);
 
-    // Transition the swapchain image so we can draw into it.
     vkutil::transition_image(cmd, _swapchain.images[swapchain_image_index],
         VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL);
 
-    // Draw ImGui into the swapchain image.
     record_imgui(cmd, _swapchain.image_views[swapchain_image_index], _swapchain.extent);
 
-    // Set swapchain image layout to Present so it can be shown on the screen.
     vkutil::transition_image(cmd, _swapchain.images[swapchain_image_index],
         VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_PRESENT_SRC_KHR);
 

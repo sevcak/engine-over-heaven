@@ -34,8 +34,8 @@ std::vector<ImageUsage> collect_image_usage(const fastgltf::Asset &asset)
         }
     };
 
-    // These are the texture slots the material shader reads.
-    // TODO:When the shader starts reading another slot (e.g. `normalTexture`), add it here.
+    // This list must match the texture slots the material shader reads. Images in any other slot
+    // are not loaded.
     for (const fastgltf::Material &mat : asset.materials) {
         mark(mat.pbrData.baseColorTexture, ImageUsage::Color);
         mark(mat.pbrData.metallicRoughnessTexture, ImageUsage::Linear);

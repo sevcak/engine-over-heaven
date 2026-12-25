@@ -46,7 +46,6 @@ struct BackgroundPass
     /**
      * @brief Create the descriptor set and the pipelines for every background effect.
      *
-     * @param gpu The GPU context to create the resources with.
      * @param allocator Allocator `draw_image_set` is allocated from. Must outlive this pass.
      * @param draw_image_view The draw image to write into. Must stay valid until it is replaced
      *                        with `set_draw_image`, since `draw_image_set` points at it.
@@ -59,7 +58,6 @@ struct BackgroundPass
      *
      * The GPU must not be using `draw_image_set`.
      *
-     * @param gpu The GPU context the pass was created with.
      * @param draw_image_view The draw image to write into. Must stay valid until the next call,
      *                        since `draw_image_set` points at it.
      */
@@ -73,7 +71,6 @@ struct BackgroundPass
      *
      * The draw image must already be in `GENERAL` layout.
      *
-     * @param cmd The command buffer to record into.
      * @param extent The region of the draw image to fill, in pixels.
      */
     void record(VkCommandBuffer cmd, VkExtent2D extent);

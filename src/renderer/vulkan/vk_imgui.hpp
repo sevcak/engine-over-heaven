@@ -15,8 +15,6 @@ struct SDL_Window;
 /**
  * @brief Create the ImGui context, set up its SDL and Vulkan backends and upload the font texture.
  *
- * @param gpu The GPU context the Vulkan backend renders with.
- * @param window The window the SDL backend reads input from.
  * @param swapchain_format The format of the images the UI is drawn into. Taken by reference
  * because the backend keeps a pointer to it, so it must outlive the backend.
  * @param ini_path File ImGui loads its window layout from and saves it to.
@@ -38,9 +36,5 @@ void destroy_imgui(const GpuContext &gpu, VkDescriptorPool pool);
  *
  * The target must be in `COLOR_ATTACHMENT_OPTIMAL` layout. Its contents are kept and the UI is
  * drawn on top.
- *
- * @param cmd The command buffer to record into.
- * @param target_view The image to draw into, normally the acquired swapchain image.
- * @param extent The size of the target in pixels.
  */
 void record_imgui(VkCommandBuffer cmd, VkImageView target_view, VkExtent2D extent);

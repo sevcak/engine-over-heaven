@@ -59,11 +59,7 @@ private:
     std::unordered_map<std::type_index, std::unique_ptr<IMaterialType>> registered_types;
 
 public:
-    /**
-     * @brief Register a material type within the system. Aborts if it is already registered.
-     *
-     * @tparam T The type of the material to register. Must be derived from \c IMaterialType.
-     */
+    /** Register a material type within the system. Aborts if it is already registered. */
     template <std::derived_from<IMaterialType> T>
     void register_type()
     {
@@ -77,7 +73,6 @@ public:
     /**
      * @brief Get a registered material type. Aborts if it isn't registered.
      *
-     * @tparam T The type of the material to retrieve. Must be derived from \c IMaterialType.
      * @return The system's instance of the type, valid until `clear_resources`.
      */
     template <std::derived_from<IMaterialType> T>
@@ -92,19 +87,10 @@ public:
         return *static_cast<T *>(it->second.get());
     }
 
-    /**
-     * Clear all resources associated with the material system.
-     *
-     * @param device The Vulkan device.
-     */
+    /** Clear all resources associated with the material system. */
     void clear_resources(VkDevice device);
 
-    /**
-     * Build all necessary Vulkan pipelines for the registered material types.
-     *
-     * @param gpu The GPU context used to create the pipelines.
-     * @param inputs Attachment formats and the scene descriptor set layout to build against.
-     */
+    /** Build all necessary Vulkan pipelines for the registered material types. */
     void build_pipelines(const GpuContext &gpu, const MaterialPipelineInputs &inputs);
 };
 
@@ -141,9 +127,6 @@ public:
      *
      * Both pipelines share one layout. The transparent one blends additively and doesn't write
      * depth. The `Shadow` slot of `pipelines` stays empty.
-     *
-     * @param gpu The GPU context used to create the pipelines and to find the shaders.
-     * @param inputs Attachment formats and the scene descriptor set layout to build against.
      */
     void build_pipelines(const GpuContext &gpu, const MaterialPipelineInputs &inputs) override;
 

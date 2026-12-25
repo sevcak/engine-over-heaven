@@ -12,10 +12,6 @@
 #include <deque>
 #include <functional>
 
-/**
- * The count of frames in flight.
- * Determines how many command lists the CPU can prepare ahead of time.
- */
 constexpr unsigned int FRAME_OVERLAP = 2;
 
 struct DeletionQueue
@@ -49,9 +45,6 @@ struct FrameData
 
     AllocatedBuffer scene_data_buffer;
 
-    /**
-     * Buffer storing the order of transparent objects for correct rendering.
-     */
     AllocatedBuffer transparent_order_buffer;
 
     VkDescriptorSet compute_descriptor = VK_NULL_HANDLE;

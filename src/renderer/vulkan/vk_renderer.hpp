@@ -35,7 +35,7 @@ struct RenderStats
     int visible_triangle_count { 0 };
     int total_triangle_count { 0 };
     int drawcall_count { 0 };
-    /** Time spent drawing the mesh, in milliseconds. */
+    /** CPU time spent recording the cull and forward passes, in milliseconds. Not GPU time. */
     f32 mesh_draw_time { 0.0f };
 
     void reset();
@@ -87,10 +87,8 @@ public:
     /**
      * @brief Create the GPU context, swapchain, render targets, passes and debug UI backend.
      *
-     * @param window Window to render into.
      * @param width Drawable width of the window in pixels.
      * @param height Drawable height of the window in pixels.
-     * @param shader_dir Directory holding the compiled `.spv` shaders.
      * @param imgui_ini_path File the debug UI saves its window layout to.
      * @param present_mode The desired swapchain present mode. Falls back to another one if the
      *                     surface doesn't support it.
@@ -103,9 +101,6 @@ public:
     /**
      * @brief Render the scene into the offscreen draw image, then blit it to the swapchain.
      *
-     * @param scene The scene to render.
-     * @param frame_inputs Per-frame inputs such as camera matrices and lighting.
-     * @param stats Output parameter for per-frame statistics.
      * @return `FrameResult::SwapchainNeedsRebuild` if acquire or present reported the swapchain
      *         as out of date or suboptimal, otherwise `FrameResult::Ok`.
      */
@@ -125,10 +120,8 @@ private:
     /**
      * @brief Create the offscreen draw image and depth image that the scene renders into.
      *
-     * Called at startup and again by `resize()`, which destroys the old ones first. `draw()` may
-     * render into only a part of them, depending on `r.render_scale`.
-     *
-     * @param extent The size of both images in pixels.
+     * Doesn't destroy existing ones. `draw()` may render into only a part of them, depending on
+     * `r.render_scale`.
      */
     void create_render_targets(VkExtent2D extent);
 
@@ -168,7 +161,6 @@ private:
      * every material pipeline binds as set 0.
      *
      * @param scene The scene whose object buffer goes into binding 1.
-     * @param gpu_scene_data The scene data to upload into the uniform buffer.
      * @return The set, allocated from the current frame's descriptor allocator.
      */
     VkDescriptorSet create_scene_data_set(

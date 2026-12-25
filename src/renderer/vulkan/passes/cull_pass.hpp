@@ -27,7 +27,6 @@ struct CullPass
     /**
      * @brief Create the pipeline and allocate each frame's `compute_descriptor`.
      *
-     * @param gpu The GPU context to create the resources with.
      * @param allocator Allocator the per-frame sets are allocated from. Must outlive this pass.
      * @param frames The frames in flight, whose `compute_descriptor` this fills in.
      */
@@ -45,8 +44,6 @@ struct CullPass
      * GPU must be done with this frame. The frame's transparent order buffer must already hold
      * this frame's back-to-front order.
      *
-     * @param gpu The GPU context, used for the descriptor write.
-     * @param cmd The command buffer to record into.
      * @param frame The frame being recorded. Its indirect buffer receives the visible draws.
      * @param scene The scene to cull. Must contain at least one draw.
      * @param viewproj The camera's view-projection matrix, from which the frustum planes are taken.

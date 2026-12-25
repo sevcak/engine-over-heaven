@@ -15,7 +15,6 @@
  * The color image must be in `COLOR_ATTACHMENT_OPTIMAL` and the depth image in
  * `DEPTH_ATTACHMENT_OPTIMAL` layout, and the cull pass's barrier must be recorded before this.
  *
- * @param cmd The command buffer to record into.
  * @param scene The scene to draw. Must contain at least one draw.
  * @param indirect_buffer The frame's indirect commands, written by the cull pass.
  * @param scene_data_set Set 0 of every material pipeline: scene data and the object buffer.

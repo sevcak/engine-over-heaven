@@ -39,7 +39,6 @@ u32 record_forward_pass(VkCommandBuffer cmd, const RenderScene &scene, VkBuffer 
 
     u32 drawcall_count = 0;
 
-    // Track the batching state.
     const MaterialInstance *last_material = nullptr;
     VkBuffer last_index_buffer = VK_NULL_HANDLE;
     u32 batch_start = 0;
@@ -49,7 +48,6 @@ u32 record_forward_pass(VkCommandBuffer cmd, const RenderScene &scene, VkBuffer 
         if (batch_count == 0)
             return;
 
-        // Bind the state for this batch.
         vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, last_material->pipeline->pipeline);
         vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS,
             last_material->pipeline->layout, 0, 1, &scene_data_set, 0, nullptr);
@@ -63,7 +61,6 @@ u32 record_forward_pass(VkCommandBuffer cmd, const RenderScene &scene, VkBuffer 
         vkCmdDrawIndexedIndirect(cmd, indirect_buffer, offset, batch_count, stride);
         drawcall_count++;
 
-        // Move the start index forward for the next batch.
         batch_start += batch_count;
         batch_count = 0;
     };
@@ -74,7 +71,6 @@ u32 record_forward_pass(VkCommandBuffer cmd, const RenderScene &scene, VkBuffer 
         const MaterialInstance *material = scene.materials[slot];
         VkBuffer index_buffer = scene.index_buffers[slot];
 
-        // If the material or index buffer changes, flush the batch and start a new one.
         if (material != last_material || index_buffer != last_index_buffer) {
             flush_batch();
             last_material = material;

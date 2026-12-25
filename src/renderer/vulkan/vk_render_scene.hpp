@@ -98,7 +98,6 @@ struct DrawContext
  * index buffer, and upload the object and indirect command buffers. Blocks until the upload is
  * done.
  *
- * @param gpu The GPU context to create the buffers with.
  * @param ctx Surfaces to build from. The opaque list is sorted in place.
  * @return The built scene, or an empty one if there are no surfaces or more than `MAX_OBJECTS`.
  */
@@ -110,7 +109,6 @@ RenderScene build_render_scene(const GpuContext &gpu, DrawContext &ctx);
  * The GPU must be idle.
  *
  * @param gpu The GPU context the scene was built with.
- * @param scene The scene to destroy.
  */
 void destroy_render_scene(const GpuContext &gpu, RenderScene &scene);
 
@@ -119,7 +117,6 @@ void destroy_render_scene(const GpuContext &gpu, RenderScene &scene);
  *
  * Runs every frame, since the order depends on the camera. Uses `center_distances_sq` as scratch.
  *
- * @param scene The scene whose transparent order to rebuild.
  * @param camera_position The world-space camera position to measure distances from.
  */
 void sort_transparent_back_to_front(RenderScene &scene, const glm::vec3 &camera_position);

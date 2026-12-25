@@ -167,8 +167,6 @@ std::vector<AllocatedImage> load_images(const GpuContext &gpu, fastgltf::Asset &
 /**
  * @brief Picks the image a glTF texture refers to, falling back to a default if it failed to load.
  * @param images Images in glTF image order. Images that failed to load have a null handle.
- * @param index glTF image index from the texture.
- * @param defaults Provides the error checkerboard.
  * @param fallback Image to use when the texture names no valid image index.
  * @return The image to bind.
  */
@@ -185,12 +183,7 @@ static AllocatedImage resolve_image(std::span<const AllocatedImage> images,
 
 /**
  * @brief Creates the materials, their uniform buffer and the descriptor pool they allocate from.
- * @param gpu Context to create the GPU resources with.
- * @param defaults Fallback textures and samplers for materials that don't specify them.
- * @param material_system Builds the material descriptor sets.
- * @param asset Parsed glTF asset.
  * @param images Images in glTF image order.
- * @param scene Receives the descriptor pool, the material buffer and the materials.
  */
 void load_materials(const GpuContext &gpu, const DefaultResources &defaults,
     MaterialSystem &material_system, const fastgltf::Asset &asset,
@@ -205,7 +198,6 @@ void load_materials(const GpuContext &gpu, const DefaultResources &defaults,
     };
     scene.descriptor_pool.init(gpu.device, asset.materials.size(), sizes);
 
-    // Create a buffer to hold the material data.
     scene.material_data_buffer = gpu.create_buffer(
         sizeof(GLTFMetallic_Roughness::MaterialConstants) * asset.materials.size(),
         VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT, VMA_MEMORY_USAGE_CPU_TO_GPU);
@@ -213,7 +205,6 @@ void load_materials(const GpuContext &gpu, const DefaultResources &defaults,
         static_cast<GLTFMetallic_Roughness::MaterialConstants *>(
             scene.material_data_buffer.info.pMappedData);
 
-    // Load the materials.
     usize data_index = 0;
     for (const fastgltf::Material &mat : asset.materials) {
         std::shared_ptr<GLTFMaterial> new_mat = std::make_shared<GLTFMaterial>();
@@ -228,7 +219,6 @@ void load_materials(const GpuContext &gpu, const DefaultResources &defaults,
         constants.metal_rough_factors.x = mat.pbrData.metallicFactor;
         constants.metal_rough_factors.y = mat.pbrData.roughnessFactor;
 
-        // Write the material constants to the buffer.
         scene_material_constants[data_index] = constants;
 
         MaterialPass pass_type = MaterialPass::Opaque;
@@ -237,7 +227,6 @@ void load_materials(const GpuContext &gpu, const DefaultResources &defaults,
         }
 
         GLTFMetallic_Roughness::MaterialResources material_resources;
-        // Default the material textures.
         material_resources.color_image = defaults.white_image;
         material_resources.color_sampler = defaults.sampler_linear;
         material_resources.metal_rough_image = defaults.white_image;
@@ -268,7 +257,6 @@ void load_materials(const GpuContext &gpu, const DefaultResources &defaults,
                 material_resources.metal_rough_sampler = scene.samplers[sampler];
             }
         }
-        // Build the material.
         new_mat->data = material_system.get_type<GLTFMetallic_Roughness>().write_material(
             gpu.device, pass_type, material_resources, scene.descriptor_pool);
 
@@ -279,9 +267,7 @@ void load_materials(const GpuContext &gpu, const DefaultResources &defaults,
 /**
  * @brief Uploads every glTF mesh to the GPU, with one index and one vertex buffer per mesh.
  *
- * @param gpu Context to upload the buffers with.
  * @param defaults Provides the material for primitives that don't name a valid one.
- * @param asset Parsed glTF asset.
  * @param materials Materials in glTF material order.
  * @return The meshes, in glTF mesh order.
  */
@@ -399,7 +385,6 @@ std::vector<std::shared_ptr<MeshAsset>> load_meshes(const GpuContext &gpu,
 
 /**
  * @brief Creates the scene nodes, links them into a hierarchy and computes their world transforms.
- * @param asset Parsed glTF asset.
  * @param meshes Meshes in glTF mesh order.
  * @return The root nodes, which own the rest of the hierarchy.
  */
@@ -450,7 +435,6 @@ std::vector<std::shared_ptr<Node>> build_node_hierarchy(
         std::visit(fastgltf::visitor { on_matrix, on_trs }, node.transform);
     }
 
-    // Link every node to its children.
     for (usize i = 0; i < asset.nodes.size(); i++) {
         const fastgltf::Node &node = asset.nodes[i];
         const std::shared_ptr<Node> &scene_node = nodes[i];

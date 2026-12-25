@@ -10,8 +10,6 @@ namespace vkutil {
      * The engine cannot run without its shaders, so any failure (missing or unreadable file,
      * malformed SPIR-V, module creation error) logs a fatal message naming the file and aborts.
      *
-     * @param file_path Path to the `.spv` file.
-     * @param device Device to create the module on.
      * @return The created shader module. Never `VK_NULL_HANDLE`.
      */
     VkShaderModule load_shader_module(const std::filesystem::path &file_path, VkDevice device);
@@ -41,7 +39,6 @@ public:
      * scissor, one color attachment and no vertex input. The builder is left unchanged, so it can
      * be tweaked and used again.
      *
-     * @param device Device to create the pipeline on.
      * @return The new pipeline, or `VK_NULL_HANDLE` if creation failed, which is logged as an
      * error.
      */

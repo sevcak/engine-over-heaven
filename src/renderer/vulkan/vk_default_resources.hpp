@@ -29,7 +29,6 @@ struct DefaultResources
     /**
      * @brief Create the default images, samplers and material.
      *
-     * @param gpu The GPU context to create the resources with.
      * @param material_system Material system with `GLTFMetallic_Roughness` registered and its
      * pipelines built.
      * @param descriptor_allocator Allocator the default material's descriptor set is allocated

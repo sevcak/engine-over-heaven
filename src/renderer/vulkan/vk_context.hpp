@@ -36,7 +36,6 @@ struct GpuContext
     /**
      * @brief Create the instance, surface, device, queue, allocator and immediate-submit objects.
      *
-     * @param window Window to create the presentation surface for.
      * @param shader_directory Directory holding the compiled `.spv` shaders, stored in
      * `shader_dir`.
      */
@@ -51,8 +50,6 @@ struct GpuContext
      * has finished executing them.
      *
      * Blocking, so only use it at load time, never per frame.
-     *
-     * @param function Callback that records the commands.
      */
     void immediate_submit(std::function<void(VkCommandBuffer cmd)> &&function) const;
 
@@ -60,9 +57,6 @@ struct GpuContext
      * @brief Create a persistently mapped buffer.
      *
      * @param alloc_size Size of the buffer in bytes.
-     * @param usage Vulkan buffer usage flags.
-     * @param memory_usage VMA memory usage, which decides where the memory lives.
-     * @return The new buffer.
      */
     AllocatedBuffer create_buffer(
         usize alloc_size, VkBufferUsageFlags usage, VmaMemoryUsage memory_usage) const;
@@ -72,11 +66,8 @@ struct GpuContext
     /**
      * @brief Create an uninitialized device-local image and its view.
      *
-     * @param size Extent of the image.
      * @param format Pixel format. `VK_FORMAT_D32_SFLOAT` creates a depth view.
-     * @param usage Vulkan image usage flags.
      * @param mipmapped Allocate a full mip chain.
-     * @return The new image.
      */
     AllocatedImage create_image(
         VkExtent3D size, VkFormat format, VkImageUsageFlags usage, bool mipmapped = false) const;
@@ -86,11 +77,8 @@ struct GpuContext
      * shader reads. Blocks until the upload is done.
      *
      * @param data Tightly packed pixels, 4 bytes per pixel.
-     * @param size Extent of the image.
-     * @param format Pixel format.
      * @param usage Vulkan image usage flags. Transfer usage is added automatically.
      * @param mipmapped Allocate and generate a full mip chain.
-     * @return The new image.
      */
     AllocatedImage create_image(const void *data, VkExtent3D size, VkFormat format,
         VkImageUsageFlags usage, bool mipmapped = false) const;
@@ -101,7 +89,6 @@ struct GpuContext
      * @brief Upload a mesh into device-local vertex and index buffers. Blocks until the upload is
      * done.
      *
-     * @param indices Index data.
      * @param vertices Vertex data, read by the shaders through the buffer device address.
      * @return The new buffers and the vertex buffer's device address.
      */
@@ -111,10 +98,8 @@ struct GpuContext
      * @brief Copy data into a new device-local buffer through a staging buffer. Blocks until the
      * upload is done.
      *
-     * @param data Data to upload.
      * @param size Size of the data in bytes.
      * @param usage Vulkan buffer usage flags. Transfer usage is added automatically.
-     * @return The new buffer.
      */
     AllocatedBuffer upload_to_device_local(
         const void *data, usize size, VkBufferUsageFlags usage) const;

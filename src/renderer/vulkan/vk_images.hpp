@@ -10,10 +10,7 @@ namespace vkutil {
      * safe but not cheap. The depth aspect is used only if `new_layout` is
      * `DEPTH_ATTACHMENT_OPTIMAL`, otherwise the image is treated as a color image.
      *
-     * @param cmd The command buffer to record into.
-     * @param image The image to transition.
      * @param current_layout The layout the image is in. `UNDEFINED` discards its contents.
-     * @param new_layout The layout to transition the image to.
      */
     void transition_image(VkCommandBuffer cmd,
         VkImage image,

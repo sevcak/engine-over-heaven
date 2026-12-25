@@ -57,7 +57,6 @@ struct Node : public IRenderable
      * @brief Appends the surfaces of all descendants to `ctx`. A plain node has none of its own.
      *
      * @param top_matrix Transform applied on top of each node's `world_transform`.
-     * @param ctx The surface lists to append to.
      */
     virtual void draw(const glm::mat4 &top_matrix, DrawContext &ctx)
     {
@@ -114,8 +113,6 @@ private:
  *
  * @param gpu The GPU context to create the resources with. Must outlive the result.
  * @param defaults Fallback textures and samplers for anything the file doesn't provide.
- * @param material_system Material system to build the file's materials with.
- * @param path Path to the `.gltf` or `.glb` file.
  * @return The loaded file, or `nullptr` if it couldn't be parsed.
  */
 std::unique_ptr<LoadedGLTF> load_gltf(const GpuContext &gpu, const DefaultResources &defaults,
