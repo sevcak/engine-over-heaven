@@ -1,5 +1,11 @@
 #pragma once
 
+/**
+ * @file
+ * The demo application run by `run_app()`: a fly camera, a list of glTF scenes to switch between,
+ * and the debug windows.
+ */
+
 #include <SDL_events.h>
 #include <camera/camera.hpp>
 #include <camera/fly_camera_controller.hpp>
