@@ -1,7 +1,9 @@
 #include <camera/camera.hpp>
 
-#include <glm/gtx/transform.hpp>
+#include <cmath>
+
 #include <glm/gtx/quaternion.hpp>
+#include <glm/gtx/transform.hpp>
 
 glm::mat4 Camera::get_view_matrix() const
 {
@@ -35,4 +37,20 @@ glm::vec3 Camera::get_up_vector() const
 {
     const glm::mat4 rotation = get_rotation_matrix();
     return glm::vec3(rotation * glm::vec4(0.0f, 1.0f, 0.0f, 0.0f));
+}
+
+glm::mat4 perspective_reverse_z(f32 fov_y, f32 aspect, f32 near_plane)
+{
+    const f32 focal_length = 1.0f / std::tan(fov_y * 0.5f);
+
+    // GLM is column-major: m[column][row].
+    glm::mat4 m(0.0f);
+    m[0][0] = focal_length / aspect;
+    // Negative to flip Y for Vulkan.
+    m[1][1] = -focal_length;
+    // The limit of the reverse-Z matrix as far goes to infinity: z_clip = near_plane, w_clip =
+    // -z_view, so depth = near_plane / -z_view.
+    m[2][3] = -1.0f;
+    m[3][2] = near_plane;
+    return m;
 }

@@ -11,12 +11,11 @@ void CullPushConstants::extract_frustum_planes(const glm::mat4 &vp)
     frustum_planes[1] = row3 - row0; // Right.
     frustum_planes[2] = row3 + row1; // Bottom.
     frustum_planes[3] = row3 - row1; // Top.
-    frustum_planes[4] = row3 + row2; // Near.
-    frustum_planes[5] = row3 - row2; // Far.
+    frustum_planes[4] = row3 - row2; // Near (Projection matrix is reverse-Z).
 
     // Normalize the planes.
-    for (int i = 0; i < 6; i++) {
-        const f32 l = glm::length(glm::vec3(frustum_planes[i]));
-        frustum_planes[i] /= l;
+    for (auto &plane : frustum_planes) {
+        const f32 l = glm::length(glm::vec3(plane));
+        plane /= l;
     }
 }
