@@ -49,17 +49,3 @@ public:
      */
     glm::vec3 get_up_vector() const;
 };
-
-/**
- * @brief Build an infinite reverse-Z perspective projection for Vulkan.
- *
- * Maps view-space depth `-near` to 1 and infinity to 0, so clear depth to 0 and test with
- * `VK_COMPARE_OP_GREATER_OR_EQUAL`. There is no far plane. Y is flipped for Vulkan's
- * downward clip-space Y. Expects a right-handed view space looking down -Z.
- *
- * @param fov_y Vertical field of view, in radians.
- * @param aspect Width divided by height of the drawable extent.
- * @param near Distance to the near plane. Must be greater than 0.
- * @return The view-to-clip matrix.
- */
-glm::mat4 perspective_reverse_z(f32 fov_y, f32 aspect, f32 near);
