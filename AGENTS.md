@@ -35,3 +35,9 @@ Format:
 - Doc comments use `/** ... */`, never `/* ... */` or `//`, because only `/**` gets doc-comment syntax highlighting. Implementation comments use `//` and are full sentences with a capital letter and a final period.
 - A header with several public types starts, right after `#pragma once`, with a short `/** @file ... */` block. Without `@file`, Doxygen attaches the comment to the next declaration.
 - Public functions get a `@brief`. Add `@param`, `@tparam` and `@return` only where they say more than the name and type.
+
+## Conventions
+
+- The backlog lives in GitHub Issues, titled `OH-<number>: ...` after the issue number.
+- Commits that belong to an issue start with `OH-<number>: `. Other commits have no prefix.
+- PRs are merged with rebase-and-merge, so every commit lands on `main` and must build on its own.
