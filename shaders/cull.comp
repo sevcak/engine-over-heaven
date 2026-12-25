@@ -4,36 +4,41 @@
 
 #include "gpu_types.glsl"
 
-layout (local_size_x = 256, local_size_y = 1, local_size_z = 1) in;
+layout(local_size_x = 256, local_size_y = 1, local_size_z = 1) in;
 
-layout (std430, set = 0, binding = 0) readonly buffer ObjectBuffer
+layout(std430, set = 0, binding = 0) readonly buffer ObjectBuffer
 {
     GPUObjectData objects[];
 };
-layout (std430, set = 0, binding = 1) writeonly buffer OutputCommands
+
+layout(std430, set = 0, binding = 1) writeonly buffer OutputCommands
 {
     VkDrawIndexedIndirectCommand out_commands[];
 };
-layout (std430, set = 0, binding = 2) buffer RenderStatsBuffer
+
+layout(std430, set = 0, binding = 2) buffer RenderStatsBuffer
 {
     uint visible_triangles;
 };
-layout (std430, set = 0, binding = 3) readonly buffer InputCommands
+
+layout(std430, set = 0, binding = 3) readonly buffer InputCommands
 {
     VkDrawIndexedIndirectCommand in_commands[];
 };
-layout (std430, set = 0, binding = 4) readonly buffer TransparentOrderBuffer
+
+layout(std430, set = 0, binding = 4) readonly buffer TransparentOrderBuffer
 {
     uint transparent_order[];
 };
 
-layout (push_constant) uniform constants
+layout(push_constant) uniform constants
 {
-    vec4 frustum_planes[6];
+    vec4 frustum_planes[5];
     uint object_count;
     uint cull_enabled;
     uint first_transparent_index;
-} push_constants;
+}
+push_constants;
 
 bool is_visible(vec4 bounds, mat4 world_matrix)
 {
@@ -49,7 +54,7 @@ bool is_visible(vec4 bounds, mat4 world_matrix)
     float sphere_radius = bounds.w * max_scale;
 
     bool is_visible = true;
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i < 5; i++) {
         vec4 plane = push_constants.frustum_planes[i];
 
         // Compute the distance from the sphere center to the plane.
@@ -62,7 +67,7 @@ bool is_visible(vec4 bounds, mat4 world_matrix)
 
     return true;
 }
- 
+
 void main()
 {
     uint draw_index = gl_GlobalInvocationID.x;

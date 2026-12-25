@@ -6,6 +6,7 @@
  * `shaders/gpu_types.glsl`, `shaders/input_structures.glsl` and the buffers in `shaders/cull.comp`.
  */
 
+#include <array>
 #include <core/types.hpp>
 #include <glm/glm.hpp>
 #include <vulkan/vulkan.h>
@@ -50,13 +51,13 @@ struct GPUSceneData
 
 struct CullPushConstants
 {
-    glm::vec4 frustum_planes[6];
+    std::array<glm::vec4, 5> frustum_planes;
     u32 object_count;
     u32 cull_enabled;
     u32 first_transparent_index;
 
     /**
-     * Extract frustum planes from the view-projection matrix and store them into
+     * @brief Extract frustum planes from the view-projection matrix and store them into
      * `.frustum_planes`.
      *
      * Frustum planes are stored in the following order:
@@ -65,9 +66,10 @@ struct CullPushConstants
      *     - `2`: Bottom plane
      *     - `3`: Top plane
      *     - `4`: Near plane
-     *     - `5`: Far plane
      *
-     * @param vp View-projection matrix.
+     * There is no far plane, since the projection is infinite.
+     *
+     * @param vp View-projection matrix with an infinite reverse-Z projection.
      */
     void extract_frustum_planes(const glm::mat4 &vp);
 };
