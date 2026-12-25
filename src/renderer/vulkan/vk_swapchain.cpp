@@ -3,17 +3,19 @@
 #include "VkBootstrap.h"
 #include "vk_initializers.hpp"
 
-void Swapchain::init(const GpuContext &gpu, u32 width, u32 height)
+void Swapchain::init(
+    const GpuContext &gpu, u32 width, u32 height, VkPresentModeKHR desired_present_mode)
 {
     vkb::SwapchainBuilder swapchain_builder { gpu.physical_device, gpu.device, gpu.surface };
 
     image_format = VK_FORMAT_B8G8R8A8_UNORM;
+    requested_present_mode = desired_present_mode;
 
     vkb::Swapchain vkb_swapchain =
         swapchain_builder
             .set_desired_format(VkSurfaceFormatKHR {
                 .format = image_format, .colorSpace = VK_COLOR_SPACE_SRGB_NONLINEAR_KHR })
-            .set_desired_present_mode(VK_PRESENT_MODE_FIFO_KHR)
+            .set_desired_present_mode(desired_present_mode)
             .set_desired_extent(width, height)
             .add_image_usage_flags(VK_IMAGE_USAGE_TRANSFER_DST_BIT)
             .build()
@@ -23,6 +25,11 @@ void Swapchain::init(const GpuContext &gpu, u32 width, u32 height)
     handle = vkb_swapchain.swapchain;
     images = vkb_swapchain.get_images().value();
     image_views = vkb_swapchain.get_image_views().value();
+    present_mode = vkb_swapchain.present_mode;
+    if (present_mode != desired_present_mode) {
+        OH_LOG_INFO("Swapchain present mode changed from {} to {}.",
+            string_VkPresentModeKHR(desired_present_mode), string_VkPresentModeKHR(present_mode));
+    }
 
     render_semaphores.resize(images.size());
     for (usize i = 0; i < render_semaphores.size(); i++) {
@@ -49,5 +56,5 @@ void Swapchain::recreate(const GpuContext &gpu, u32 width, u32 height)
     vkDeviceWaitIdle(gpu.device);
 
     destroy(gpu);
-    init(gpu, width, height);
+    init(gpu, width, height, requested_present_mode);
 }

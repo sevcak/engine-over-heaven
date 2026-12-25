@@ -13,7 +13,7 @@ struct FrameInputs
 {
     /** World-to-view transform. */
     glm::mat4 view { 1.0f };
-    /** View-to-clip transform (reverse-Z, Y flipped for Vulkan). */
+    /** View-to-clip transform (infinite reverse-Z, Y flipped for Vulkan). */
     glm::mat4 proj { 1.0f };
     /** Camera position in world space. Also used to sort transparent surfaces. */
     glm::vec3 camera_position { 0.0f };

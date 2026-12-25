@@ -18,3 +18,8 @@ if (PROJECT_IS_TOP_LEVEL)
 endif()
 
 add_subdirectory(src)
+
+if (PROJECT_IS_TOP_LEVEL)
+  add_subdirectory(apps/demo)
+  add_subdirectory(tests)
+endif()

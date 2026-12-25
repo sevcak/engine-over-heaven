@@ -34,13 +34,26 @@ void RenderStats::reset_counters()
     total_triangle_count = 0;
 }
 
+static VkPresentModeKHR to_vulkan_present_mode(PresentMode present_mode)
+{
+    switch (present_mode) {
+    case PresentMode::Vsync:
+        return VK_PRESENT_MODE_FIFO_KHR;
+    case PresentMode::Mailbox:
+        return VK_PRESENT_MODE_MAILBOX_KHR;
+    case PresentMode::Immediate:
+        return VK_PRESENT_MODE_IMMEDIATE_KHR;
+    }
+}
+
 void VulkanRenderer::init(SDL_Window *window, u32 width, u32 height,
-    std::filesystem::path shader_dir, const std::filesystem::path &imgui_ini_path)
+    std::filesystem::path shader_dir, const std::filesystem::path &imgui_ini_path,
+    PresentMode present_mode)
 {
     _window = window;
 
     _gpu.init(_window, std::move(shader_dir));
-    _swapchain.init(_gpu, width, height);
+    _swapchain.init(_gpu, width, height, to_vulkan_present_mode(present_mode));
     create_render_targets({ width, height });
     init_commands();
     init_sync_structures();
@@ -382,12 +395,12 @@ void VulkanRenderer::destroy_descriptors()
 void VulkanRenderer::init_pipelines()
 {
     _material_system.register_type<GLTFMetallic_Roughness>();
-    _material_system.build_pipelines(
-        _gpu, {
-                  .color_format = _draw_image.image_format,
-                  .depth_format = _depth_image.image_format,
-                  .scene_data_layout = _gpu_scene_data_descriptor_layout,
-              });
+    _material_system.build_pipelines(_gpu,
+        {
+            .color_format = _draw_image.image_format,
+            .depth_format = _depth_image.image_format,
+            .scene_data_layout = _gpu_scene_data_descriptor_layout,
+        });
 }
 
 void VulkanRenderer::destroy_pipelines()

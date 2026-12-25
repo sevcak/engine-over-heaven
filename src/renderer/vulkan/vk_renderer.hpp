@@ -24,6 +24,7 @@
 
 #include <core/types.hpp>
 #include <renderer/frame_inputs.hpp>
+#include <renderer/present_mode.hpp>
 #include <vector>
 #include <vulkan/vulkan_core.h>
 
@@ -91,9 +92,11 @@ public:
      * @param height Drawable height of the window in pixels.
      * @param shader_dir Directory holding the compiled `.spv` shaders.
      * @param imgui_ini_path File the debug UI saves its window layout to.
+     * @param present_mode The desired swapchain present mode. Falls back to another one if the
+     *                     surface doesn't support it.
      */
     void init(SDL_Window *window, u32 width, u32 height, std::filesystem::path shader_dir,
-        const std::filesystem::path &imgui_ini_path);
+        const std::filesystem::path &imgui_ini_path, PresentMode present_mode);
 
     void cleanup();
 
