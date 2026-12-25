@@ -129,7 +129,8 @@ FrameResult VulkanRenderer::draw(
         get_current_frame().swapchain_semaphore, nullptr, &swapchain_image_index);
     if (e == VK_ERROR_OUT_OF_DATE_KHR) {
         return FrameResult::SwapchainNeedsRebuild;
-    } else if (e == VK_SUBOPTIMAL_KHR) {
+    }
+    if (e == VK_SUBOPTIMAL_KHR) {
         resize_required = true;
     } else if (e != VK_SUCCESS) {
         OH_LOG_FATAL("Failed to acquire swapchain image: {}", string_VkResult(e));

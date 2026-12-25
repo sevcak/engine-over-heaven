@@ -3,7 +3,13 @@
 # After editing, check the rules still load (a broken query is dropped silently):
 #   clang-tidy --experimental-custom-checks --list-checks
 # (--verify-config always warns that custom-oh-* matches nothing; that's a false positive.)
-Checks: '-*,custom-oh-*,misc-include-cleaner'
+Checks: >-
+  -*,
+  custom-oh-*,
+  bugprone-branch-clone,
+  misc-include-cleaner,
+  performance-for-range-copy,
+  readability-else-after-return
 HeaderFilterRegex: '.*'
 ExcludeHeaderFilterRegex: 'third_party/'
 CheckOptions:
