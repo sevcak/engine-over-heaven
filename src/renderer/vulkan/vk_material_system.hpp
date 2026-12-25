@@ -2,7 +2,6 @@
 
 #include <concepts>
 #include <core/types.hpp>
-#include <cstdlib>
 #include <logger/logger.hpp>
 #include <memory>
 #include <typeindex>

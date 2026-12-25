@@ -1,6 +1,5 @@
 #include "background_pass.hpp"
 
-#include <logger/logger.hpp>
 #include <vk_pipelines.hpp>
 
 #include <cmath>

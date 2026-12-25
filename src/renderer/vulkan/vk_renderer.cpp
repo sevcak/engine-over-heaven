@@ -1,26 +1,20 @@
 #include "vk_renderer.hpp"
 
-#include <SDL.h>
-
 #include <algorithm>
 #include <chrono>
-#include <cmath>
-#include <cstdlib>
 #include <logger/logger.hpp>
-#include <numeric>
 #include <utility>
 #include <vk_gpu_data.hpp>
 #include <vk_images.hpp>
 #include <vk_initializers.hpp>
-#include <vk_pipelines.hpp>
 
-#include <glm/geometric.hpp>
 #include <glm/glm.hpp>
 #include <vulkan/vk_enum_string_helper.h>
 #include <vulkan/vulkan_core.h>
 
-#include "VkBootstrap.h"
 #include "vk_types.hpp"
+
+#include "passes/forward_pass.hpp"
 
 #include "cvars.hpp"
 

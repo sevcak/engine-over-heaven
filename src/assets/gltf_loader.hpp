@@ -10,7 +10,8 @@
 #include "vk_material_system.hpp"
 #include "vk_types.hpp"
 #include <filesystem>
-#include <unordered_map>
+#include <memory>
+#include <vector>
 
 struct GeoSurface
 {

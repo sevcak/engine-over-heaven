@@ -9,6 +9,8 @@
 #include "vk_material_system.hpp"
 #include "vk_types.hpp"
 
+#include <vector>
+
 struct GpuContext;
 
 /** Most draws a `RenderScene` can hold. Also sizes the renderer's per-frame draw buffers. */

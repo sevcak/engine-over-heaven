@@ -2,6 +2,7 @@
 
 #include <deque>
 #include <span>
+#include <vector>
 #include <vk_types.hpp>
 
 struct DescriptorLayoutBuilder
