@@ -4,7 +4,8 @@
 #include <camera/camera.hpp>
 #include <core/types.hpp>
 
-class FlyCameraController {
+class FlyCameraController
+{
 public:
     Camera *camera { nullptr };
 

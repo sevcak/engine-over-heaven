@@ -34,7 +34,11 @@ void FlyCameraController::process_sdl_event(const SDL_Event &e)
         }
     } else if (e.type == SDL_KEYDOWN && !e.key.repeat) {
         if (e.key.keysym.sym == SDLK_F1 || e.key.keysym.sym == SDLK_TAB) {
-            toggle_captured();
+            if (is_captured) {
+                set_captured(false);
+            } else if (!io.WantCaptureKeyboard) {
+                set_captured(true);
+            }
         } else if (e.key.keysym.sym == SDLK_ESCAPE && is_captured) {
             set_captured(false);
         }
