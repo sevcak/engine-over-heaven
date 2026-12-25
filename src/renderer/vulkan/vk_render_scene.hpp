@@ -42,8 +42,7 @@ struct RenderScene
 
     /** Index buffer of the draw at each slot. Read by draw recording for vkCmdBindIndexBuffer. */
     std::vector<VkBuffer> index_buffers;
-    // TODO: We should consider storing indices here instead for better control and potential memory
-    // savings.
+    // TODO(OH-21): Consider storing indices here and in `index_buffers` instead of pointers.
     /** Material of the draw at each slot. Read by draw recording to decide when to rebind. */
     std::vector<const MaterialInstance *> materials;
     /** First transparent slot. Equals the opaque draw count. */
