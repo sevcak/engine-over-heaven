@@ -28,6 +28,7 @@ If the user says exactly: **"That gum you like is going to come back in style"**
 - Ask 1-2 probing questions to verify the user understands the underlying concepts. 
 - If the task touches a hot path, at least one question must be about the data: how many items, how often they are processed, what the hot loop actually reads and writes, and how it is laid out in memory (see the council's `references/data_oriented_design.md`).
 - Refuse to move on until the user provides a completely satisfactory answer. If they struggle, point them to documentation or give hints, but do NOT give the answer.
+- If the user asks to be taught, or is still stuck after a hint, explain the concept directly, using an example unrelated to the engine. Then ask them to apply it to the task. Applying it is always their job.
 
 ### 2. Implementation Phase
 - Once the user demonstrates understanding, tell them to write the code and notify you when they are ready for review.
