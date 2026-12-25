@@ -9,8 +9,8 @@ void Scene::load_data(const GpuContext &gpu, const DefaultResources &defaults,
         if (auto loaded_gltf = load_gltf(gpu, defaults, material_system, definition.gltf_paths[i])) {
             gltfs.push_back(std::move(loaded_gltf));
             root_transforms.push_back(i < definition.root_transforms.size()
-                                          ? definition.root_transforms[i]
-                                          : glm::mat4(1.0f));
+                    ? definition.root_transforms[i]
+                    : glm::mat4(1.0f));
         }
     }
 }

@@ -29,7 +29,7 @@ RenderScene build_render_scene(const GpuContext &gpu, DrawContext &ctx)
     std::sort(ctx.opaque_surfaces.begin(), ctx.opaque_surfaces.end(),
         [](const RenderObject &a, const RenderObject &b) {
             return std::tuple(a.material->pipeline, a.material->material_set, a.index_buffer) <
-                   std::tuple(b.material->pipeline, b.material->material_set, b.index_buffer);
+                std::tuple(b.material->pipeline, b.material->material_set, b.index_buffer);
         });
 
     std::vector<VkDrawIndexedIndirectCommand> input_commands;

@@ -177,7 +177,7 @@ void PipelineBuilder::set_multisampling_none()
 void PipelineBuilder::disable_blending()
 {
     _color_blend_attachment.colorWriteMask = VK_COLOR_COMPONENT_R_BIT | VK_COLOR_COMPONENT_G_BIT |
-                                             VK_COLOR_COMPONENT_B_BIT | VK_COLOR_COMPONENT_A_BIT;
+        VK_COLOR_COMPONENT_B_BIT | VK_COLOR_COMPONENT_A_BIT;
     _color_blend_attachment.blendEnable = VK_FALSE;
 }
 
@@ -222,7 +222,7 @@ void PipelineBuilder::enable_depth_test(bool depth_write_enable, VkCompareOp op)
 void PipelineBuilder::enable_blending_additive()
 {
     _color_blend_attachment.colorWriteMask = VK_COLOR_COMPONENT_R_BIT | VK_COLOR_COMPONENT_G_BIT |
-                                             VK_COLOR_COMPONENT_B_BIT | VK_COLOR_COMPONENT_A_BIT;
+        VK_COLOR_COMPONENT_B_BIT | VK_COLOR_COMPONENT_A_BIT;
     _color_blend_attachment.blendEnable = VK_TRUE;
     _color_blend_attachment.srcColorBlendFactor = VK_BLEND_FACTOR_SRC_ALPHA;
     _color_blend_attachment.dstColorBlendFactor = VK_BLEND_FACTOR_ONE;
@@ -235,7 +235,7 @@ void PipelineBuilder::enable_blending_additive()
 void PipelineBuilder::enable_blending_alphablend()
 {
     _color_blend_attachment.colorWriteMask = VK_COLOR_COMPONENT_R_BIT | VK_COLOR_COMPONENT_G_BIT |
-                                             VK_COLOR_COMPONENT_B_BIT | VK_COLOR_COMPONENT_A_BIT;
+        VK_COLOR_COMPONENT_B_BIT | VK_COLOR_COMPONENT_A_BIT;
     _color_blend_attachment.blendEnable = VK_TRUE;
     _color_blend_attachment.srcColorBlendFactor = VK_BLEND_FACTOR_SRC_ALPHA;
     _color_blend_attachment.dstColorBlendFactor = VK_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA;
