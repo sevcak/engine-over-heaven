@@ -44,6 +44,8 @@ static VkPresentModeKHR to_vulkan_present_mode(PresentMode present_mode)
     case PresentMode::Immediate:
         return VK_PRESENT_MODE_IMMEDIATE_KHR;
     }
+
+    OH_LOG_FATAL("Invalid PresentMode: {}", static_cast<u32>(present_mode));
 }
 
 void VulkanRenderer::init(SDL_Window *window, u32 width, u32 height,
