@@ -28,11 +28,12 @@
 static AutoCVar_Float cvar_render_scale(
     "r.render_scale", "Resolution scale for rendering", 1.0f, CVarFlags::EditFloatDrag);
 
-void RenderStats::reset_counters()
+void RenderStats::reset()
 {
     drawcall_count = 0;
     visible_triangle_count = 0;
     total_triangle_count = 0;
+    mesh_draw_time = 0.0f;
 }
 
 static VkPresentModeKHR to_vulkan_present_mode(PresentMode present_mode)
@@ -166,7 +167,7 @@ FrameResult VulkanRenderer::draw(
     FrameData &frame = get_current_frame();
 
     // Read back the visible triangle count the cull pass wrote the last time this frame ran.
-    stats.reset_counters();
+    stats.reset();
     stats.total_triangle_count = scene.total_triangle_count;
     auto *gpu_stats = static_cast<GPURenderStats *>(frame.render_stats_buffer.info.pMappedData);
     stats.visible_triangle_count = gpu_stats->visible_triangles;
