@@ -351,9 +351,9 @@ f64 AutoCVar_Float::get()
     return get_cvar_current_by_index<CVarType>(index);
 }
 
-void AutoCVar_Float::set(f64 f)
+void AutoCVar_Float::set(f64 val)
 {
-    set_cvar_current_by_index<CVarType>(index, f);
+    set_cvar_current_by_index<CVarType>(index, val);
 }
 
 AutoCVar_Int::AutoCVar_Int(
@@ -370,9 +370,9 @@ i32 AutoCVar_Int::get()
     return get_cvar_current_by_index<CVarType>(index);
 }
 
-void AutoCVar_Int::set(i32 i)
+void AutoCVar_Int::set(i32 val)
 {
-    set_cvar_current_by_index<CVarType>(index, i);
+    set_cvar_current_by_index<CVarType>(index, val);
 }
 
 AutoCVar_String::AutoCVar_String(
@@ -389,7 +389,7 @@ const char *AutoCVar_String::get()
     return get_cvar_current_ptr_by_index<CVarType>(index)->c_str();
 }
 
-void AutoCVar_String::set(const std::string s)
+void AutoCVar_String::set(const std::string val)
 {
-    set_cvar_current_by_index<CVarType>(index, s);
+    set_cvar_current_by_index<CVarType>(index, val);
 }

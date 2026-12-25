@@ -68,7 +68,7 @@ protected:
 
 struct AutoCVar_Float : AutoCVar<f64>
 {
-    AutoCVar_Float(const char *name, const char *description, f64 default_vlaue,
+    AutoCVar_Float(const char *name, const char *description, f64 default_value,
         CVarFlags flags = CVarFlags::None);
 
     f64 get();

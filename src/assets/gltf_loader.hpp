@@ -115,8 +115,8 @@ private:
  * @param gpu The GPU context to create the resources with. Must outlive the result.
  * @param defaults Fallback textures and samplers for anything the file doesn't provide.
  * @param material_system Material system to build the file's materials with.
- * @param file_path Path to the `.gltf` or `.glb` file.
+ * @param path Path to the `.gltf` or `.glb` file.
  * @return The loaded file, or `nullptr` if it couldn't be parsed.
  */
 std::unique_ptr<LoadedGLTF> load_gltf(const GpuContext &gpu, const DefaultResources &defaults,
-    MaterialSystem &material_system, std::filesystem::path file_path);
+    MaterialSystem &material_system, std::filesystem::path path);

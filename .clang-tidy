@@ -9,7 +9,8 @@ Checks: >-
   bugprone-branch-clone,
   misc-include-cleaner,
   performance-for-range-copy,
-  readability-else-after-return
+  readability-else-after-return,
+  readability-inconsistent-declaration-parameter-name
 HeaderFilterRegex: '.*'
 ExcludeHeaderFilterRegex: 'third_party/'
 CheckOptions:
@@ -17,6 +18,8 @@ CheckOptions:
   # includes. These are umbrella headers or only provide template specializations, so the check
   # would report them wrongly. The cost is that a missing or unused one is never reported.
   misc-include-cleaner.IgnoreHeaders: 'vulkan/.*;vk_mem_alloc\.h;vk_types\.hpp;SDL.*\.h;glm/.*;fastgltf/.*;fmt/.*'
+  # Without strict mode, names that share a prefix or suffix pass, such as `near` and `near_plane`.
+  readability-inconsistent-declaration-parameter-name.Strict: true
 CustomChecks:
   # Spell fixed-width integers with the aliases from core/types.hpp. Matches both `uint32_t` and
   # `std::uint32_t`; system headers and types.hpp itself are excluded.

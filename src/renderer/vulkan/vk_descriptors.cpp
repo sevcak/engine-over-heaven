@@ -84,7 +84,7 @@ VkDescriptorPool DescriptorAllocatorGrowable::create_pool(
 }
 
 void DescriptorAllocatorGrowable::init(
-    VkDevice device, u32 max_sets, std::span<PoolSizeRatio> pool_ratios)
+    VkDevice device, u32 initial_sets, std::span<PoolSizeRatio> pool_ratios)
 {
     ratios.clear();
 
@@ -92,9 +92,9 @@ void DescriptorAllocatorGrowable::init(
         ratios.push_back(r);
     }
 
-    VkDescriptorPool new_pool = create_pool(device, max_sets, pool_ratios);
+    VkDescriptorPool new_pool = create_pool(device, initial_sets, pool_ratios);
 
-    sets_per_pool = max_sets * 1.5;
+    sets_per_pool = initial_sets * 1.5;
 
     ready_pools.push_back(new_pool);
 }
