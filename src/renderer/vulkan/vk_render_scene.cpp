@@ -13,9 +13,10 @@
 #include "vk_context.hpp"
 #include "vk_gpu_data.hpp"
 
-RenderScene build_render_scene(const GpuContext &gpu, DrawContext &ctx)
+RenderScene build_render_scene(const GpuContext &gpu, SurfaceList &surfaces)
 {
-    const usize total_surfaces = ctx.opaque_surfaces.size() + ctx.transparent_surfaces.size();
+    const usize total_surfaces =
+        surfaces.opaque_surfaces.size() + surfaces.transparent_surfaces.size();
     if (total_surfaces == 0) {
         return {};
     }
@@ -25,9 +26,9 @@ RenderScene build_render_scene(const GpuContext &gpu, DrawContext &ctx)
     }
 
     RenderScene render_scene;
-    render_scene.first_transparent_index = ctx.opaque_surfaces.size();
+    render_scene.first_transparent_index = surfaces.opaque_surfaces.size();
 
-    std::sort(ctx.opaque_surfaces.begin(), ctx.opaque_surfaces.end(),
+    std::sort(surfaces.opaque_surfaces.begin(), surfaces.opaque_surfaces.end(),
         [](const RenderObject &a, const RenderObject &b) {
             return std::tuple(a.material->pipeline, a.material->material_set, a.index_buffer) <
                 std::tuple(b.material->pipeline, b.material->material_set, b.index_buffer);
@@ -56,10 +57,10 @@ RenderScene build_render_scene(const GpuContext &gpu, DrawContext &ctx)
         render_scene.materials.push_back(obj.material);
     };
 
-    for (const RenderObject &obj : ctx.opaque_surfaces) {
+    for (const RenderObject &obj : surfaces.opaque_surfaces) {
         append_slot(obj);
     }
-    for (const RenderObject &obj : ctx.transparent_surfaces) {
+    for (const RenderObject &obj : surfaces.transparent_surfaces) {
         append_slot(obj);
         render_scene.transparent_centers.push_back(
             glm::vec3(obj.transform * glm::vec4(obj.bounds.origin, 1.0f)));
@@ -75,8 +76,8 @@ RenderScene build_render_scene(const GpuContext &gpu, DrawContext &ctx)
         input_commands.size() * sizeof(VkDrawIndexedIndirectCommand),
         VK_BUFFER_USAGE_STORAGE_BUFFER_BIT);
 
-    OH_LOG_DEBUG("Opaque count: {}", ctx.opaque_surfaces.size());
-    OH_LOG_DEBUG("Transparent count: {}", ctx.transparent_surfaces.size());
+    OH_LOG_DEBUG("Opaque count: {}", surfaces.opaque_surfaces.size());
+    OH_LOG_DEBUG("Transparent count: {}", surfaces.transparent_surfaces.size());
     OH_LOG_DEBUG("Total surfaces: {}", total_surfaces);
     OH_LOG_DEBUG("Input commands count: {}", input_commands.size());
 

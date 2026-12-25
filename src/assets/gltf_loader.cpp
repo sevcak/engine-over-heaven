@@ -514,10 +514,10 @@ std::unique_ptr<LoadedGLTF> load_gltf(const GpuContext &gpu, const DefaultResour
     return scene;
 }
 
-void LoadedGLTF::draw(const glm::mat4 &top_matrix, DrawContext &ctx)
+void LoadedGLTF::collect_surfaces(const glm::mat4 &top_matrix, SurfaceList &surfaces)
 {
     for (const auto &node : top_nodes) {
-        node->draw(top_matrix, ctx);
+        node->collect_surfaces(top_matrix, surfaces);
     }
 }
 
@@ -633,7 +633,7 @@ std::optional<AllocatedImage> load_image(const GpuContext &gpu, fastgltf::Asset 
     return new_image;
 }
 
-void MeshNode::draw(const glm::mat4 &top_matrix, DrawContext &ctx)
+void MeshNode::collect_surfaces(const glm::mat4 &top_matrix, SurfaceList &surfaces)
 {
     glm::mat4 node_matrix = top_matrix * world_transform;
 
@@ -648,11 +648,11 @@ void MeshNode::draw(const glm::mat4 &top_matrix, DrawContext &ctx)
         def.vertex_buffer_address = mesh->mesh_buffers.vertex_buffer_address;
 
         if (s.material->pass_type == MaterialPass::Transparent) {
-            ctx.transparent_surfaces.push_back(def);
+            surfaces.transparent_surfaces.push_back(def);
         } else {
-            ctx.opaque_surfaces.push_back(def);
+            surfaces.opaque_surfaces.push_back(def);
         }
     }
 
-    Node::draw(top_matrix, ctx);
+    Node::collect_surfaces(top_matrix, surfaces);
 }
