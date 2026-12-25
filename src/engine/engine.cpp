@@ -166,7 +166,7 @@ void Engine::load_scene(const SceneDefinition &scene)
     current_scene.load_data(
         renderer._gpu, renderer._default_resources, renderer._material_system, scene);
 
-    DrawContext surfaces;
+    SurfaceList surfaces;
     current_scene.collect_surfaces(surfaces);
     render_scene = build_render_scene(renderer._gpu, surfaces);
 }

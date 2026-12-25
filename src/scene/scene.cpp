@@ -20,9 +20,9 @@ void Scene::load_data(const GpuContext &gpu, const DefaultResources &defaults,
     }
 }
 
-void Scene::collect_surfaces(DrawContext &draw_ctx)
+void Scene::collect_surfaces(SurfaceList &surfaces)
 {
     for (usize i = 0; i < gltfs.size(); i++) {
-        gltfs[i]->draw(root_transforms[i], draw_ctx);
+        gltfs[i]->collect_surfaces(root_transforms[i], surfaces);
     }
 }

@@ -11,9 +11,14 @@
 #include "vk_types.hpp"
 #include <core/types.hpp>
 #include <filesystem>
+#include <glm/mat4x4.hpp>
 #include <memory>
 #include <string>
 #include <vector>
+
+struct DefaultResources;
+struct GpuContext;
+struct SurfaceList;
 
 struct GeoSurface
 {
@@ -32,13 +37,15 @@ struct MeshAsset
     GPUMeshBuffers mesh_buffers;
 };
 
-struct Node : public IRenderable
+struct Node
 {
     std::weak_ptr<Node> parent;
     std::vector<std::shared_ptr<Node>> children;
 
     glm::mat4 local_transform;
     glm::mat4 world_transform;
+
+    virtual ~Node() = default;
 
     /**
      * @brief Recomputes `world_transform` for this node and all its descendants.
@@ -54,14 +61,15 @@ struct Node : public IRenderable
     }
 
     /**
-     * @brief Appends the surfaces of all descendants to `ctx`. A plain node has none of its own.
+     * @brief Appends the surfaces of all descendants to `surfaces`. A plain node has none of its
+     * own.
      *
      * @param top_matrix Transform applied on top of each node's `world_transform`.
      */
-    virtual void draw(const glm::mat4 &top_matrix, DrawContext &ctx)
+    virtual void collect_surfaces(const glm::mat4 &top_matrix, SurfaceList &surfaces)
     {
         for (const auto &c : children) {
-            c->draw(top_matrix, ctx);
+            c->collect_surfaces(top_matrix, surfaces);
         }
     }
 };
@@ -70,14 +78,10 @@ struct MeshNode : public Node
 {
     std::shared_ptr<MeshAsset> mesh;
 
-    virtual void draw(const glm::mat4 &top_matrix, DrawContext &ctx) override;
+    void collect_surfaces(const glm::mat4 &top_matrix, SurfaceList &surfaces) override;
 };
 
-struct DefaultResources;
-struct DrawContext;
-struct GpuContext;
-
-struct LoadedGLTF : public IRenderable
+struct LoadedGLTF
 {
     /** Meshes in glTF mesh order. */
     std::vector<std::shared_ptr<MeshAsset>> meshes;
@@ -102,7 +106,12 @@ struct LoadedGLTF : public IRenderable
 
     ~LoadedGLTF() { clear_all(); }
 
-    virtual void draw(const glm::mat4 &top_matrix, DrawContext &ctx);
+    /**
+     * @brief Appends the surfaces of the whole node hierarchy to `surfaces`.
+     *
+     * @param top_matrix Transform applied on top of each node's `world_transform`.
+     */
+    void collect_surfaces(const glm::mat4 &top_matrix, SurfaceList &surfaces);
 
 private:
     void clear_all();

@@ -2,13 +2,14 @@
 
 /**
  * @file
- * The renderer's view of a scene: `DrawContext` is the flat list of surfaces handed to the
+ * The renderer's view of a scene: `SurfaceList` is the flat list of surfaces handed to the
  * renderer, and `RenderScene` is the GPU-side layout built from it once at load time.
  */
 
 #include "vk_material_system.hpp"
 #include "vk_types.hpp"
 #include <core/types.hpp>
+#include <glm/mat4x4.hpp>
 
 #include <vector>
 
@@ -86,7 +87,7 @@ struct RenderObject
     VkDeviceAddress vertex_buffer_address = 0;
 };
 
-struct DrawContext
+struct SurfaceList
 {
     std::vector<RenderObject> opaque_surfaces;
     std::vector<RenderObject> transparent_surfaces;
@@ -97,10 +98,10 @@ struct DrawContext
  * index buffer, and upload the object and indirect command buffers. Blocks until the upload is
  * done.
  *
- * @param ctx Surfaces to build from. The opaque list is sorted in place.
+ * @param surfaces Surfaces to build from. The opaque list is sorted in place.
  * @return The built scene, or an empty one if there are no surfaces or more than `MAX_OBJECTS`.
  */
-RenderScene build_render_scene(const GpuContext &gpu, DrawContext &ctx);
+RenderScene build_render_scene(const GpuContext &gpu, SurfaceList &surfaces);
 
 /**
  * @brief Free the scene's GPU buffers and reset it to empty. Safe to call on an empty scene.

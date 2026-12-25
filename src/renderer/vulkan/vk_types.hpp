@@ -8,7 +8,7 @@
 
 #include <logger/logger.hpp>
 
-#include <glm/mat4x4.hpp>
+#include <glm/vec3.hpp>
 #include <glm/vec4.hpp>
 
 #define VK_CHECK(x)                                                                                \
@@ -56,14 +56,4 @@ struct GPUMeshBuffers
     AllocatedBuffer index_buffer;
     AllocatedBuffer vertex_buffer;
     VkDeviceAddress vertex_buffer_address = 0;
-};
-
-struct DrawContext;
-
-class IRenderable
-{
-    virtual void draw(const glm::mat4 &top_matrix, DrawContext &ctx) = 0;
-
-public:
-    virtual ~IRenderable() = default;
 };
