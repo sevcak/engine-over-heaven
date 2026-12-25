@@ -26,7 +26,15 @@ Spawn one subagent per reviewer, in parallel. Give each one the diff, the hot/co
 - **Subagent 3: Data-Oriented Performance Engineer.** Must read `references/data_oriented_design.md`. Scrutinize memory layout, access patterns, pointer chasing, per-item virtual dispatch, per-frame allocations, and string-keyed lookups. Mandatory strictness on hot paths; on cold code and singletons, only flag issues that genuinely matter. Every finding must state the access pattern and why the cache or branch predictor suffers.
 - **Subagent 4: Architecture Reviewer.** Review at the level of systems and modules, not classes. Focus on dependency direction, coupling between subsystems (e.g. passing a monolithic renderer pointer where a narrow context would do), clear data ownership, and API surface. Look for future scaling threats and propose decomposition strategies. Reject speculative abstraction: interfaces with one implementation, deep inheritance, getters/setters wrapping plain data, design patterns applied for their own sake. Simple, direct code is the goal.
 
+Commit messages are out of scope for every reviewer, unless one describes something clearly different from what the commit does.
+
 ### 3. Synthesis Phase
 - Wait for all subagents to respond.
 - Resolve conflicts with the project's design priorities: on hot paths, data-oriented design wins over idiom or architecture preferences; on cold paths, simplicity and readability win.
 - Synthesize the critiques into a single, unified, strict review for the user, ordered by severity.
+
+### 4. Turn Findings into Checks
+For every confirmed finding, ask whether a tool could have caught it, so reviewers never have to report the same problem twice.
+- Pick the cheapest check that works: compiler flag, then built-in clang-tidy check, then custom `clang-query` rule in `.clang-tidy`, then `static_assert` or test. If none fits (wrong logic, design, naming), say so and leave it to the reviewers.
+- Prove it before proposing it: the check must flag the original bad code. Then run it on the whole codebase and report how many hits it has and how many are false positives.
+- Propose the check to the user together with the review. Do not add it without their agreement.
