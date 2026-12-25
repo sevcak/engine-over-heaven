@@ -17,8 +17,8 @@ void vkutil::transition_image(
     image_barrier.newLayout = new_layout;
 
     VkImageAspectFlags aspect_mask = (new_layout == VK_IMAGE_LAYOUT_DEPTH_ATTACHMENT_OPTIMAL)
-                                         ? VK_IMAGE_ASPECT_DEPTH_BIT
-                                         : VK_IMAGE_ASPECT_COLOR_BIT;
+        ? VK_IMAGE_ASPECT_DEPTH_BIT
+        : VK_IMAGE_ASPECT_COLOR_BIT;
     image_barrier.subresourceRange = vkinit::image_subresource_range(aspect_mask);
     image_barrier.image = image;
 

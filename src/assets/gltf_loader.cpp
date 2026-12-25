@@ -60,8 +60,7 @@ std::optional<fastgltf::Asset> parse_gltf_file(const std::filesystem::path &path
     fastgltf::Parser parser {};
 
     const auto gltf_options = fastgltf::Options::DontRequireValidAssetMember |
-                              fastgltf::Options::AllowDouble |
-                              fastgltf::Options::LoadExternalBuffers;
+        fastgltf::Options::AllowDouble | fastgltf::Options::LoadExternalBuffers;
     // | fastgltf::Options::LoadExternalImages;
 
     auto data = fastgltf::GltfDataBuffer::FromPath(path);

@@ -45,7 +45,8 @@ ContinuationIndentWidth: 4
 BinPackArguments: true
 AlignConsecutiveAssignments: false
 AlignConsecutiveDeclarations: false
-AlignOperands:   true
+AlignOperands:   DontAlign
+BreakBeforeBinaryOperators: NonAssignment
 AlignTrailingComments: true
 
 # --- Short Blocks / Functions / Loops ---
