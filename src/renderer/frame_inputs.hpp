@@ -13,7 +13,11 @@ struct FrameInputs
 {
     /** World-to-view transform. */
     glm::mat4 view { 1.0f };
-    /** View-to-clip transform (infinite reverse-Z, Y flipped for Vulkan). */
+    /**
+     * View-to-clip transform. Use `perspective_reverse_z()` from `renderer/projection.hpp` unless
+     * the game needs its own. A custom matrix must be reverse-Z (near maps to depth 1, far to 0)
+     * and flip Y for Vulkan.
+     */
     glm::mat4 proj { 1.0f };
     /** Camera position in world space. Also used to sort transparent surfaces. */
     glm::vec3 camera_position { 0.0f };

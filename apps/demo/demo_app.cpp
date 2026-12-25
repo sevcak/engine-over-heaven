@@ -5,6 +5,7 @@
 #include <glm/gtc/type_ptr.hpp>
 
 #include <core/cvars.hpp>
+#include <renderer/projection.hpp>
 
 static AutoCVar_Float cvar_main_fov(
     "r.main_fov", "FOV for the main camera", 70.0f, CVarFlags::EditFloatDrag);
