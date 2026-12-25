@@ -56,7 +56,7 @@ void VulkanRenderer::init(SDL_Window *window, u32 width, u32 height,
 
     _gpu.init(_window, std::move(shader_dir));
     _swapchain.init(_gpu, width, height, to_vulkan_present_mode(present_mode));
-    create_render_targets({ width, height });
+    create_render_targets(_swapchain.extent);
     init_commands();
     init_sync_structures();
     init_descriptors();
@@ -147,10 +147,8 @@ FrameResult VulkanRenderer::draw(
     VK_CHECK(vkBeginCommandBuffer(cmd, &cmd_begin_info));
 
     const f32 render_scale = cvar_render_scale.get();
-    const u32 base_width = std::min(_swapchain.extent.width, _draw_image.image_extent.width);
-    const u32 base_height = std::min(_swapchain.extent.height, _draw_image.image_extent.height);
-    _draw_extent.width = std::max(1u, static_cast<u32>(base_width * render_scale));
-    _draw_extent.height = std::max(1u, static_cast<u32>(base_height * render_scale));
+    _draw_extent.width = std::max(1u, static_cast<u32>(_swapchain.extent.width * render_scale));
+    _draw_extent.height = std::max(1u, static_cast<u32>(_swapchain.extent.height * render_scale));
 
     // Transition the main draw image into general layout so we can compute-write into it.
     vkutil::transition_image(
@@ -460,7 +458,11 @@ VkDescriptorSet VulkanRenderer::create_scene_data_set(
     return scene_data_set;
 }
 
-void VulkanRenderer::resize_swapchain(u32 width, u32 height)
+void VulkanRenderer::resize(u32 width, u32 height)
 {
     _swapchain.recreate(_gpu, width, height);
+
+    destroy_render_targets();
+    create_render_targets(_swapchain.extent);
+    _background.set_draw_image(_gpu, _draw_image.image_view);
 }

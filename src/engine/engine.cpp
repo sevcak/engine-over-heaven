@@ -107,7 +107,7 @@ std::optional<FrameContext> Engine::begin_frame()
     if (_resize_requested) {
         int w, h;
         SDL_Vulkan_GetDrawableSize(_window, &w, &h);
-        renderer.resize_swapchain(w, h);
+        renderer.resize(w, h);
         _resize_requested = false;
     }
 

@@ -115,7 +115,7 @@ public:
     /**
      * @brief Begins a new frame.
      *
-     * Applies a pending swapchain resize and advances the clock and the frame index. While the
+     * Applies a pending renderer resize and advances the clock and the frame index. While the
      * window is minimized, sleeps briefly instead, so the main loop doesn't spin.
      *
      * @return The new frame context, or `std::nullopt` if there is no new frame (e.g. the window is
@@ -132,7 +132,7 @@ public:
      * @brief Renders and presents the current frame, then updates `stats.frametime`.
      *
      * Must come after `begin_ui()`, even if the frame has no UI, because it always finalizes and
-     * draws the ImGui frame. Requests a swapchain resize for the next `begin_frame()` if the
+     * draws the ImGui frame. Requests a renderer resize for the next `begin_frame()` if the
      * swapchain is out of date.
      *
      * @param frame_inputs The camera and lighting for the current frame.

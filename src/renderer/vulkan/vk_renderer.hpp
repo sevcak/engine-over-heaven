@@ -111,14 +111,22 @@ public:
      */
     FrameResult draw(RenderScene &scene, const FrameInputs &frame_inputs, RenderStats &stats);
 
-    void resize_swapchain(u32 width, u32 height);
+    /**
+     * @brief Rebuild the swapchain and the render targets at a new size.
+     *
+     * Waits for the GPU to go idle first. Also points the background pass at the new draw image.
+     *
+     * @param width The new drawable width of the window in pixels.
+     * @param height The new drawable height of the window in pixels.
+     */
+    void resize(u32 width, u32 height);
 
 private:
     /**
      * @brief Create the offscreen draw image and depth image that the scene renders into.
      *
-     * They are created once at startup and not rebuilt on resize. `draw()` clamps the draw extent
-     * to their size instead.
+     * Called at startup and again by `resize()`, which destroys the old ones first. `draw()` may
+     * render into only a part of them, depending on `r.render_scale`.
      *
      * @param extent The size of both images in pixels.
      */

@@ -47,11 +47,22 @@ struct BackgroundPass
      *
      * @param gpu The GPU context to create the resources with.
      * @param allocator Allocator `draw_image_set` is allocated from. Must outlive this pass.
-     * @param draw_image_view The draw image to write into. Must stay valid as long as this pass,
-     * since `draw_image_set` points at it.
+     * @param draw_image_view The draw image to write into. Must stay valid until it is replaced
+     *                        with `set_draw_image`, since `draw_image_set` points at it.
      */
     void init(
         const GpuContext &gpu, DescriptorAllocatorGrowable &allocator, VkImageView draw_image_view);
+
+    /**
+     * @brief Point `draw_image_set` at a new draw image, e.g. after a resize.
+     *
+     * The GPU must not be using `draw_image_set`.
+     *
+     * @param gpu The GPU context the pass was created with.
+     * @param draw_image_view The draw image to write into. Must stay valid until the next call,
+     *                        since `draw_image_set` points at it.
+     */
+    void set_draw_image(const GpuContext &gpu, VkImageView draw_image_view);
 
     /** Destroy the pipelines and layouts. The GPU must be idle. */
     void destroy(const GpuContext &gpu);

@@ -16,10 +16,7 @@ void BackgroundPass::init(
 
     draw_image_set = allocator.allocate(gpu.device, set_layout);
 
-    DescriptorWriter writer;
-    writer.write_image(
-        0, draw_image_view, VK_NULL_HANDLE, VK_IMAGE_LAYOUT_GENERAL, VK_DESCRIPTOR_TYPE_STORAGE_IMAGE);
-    writer.update_set(gpu.device, draw_image_set);
+    set_draw_image(gpu, draw_image_view);
 
     VkPipelineLayoutCreateInfo compute_layout = {};
     compute_layout.sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO;
@@ -82,6 +79,14 @@ void BackgroundPass::init(
     vkDestroyShaderModule(gpu.device, sky_shader, nullptr);
 }
 
+void BackgroundPass::set_draw_image(const GpuContext &gpu, VkImageView draw_image_view)
+{
+    DescriptorWriter writer;
+    writer.write_image(0, draw_image_view, VK_NULL_HANDLE, VK_IMAGE_LAYOUT_GENERAL,
+        VK_DESCRIPTOR_TYPE_STORAGE_IMAGE);
+    writer.update_set(gpu.device, draw_image_set);
+}
+
 void BackgroundPass::destroy(const GpuContext &gpu)
 {
     for (const ComputeEffect &effect : effects) {
@@ -99,8 +104,8 @@ void BackgroundPass::record(VkCommandBuffer cmd, VkExtent2D extent)
 
     vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, effect.pipeline);
 
-    vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, pipeline_layout, 0, 1,
-        &draw_image_set, 0, nullptr);
+    vkCmdBindDescriptorSets(
+        cmd, VK_PIPELINE_BIND_POINT_COMPUTE, pipeline_layout, 0, 1, &draw_image_set, 0, nullptr);
 
     vkCmdPushConstants(cmd, pipeline_layout, VK_SHADER_STAGE_COMPUTE_BIT, 0,
         sizeof(ComputePushConstants), &effect.data);
