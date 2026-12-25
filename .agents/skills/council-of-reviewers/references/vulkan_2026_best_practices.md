@@ -4,7 +4,7 @@ When reviewing Vulkan code, enforce these modern patterns and reject legacy appr
 
 ## Scope
 * **New code** must not introduce a legacy pattern where the engine already uses the modern one.
-* **Existing legacy code** (`VkPipeline`, descriptor sets and pools) is a known migration, tracked in `TODO.md`. Don't report it, and don't report a change for following it until the migration starts.
+* **Existing legacy code** (`VkPipeline`, descriptor sets and pools) is a known migration, tracked in OH-33 and OH-34. Don't report it, and don't report a change for following it until the migration starts.
 * The swapchain needs **binary semaphores**. Acquire and present don't accept timeline semaphores, so they are not legacy there.
 
 ## 1. Pipeline and Shader Management
