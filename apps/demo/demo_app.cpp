@@ -28,6 +28,7 @@ void DemoApp::init(Engine &engine)
     });
 
     main_camera.position = glm::vec3(0.0f, 3.0f, 0.0f);
+    camera_controller.camera = &main_camera;
 
     current_scene_index = 0;
     engine.load_scene(scene_definitions[current_scene_index]);
