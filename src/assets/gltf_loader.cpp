@@ -8,7 +8,6 @@
 
 #include <chrono>
 #include <fastgltf/types.hpp>
-#include <iostream>
 // The loader is the only user of stb_image, so its implementation is compiled here.
 // STBI_WINDOWS_UTF8 makes stbi_load treat file names as UTF-8 on Windows instead of the ANSI code page.
 #define STB_IMAGE_IMPLEMENTATION

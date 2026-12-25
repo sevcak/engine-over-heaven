@@ -20,12 +20,10 @@
 
 #include "passes/background_pass.hpp"
 #include "passes/cull_pass.hpp"
-#include "passes/forward_pass.hpp"
 
 #include <core/types.hpp>
 #include <renderer/frame_inputs.hpp>
 #include <renderer/present_mode.hpp>
-#include <vector>
 #include <vulkan/vulkan_core.h>
 
 struct SDL_Window;

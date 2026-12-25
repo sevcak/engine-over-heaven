@@ -20,7 +20,6 @@
 #include <cstdlib>
 #include <optional>
 #include <string>
-#include <vector>
 
 struct SDL_Window;
 

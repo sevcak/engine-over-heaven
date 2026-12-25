@@ -1,4 +1,3 @@
-#include <cstdlib>
 #include <fstream>
 #include <logger/logger.hpp>
 #include <vk_initializers.hpp>

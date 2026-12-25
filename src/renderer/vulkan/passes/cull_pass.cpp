@@ -1,12 +1,9 @@
 #include "cull_pass.hpp"
 
 #include <cvars.hpp>
-#include <logger/logger.hpp>
 #include <vk_gpu_data.hpp>
 #include <vk_initializers.hpp>
 #include <vk_pipelines.hpp>
-
-#include <cstdlib>
 
 static AutoCVar_Int cvar_cull(
     "r.cull", "Enable frustum culling (1 = on, 0 = off)", 1, CVarFlags::EditCheckbox);

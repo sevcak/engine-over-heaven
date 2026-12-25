@@ -1,7 +1,7 @@
 #include <camera/camera.hpp>
 
 #include <glm/gtx/quaternion.hpp>
-#include <glm/gtx/transform.hpp>
+#include <glm/ext/matrix_transform.hpp>
 
 glm::mat4 Camera::get_view_matrix() const
 {
