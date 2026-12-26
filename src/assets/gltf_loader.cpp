@@ -191,7 +191,6 @@ void load_materials(const GpuContext &gpu, const DefaultResources &defaults,
     std::span<const AllocatedImage> images, LoadedGLTF &scene)
 
 {
-    // Vulkan allows neither a descriptor pool without sets nor a buffer of size 0.
     if (asset.materials.empty()) {
         return;
     }
@@ -543,8 +542,6 @@ void LoadedGLTF::clear_all()
         gpu->destroy_buffer(mesh->mesh_buffers.vertex_buffer);
     }
 
-    // Unused images and images that failed to load have null handles, and destroying those is a
-    // no-op.
     for (const AllocatedImage &image : images) {
         gpu->destroy_image(image);
     }
