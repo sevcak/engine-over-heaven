@@ -85,7 +85,9 @@ struct LoadedGLTF
 {
     /** Meshes in glTF mesh order. */
     std::vector<std::shared_ptr<MeshAsset>> meshes;
-    /** Images in glTF image order. Images that failed to load have null handles. */
+    /**
+     * Images in glTF image order. Unused images and images that failed to load have null handles.
+     */
     std::vector<AllocatedImage> images;
     std::vector<std::shared_ptr<GLTFMaterial>> materials;
 
