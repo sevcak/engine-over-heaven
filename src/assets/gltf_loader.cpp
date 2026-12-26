@@ -166,7 +166,8 @@ std::vector<AllocatedImage> load_images(const GpuContext &gpu, fastgltf::Asset &
 
 /**
  * @brief Picks the image a glTF texture refers to, falling back to a default if it failed to load.
- * @param images Images in glTF image order. Images that failed to load have a null handle.
+ * @param images Images in glTF image order. Unused images and images that failed to load have
+ * null handles.
  * @param fallback Image to use when the texture names no valid image index.
  * @return The image to bind.
  */
@@ -309,6 +310,10 @@ std::vector<std::shared_ptr<MeshAsset>> load_meshes(const GpuContext &gpu,
                 continue;
             }
             const fastgltf::Accessor &index_accessor = asset.accessors[*p.indicesAccessor];
+            if (index_accessor.count == 0) {
+                OH_LOG_ERROR("Skipping a primitive in mesh {} with no indices.", mesh.name);
+                continue;
+            }
 
             GeoSurface new_surface;
             new_surface.start_index = static_cast<u32>(indices.size());
@@ -538,7 +543,8 @@ void LoadedGLTF::clear_all()
         gpu->destroy_buffer(mesh->mesh_buffers.vertex_buffer);
     }
 
-    // Images that failed to load have null handles, and destroying those is a no-op.
+    // Unused images and images that failed to load have null handles, and destroying those is a
+    // no-op.
     for (const AllocatedImage &image : images) {
         gpu->destroy_image(image);
     }
