@@ -121,7 +121,8 @@ private:
  * @brief Load a glTF or GLB file and upload its meshes, textures and materials to the GPU.
  *
  * @param gpu The GPU context to create the resources with. Must outlive the result.
- * @param defaults Fallback textures and samplers for anything the file doesn't provide.
+ * @param defaults Fallback textures, samplers and material for anything the file doesn't provide.
+ * Must outlive the result.
  * @return The loaded file, or `nullptr` if it couldn't be parsed.
  */
 std::unique_ptr<LoadedGLTF> load_gltf(const GpuContext &gpu, const DefaultResources &defaults,

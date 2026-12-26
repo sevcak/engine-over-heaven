@@ -190,6 +190,11 @@ void load_materials(const GpuContext &gpu, const DefaultResources &defaults,
     std::span<const AllocatedImage> images, LoadedGLTF &scene)
 
 {
+    // Vulkan allows neither a descriptor pool without sets nor a buffer of size 0.
+    if (asset.materials.empty()) {
+        return;
+    }
+
     scene.materials.reserve(asset.materials.size());
 
     std::vector<DescriptorAllocatorGrowable::PoolSizeRatio> sizes = {
