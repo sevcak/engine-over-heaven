@@ -23,7 +23,7 @@ It doesn't run the demo. After changing rendering, input or the frame loop, also
 
 ## Engine Research
 
-Before planning or implementing an engine feature, or planning a mentoring session about one, research thoroughly how real engines do it. Read their source code where it is available, and don't rely on memory. If you can spawn subagents, you may use them for this without asking, e.g. one per engine, and have them report back before you plan. Bug fixes and small changes don't need this, and research already done for the feature can be reused.
+Before planning or implementing an engine feature, or planning a mentoring session about one, research thoroughly how real engines do it. Read their source code where it is available, and don't rely on memory. If you can spawn subagents, you may use them for this without asking, e.g. one per engine, and have them report back before you plan. Bug fixes and small changes don't need this, and neither does implementing a plan that was already researched. Don't keep the findings as notes, because they go stale: research again for the next feature.
 
 Tell the user:
 - how each specific engine handles it,
