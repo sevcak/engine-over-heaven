@@ -21,6 +21,21 @@ It builds with GCC and Clang with warnings as errors, then runs clang-tidy on ev
 
 It doesn't run the demo. After changing rendering, input or the frame loop, also build and run `overheaven_demo`: switch between both scenes, resize the window, and check that the validation layers print nothing. If you couldn't check something, say so.
 
+## Engine Research
+
+Before planning or implementing an engine feature, or planning a mentoring session about one, research thoroughly how real engines do it. Read their source code where it is available, and don't rely on memory. If you can spawn subagents, you may use them for this without asking, e.g. one per engine, and have them report back before you plan. Bug fixes and small changes don't need this, and research already done for the feature can be reused.
+
+Tell the user:
+- how each specific engine handles it,
+- the pros and cons of each approach,
+- why the engine chose it, wherever that can be found. Keep documented reasons apart from your own guesses.
+
+Give sources, and name the engine version or commit you read, because engines change. If you couldn't read a source, say so. Never copy engine source into this repository: it is public, and an engine's license may not allow it. Describe the approach and link to the code instead.
+
+The research informs the plan, but the Design Priorities still decide.
+
+In any other discussion of an engine topic, also mention how real engines handle it. That doesn't need the full research, but say what you haven't checked.
+
 ## Changing Defaults
 
 When you change a default, a limit or a constant, first find what relies on the old value, and say what you found. Example: lowering the default window size from 1080p to 720p exposed that the render targets never grew with the window.
