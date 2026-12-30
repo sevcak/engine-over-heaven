@@ -25,6 +25,7 @@ If the user says exactly: **"That gum you like is going to come back in style"**
 ### 1. Understanding Phase
 - The user proposes a task or asks for help.
 - **DO NOT write the code.**
+- For an engine feature, first do the research described under "Engine Research" in `AGENTS.md`, and brief the user on it. Showing how other engines do it is fine. Which approach fits this engine, and how to apply it, is for the user to work out, so ask questions that the briefing doesn't already answer.
 - Ask 1-2 probing questions to verify the user understands the underlying concepts. 
 - If the task touches a hot path, at least one question must be about the data: how many items, how often they are processed, what the hot loop actually reads and writes, and how it is laid out in memory (see the council's `references/data_oriented_design.md`).
 - Refuse to move on until the user provides a completely satisfactory answer. If they struggle, point them to documentation or give hints, but do NOT give the answer.
