@@ -8,16 +8,26 @@
 
 #include <filesystem>
 #include <glm/glm.hpp>
-#include <memory>
 #include <string>
 #include <vector>
 
-#include "assets/gltf_loader.hpp"
+#include "handles.hpp"
 #include "vk_render_scene.hpp"
 
 struct DefaultResources;
 struct GpuContext;
 class MaterialSystem;
+
+/**
+ * @brief A single glTF file and the transform applied to its root nodes when building a scene.
+ */
+struct SceneDefinitionEntry
+{
+    /** Path to a glTF or GLB file. */
+    std::filesystem::path gltf_path;
+    /** Transform applied to the glTF's root nodes. */
+    glm::mat4 root_transform { 1.0f };
+};
 
 /**
  * What a scene is made of. Plain data with no GPU resources, so it is cheap to copy and to keep a
@@ -26,9 +36,7 @@ class MaterialSystem;
 struct SceneDefinition
 {
     std::string name;
-    std::vector<std::filesystem::path> gltf_paths;
-    /** One per glTF, in the same order as `gltf_paths`. Missing entries mean identity. */
-    std::vector<glm::mat4> root_transforms;
+    std::vector<SceneDefinitionEntry> entries;
 };
 
 /**
@@ -37,22 +45,5 @@ struct SceneDefinition
  */
 struct Scene
 {
-    std::vector<std::unique_ptr<LoadedGLTF>> gltfs;
-    /** Parallel to `gltfs`. */
-    std::vector<glm::mat4> root_transforms;
-
-    /**
-     * @brief Replace the loaded glTFs with the ones in `definition`. glTFs that fail to load are
-     * skipped.
-     *
-     * @param gpu The GPU context to create the resources with. Must outlive this scene's glTFs.
-     * @param defaults Fallback textures and samplers for anything a file doesn't provide.
-     * @param material_system Material system to build the materials with.
-     * @param definition The files and root transforms to load.
-     */
-    void load_data(const GpuContext &gpu, const DefaultResources &defaults,
-        MaterialSystem &material_system, const SceneDefinition &definition);
-
-    /** Appends the surfaces of every glTF to `surfaces`, applying the root transforms. */
-    void collect_surfaces(SurfaceList &surfaces);
+    std::vector<InstanceHandle> instances;
 };

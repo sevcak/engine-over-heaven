@@ -10,14 +10,18 @@
 #include <ratio>
 #include <string>
 #include <thread>
+#include <utility>
 
 #include "imgui.h"
 #include "imgui_impl_sdl2.h"
 #include "imgui_impl_vulkan.h"
 #include "logger/logger.hpp"
+#include <assets/gltf_loader.hpp>
 #include <core/types.hpp>
 #include <renderer/frame_context.hpp>
 #include <renderer/frame_inputs.hpp>
+#include <scene/handles.hpp>
+#include <scene/instance.hpp>
 #include <scene/scene.hpp>
 
 void Engine::start_clock()
@@ -64,7 +68,10 @@ void Engine::cleanup()
         // The scene's buffers and the glTFs free their GPU resources, so they must go before the
         // renderer.
         destroy_render_scene(renderer._gpu, render_scene);
-        current_scene.gltfs.clear();
+        current_scene.instances.clear();
+
+        _instances.clear();
+        _models.clear();
 
         renderer.cleanup();
 
@@ -161,14 +168,48 @@ void Engine::load_scene(const SceneDefinition &scene)
     vkDeviceWaitIdle(renderer._gpu.device);
 
     destroy_render_scene(renderer._gpu, render_scene);
-    current_scene.gltfs.clear();
+    current_scene.instances.clear();
+    _models.clear();
+    _instances.clear();
 
-    current_scene.load_data(
-        renderer._gpu, renderer._default_resources, renderer._material_system, scene);
+    for (const auto &entry : scene.entries) {
+        ModelHandle model_handle = load_model(entry.gltf_path);
+        if (model_handle.is_null()) {
+            OH_LOG_WARN("Failed to load glTF '{}'. Skipping.", entry.gltf_path.string());
+            continue;
+        }
+
+        current_scene.instances.push_back(create_instance(model_handle, entry.root_transform));
+    }
 
     SurfaceList surfaces;
-    current_scene.collect_surfaces(surfaces);
+    for (const auto &instance : current_scene.instances) {
+        _models[_instances[instance.index].model.index]->collect_surfaces(
+            _instances[instance.index].transform, surfaces);
+    }
     render_scene = build_render_scene(renderer._gpu, surfaces);
+}
+
+ModelHandle Engine::load_model(const std::filesystem::path &gltf_path)
+{
+    if (auto loaded_gltf = load_gltf(
+            renderer._gpu, renderer._default_resources, renderer._material_system, gltf_path)) {
+        _models.push_back(std::move(loaded_gltf));
+        return ModelHandle { static_cast<u32>(_models.size() - 1) };
+    }
+
+    return ModelHandle { NULL_HANDLE_INDEX };
+}
+
+InstanceHandle Engine::create_instance(const ModelHandle model, const glm::mat4 &transform)
+{
+    if (!is_alive(model)) {
+        OH_LOG_WARN("Cannot create instance of invalid model {}.", model.index);
+        return InstanceHandle { NULL_HANDLE_INDEX };
+    }
+
+    _instances.push_back(Instance { model, transform });
+    return InstanceHandle { static_cast<u32>(_instances.size() - 1) };
 }
 
 bool Engine::ui_captures_mouse() const
@@ -189,4 +230,15 @@ void Engine::wait_idle()
 void Engine::request_quit()
 {
     quit_requested = true;
+}
+
+bool Engine::is_alive(const ModelHandle model) const
+{
+    return model.index < _models.size() && _models[model.index] != nullptr;
+}
+
+bool Engine::is_alive(const InstanceHandle instance) const
+{
+    return instance.index < _instances.size()
+        && _instances[instance.index].model.is_null() == false;
 }

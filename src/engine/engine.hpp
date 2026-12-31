@@ -9,18 +9,23 @@
 #include <filesystem>
 
 #include "vk_renderer.hpp"
+#include <assets/gltf_loader.hpp>
 #include <core/types.hpp>
 #include <renderer/frame_context.hpp>
 #include <renderer/frame_inputs.hpp>
 #include <renderer/present_mode.hpp>
+#include <scene/handles.hpp>
+#include <scene/instance.hpp>
 #include <scene/scene.hpp>
 
 #include <SDL_events.h>
 #include <chrono>
 #include <concepts>
 #include <cstdlib>
+#include <memory>
 #include <optional>
 #include <string>
+#include <vector>
 
 struct SDL_Window;
 
@@ -117,6 +122,14 @@ public:
     /** The GPU-side layout of `current_scene`, rebuilt by `load_scene()`. */
     RenderScene render_scene;
 
+    /** The loaded models, indexed by `ModelHandle::index`. Destroyed models leave a null entry. */
+    std::vector<std::unique_ptr<LoadedGLTF>> _models;
+    /**
+     * The model instances, indexed by `InstanceHandle::index`. Destroyed instances leave an entry
+     * with a null `Instance::model`.
+     */
+    std::vector<Instance> _instances;
+
     /**
      * @brief Creates the window and the renderer.
      *
@@ -189,6 +202,11 @@ public:
      */
     void load_scene(const SceneDefinition &scene);
 
+    ModelHandle load_model(const std::filesystem::path &gltf_path);
+
+    InstanceHandle create_instance(
+        const ModelHandle model, const glm::mat4 &transform = glm::mat4(1.0f));
+
     /**
      * @brief Reports whether the UI is capturing the mouse this frame, so gameplay should ignore
      * mouse input.
@@ -212,6 +230,24 @@ public:
 
     /** Waits for the GPU to finish all work and the device to go idle. */
     void wait_idle();
+
+    /**
+     * @brief Reports whether `model` refers to a loaded model.
+     *
+     * @param model Any handle, including a null one.
+     * @return False if the handle is null, out of range or its model was destroyed.
+     */
+    [[nodiscard]] bool is_alive(const ModelHandle model) const;
+
+    /**
+     * @brief Reports whether `instance` refers to an existing instance.
+     *
+     * Doesn't check whether the instance's model is still alive.
+     *
+     * @param instance Any handle, including a null one.
+     * @return False if the handle is null, out of range or its instance was destroyed.
+     */
+    [[nodiscard]] bool is_alive(const InstanceHandle instance) const;
 };
 
 /**

@@ -26,13 +26,13 @@ void DemoApp::init(Engine &engine)
 
     scene_definitions.push_back({
         .name = "Structure",
-        .gltf_paths = { assets_path / "structure.glb" },
+        .entries = { { assets_path / "structure.glb" } },
     });
     scene_definitions.push_back({
         .name = "Sponza",
-        .gltf_paths = {
-            assets_path / "sponza" / "main_sponza" / "NewSponza_Main_glTF_003.gltf",
-            assets_path / "sponza" / "pkg_a_curtains" / "NewSponza_Curtains_glTF.gltf",
+        .entries = {
+            { assets_path / "sponza" / "main_sponza" / "NewSponza_Main_glTF_003.gltf" },
+            { assets_path / "sponza" / "pkg_a_curtains" / "NewSponza_Curtains_glTF.gltf" },
         },
     });
 
