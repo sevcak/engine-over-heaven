@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Lint changed files",
+      "type": "process",
+      "command": "${workspaceFolder}/scripts/lint_changed_files.sh",
+      "isBackground": true,
+      "runOptions": { "runOn": "folderOpen" },
+      "presentation": { "reveal": "never", "panel": "dedicated" },
+      "problemMatcher": {
+        "owner": "lint-changed-files",
+        "source": "clang-tidy",
+        "fileLocation": "absolute",
+        "pattern": {
+          "regexp": "^(/.+?):(\\d+):(\\d+): (warning|error): (.*) \\[([^\\]]+)\\]$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5,
+          "code": 6
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^lint: begin$",
+          "endsPattern": "^lint: end$"
+        }
+      }
+    }
+  ]
+}
